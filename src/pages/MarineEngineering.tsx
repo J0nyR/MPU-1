@@ -134,6 +134,34 @@ const translations = {
             factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
             factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
             application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
+            details: {
+                process_title: "Proses Kimia & Energi Pembakaran",
+                process_desc: "Pembakaran adalah reaksi kimia antara bahan bakar (hidrokarbon) dan oksigen dari udara. Reaksi ini melepaskan energi panas yang kemudian digunakan untuk melakukan kerja termodinamika.",
+                cv_title: "Nilai Kalor (Calorific Value - CV)",
+                cv_desc: "Panas yang dilepaskan saat satu unit zat terbakar. Untuk bahan bakar padat/cair, satuannya per massa (kJ/kg); untuk gas, per volume (kJ/m³).",
+                composition_title: "Komposisi & Sifat Bahan Bakar Kapal",
+                combustibles_title: "Unsur Mudah Terbakar Utama & Nilai Kalornya",
+                combustibles: [
+                    "Karbon (C): ~33.800 kJ/kg",
+                    "Hidrogen (H): ~144.000 kJ/kg",
+                    "Belerang (S): ~9.300 kJ/kg"
+                ],
+                undesirables_title: "Unsur yang Tidak Diinginkan",
+                undesirables: [
+                    "<strong>Belerang (S):</strong> Meskipun mudah terbakar, ia menghasilkan emisi SOx dan dapat membentuk asam korosif.",
+                    "<strong>Natrium (Na) & Vanadium (V):</strong> Membentuk senyawa korosif pada suhu tinggi, menyebabkan 'korosi panas' pada komponen mesin."
+                ],
+                fuel_properties_title: "Sifat Khas Bahan Bakar & Udara",
+                fuel_properties: [
+                    "Komposisi Udara: ~21% Oksigen, ~79% Nitrogen (berdasarkan volume).",
+                    "Nilai Kalor Khas Marine Diesel: ~42.700 kJ/kg."
+                ],
+                injector_title: "Detail Nozel Injektor Bahan Bakar",
+                atomization_swirl_title: "Atomisasi, Swirl, dan Penetrasi",
+                atomization_swirl_desc: "<strong>Atomisasi:</strong> Nozel injektor memaksa bahan bakar melalui lubang-lubang kecil bertekanan tinggi, memecahnya menjadi kabut halus. Ini meningkatkan luas permukaan untuk pencampuran dan penguapan yang cepat.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' (pusaran) udara di dalam silinder membantu mencampur kabut bahan bakar secara merata. 'Penetrasi' adalah jarak semprotan bahan bakar. Keseimbangan yang tepat memastikan bahan bakar mencapai semua oksigen tanpa mengenai dinding silinder.",
+                injector_care_title: "Perawatan Injektor",
+                injector_care_desc: "Lubang nozel sangat presisi dan harus selalu bersih. Penyumbatan atau kerusakan menyebabkan atomisasi buruk, pembakaran tidak sempurna, deposit karbon, dan kerusakan mesin."
+            }
         },
         engine_types: {
             title: "1.4.1.1.4 Jenis-jenis mesin",
@@ -384,6 +412,34 @@ const translations = {
             factors_list1: ["• Fuel injection pressure", "• Compressed air temperature", "• Atomization quality (droplet size)"],
             factors_list2: ["• Injection timing", "• In-cylinder air turbulence", "• Fuel cetane number"],
             application: "Marine Application: Ship engines use Heavy Fuel Oil (HFO) which requires special heating and atomization for optimal combustion.",
+            details: {
+                process_title: "Chemical Process & Energy of Combustion",
+                process_desc: "Combustion is a chemical reaction between fuel (hydrocarbons) and oxygen from the air. This reaction releases heat energy, which is then used to perform thermodynamic work.",
+                cv_title: "Calorific Value (CV)",
+                cv_desc: "The heat released when a unit of a substance is combusted. For solid/liquid fuels, it's per unit mass (kJ/kg); for gases, per unit volume (kJ/m³).",
+                composition_title: "Marine Fuel Composition & Properties",
+                combustibles_title: "Main Combustible Elements & Their Calorific Values",
+                combustibles: [
+                    "Carbon (C): ~33,800 kJ/kg",
+                    "Hydrogen (H): ~144,000 kJ/kg",
+                    "Sulphur (S): ~9,300 kJ/kg"
+                ],
+                undesirables_title: "Undesirable Elements",
+                undesirables: [
+                    "<strong>Sulphur (S):</strong> Although combustible, it produces SOx emissions and can lead to corrosive acid formation.",
+                    "<strong>Sodium (Na) & Vanadium (V):</strong> Form corrosive compounds at high temperatures, leading to 'hot corrosion' on engine parts."
+                ],
+                fuel_properties_title: "Typical Fuel & Air Properties",
+                fuel_properties: [
+                    "Air Composition: ~21% Oxygen, ~79% Nitrogen (by volume).",
+                    "Typical CV for Marine Diesel: ~42,700 kJ/kg."
+                ],
+                injector_title: "Fuel Injector Nozzle Details",
+                atomization_swirl_title: "Atomization, Swirl, and Penetration",
+                atomization_swirl_desc: "<strong>Atomization:</strong> The injector nozzle forces fuel through tiny holes at high pressure, breaking it into a fine mist. This increases the surface area for rapid mixing and evaporation.<br/><br/><strong>Swirl & Penetration:</strong> 'Swirl' is the rotational motion of air in the cylinder, which helps mix the fuel mist evenly. 'Penetration' is the distance the fuel spray travels. Proper balance ensures the fuel reaches all available oxygen without hitting the cylinder walls.",
+                injector_care_title: "Injector Care",
+                injector_care_desc: "Nozzle holes are precision-drilled and must be kept perfectly clean. Blockages or damage lead to poor atomization, incomplete combustion, carbon deposits, and engine damage."
+            }
         },
         engine_types: {
             title: "1.4.1.1.4 Engine types",
@@ -787,6 +843,47 @@ const MarineEngineeringPage = () => {
                                             </div>
                                         </div>
                                         <div className="mt-4 p-3 bg-orange-100 rounded border-l-4 border-orange-400"><p className="text-sm text-orange-800">{t.topics.items.combustion.application}</p></div>
+                                        
+                                        <hr className="my-6 border-gray-300" />
+
+                                        <div className="bg-white p-4 rounded-lg border border-gray-200 space-y-4">
+                                            <div>
+                                                <h4 className="font-semibold text-orange-800 mb-2">{t.topics.items.combustion.details.process_title}</h4>
+                                                <p className="text-sm text-gray-700">{t.topics.items.combustion.details.process_desc}</p>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold text-orange-800 mb-2">{t.topics.items.combustion.details.cv_title}</h4>
+                                                <p className="text-sm text-gray-700">{t.topics.items.combustion.details.cv_desc}</p>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold text-orange-800 mb-2">{t.topics.items.combustion.details.composition_title}</h4>
+                                                <div className="grid md:grid-cols-2 gap-4 text-sm">
+                                                    <div className="bg-gray-50 p-3 rounded">
+                                                        <h5 className="font-medium text-gray-800 mb-1">{t.topics.items.combustion.details.combustibles_title}</h5>
+                                                        <ul className="list-disc list-inside text-xs">{t.topics.items.combustion.details.combustibles.map(c => <li key={c}>{c}</li>)}</ul>
+                                                    </div>
+                                                    <div className="bg-gray-50 p-3 rounded">
+                                                        <h5 className="font-medium text-gray-800 mb-1">{t.topics.items.combustion.details.undesirables_title}</h5>
+                                                        <ul className="list-disc list-inside text-xs space-y-1">{t.topics.items.combustion.details.undesirables.map(u => <li key={u} dangerouslySetInnerHTML={{ __html: u }} />)}</ul>
+                                                    </div>
+                                                </div>
+                                                <div className="bg-gray-50 p-3 rounded mt-3">
+                                                    <h5 className="font-medium text-gray-800 mb-1">{t.topics.items.combustion.details.fuel_properties_title}</h5>
+                                                    <ul className="list-disc list-inside text-xs">{t.topics.items.combustion.details.fuel_properties.map(p => <li key={p}>{p}</li>)}</ul>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold text-orange-800 mb-2">{t.topics.items.combustion.details.injector_title}</h4>
+                                                <div className="bg-gray-50 p-3 rounded">
+                                                    <h5 className="font-medium text-gray-800 mb-1">{t.topics.items.combustion.details.atomization_swirl_title}</h5>
+                                                    <p className="text-xs text-gray-600" dangerouslySetInnerHTML={{ __html: t.topics.items.combustion.details.atomization_swirl_desc }} />
+                                                </div>
+                                                <div className="bg-gray-50 p-3 rounded mt-2">
+                                                    <h5 className="font-medium text-gray-800 mb-1">{t.topics.items.combustion.details.injector_care_title}</h5>
+                                                    <p className="text-xs text-gray-600">{t.topics.items.combustion.details.injector_care_desc}</p>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </TopicItem>
                                 <TopicItem topicId="engine_types" title={t.topics.items.engine_types.title} isExpanded={expandedTopics.has('engine_types')} onToggle={() => toggleTopic('engine_types')}>
