@@ -39,25 +39,36 @@ const translations = {
           diesel_points: ["• Pembakaran tekanan konstan", "• Rasio kompresi 14:1 - 23:1", "• Efisiensi 35-45%"],
           important: "Penting: Mesin diesel lebih efisien karena rasio kompresi yang lebih tinggi dan pembakaran yang lebih terkontrol.",
           details: {
-            title: "Prinsip Dasar Siklus Mesin Kalor",
-            points: [
-                "Mendefinisikan \"siklus mesin kalor\" sebagai sejumlah proses termodinamika yang diatur dalam urutan tertentu, dan diulang dalam interval waktu yang konstan.",
-                "Siklus praktis yang nyata didasarkan pada siklus teoretis \"ideal\".",
-                "Sebagian besar siklus ideal melibatkan proses termodinamika berikut: pemanasan/pendinginan pada tekanan konstan, pemanasan/pendinginan pada volume konstan, dan kompresi/ekspansi adiabatik.",
-                "Siklus proses termodinamika dilakukan pada \"fluida kerja\".",
-                "Secara ideal, fluida kerja adalah \"sempurna\", dengan sifat fisik dan strukturnya tetap konstan sepanjang siklus.",
-                "Fluida kerja yang digunakan dalam mesin praktis berubah selama siklus proses.",
-                "Fungsi siklus mesin kalor adalah untuk menghasilkan output kerja bermanfaat semaksimal mungkin dari sejumlah energi yang diberikan.",
-                "Dalam sebagian besar siklus praktis, input energi berasal dari pembakaran bahan bakar dengan udara.",
-                "\"Efisiensi\" siklus adalah output energi per unit energi yang dipasok.",
-                "Dalam kasus \"ideal\", output energi (W) adalah selisih antara energi yang dipasok (Q1) dan energi yang dibuang (Q2)."
+            title: "Prinsip Dasar Siklus Mesin Kalor (Penjelasan Sederhana)",
+            concepts: [
+                {
+                    title: "Apa itu Siklus Mesin Kalor?",
+                    desc: "Bayangkan sebuah resep yang diulang terus-menerus. Siklus mesin kalor adalah serangkaian langkah (proses termodinamika) yang terjadi berurutan dan berulang untuk mengubah energi panas (dari bahan bakar) menjadi energi gerak (kerja mekanik)."
+                },
+                {
+                    title: "Siklus Ideal vs. Siklus Nyata",
+                    desc: "Untuk memahami mesin, kita menggunakan 'siklus ideal' sebagai model sempurna. Mesin di dunia nyata ('siklus praktis') tidak pernah sesempurna model ini karena ada faktor seperti gesekan dan kehilangan panas, namun model ideal ini sangat penting sebagai dasar perancangan."
+                },
+                {
+                    title: "Langkah-Langkah Utama dalam Siklus",
+                    desc: "Sebuah siklus biasanya terdiri dari empat proses dasar: 1. Kompresi (pemampatan), 2. Pemasukan Panas (pembakaran), 3. Ekspansi (langkah tenaga), dan 4. Pembuangan Panas (pembuangan gas sisa). Proses ini bisa terjadi pada volume atau tekanan yang konstan."
+                },
+                {
+                    title: "Fluida Kerja: Sang Pembawa Energi",
+                    desc: "Semua proses ini terjadi pada 'fluida kerja'. Pada mesin diesel, ini adalah udara yang dimampatkan, kemudian campuran udara dan bahan bakar yang terbakar. Fluida inilah yang menyerap panas dan mendorong piston untuk menghasilkan tenaga."
+                },
+                {
+                    title: "Tujuan Utama: Efisiensi Maksimal",
+                    desc: "Fungsi utama dari siklus ini adalah untuk menghasilkan kerja (tenaga) yang bermanfaat semaksimal mungkin dari setiap tetes bahan bakar yang digunakan. Semakin efisien siklusnya, semakin sedikit bahan bakar yang terbuang."
+                }
             ],
-            formula_title: "Perhitungan Efisiensi Siklus",
+            formula_title: "Memahami Efisiensi dengan Rumus",
+            formula_intro: "Efisiensi (dilambangkan dengan η) adalah kunci untuk mengukur performa mesin. Rumus ini membantu kita memahami seberapa banyak energi panas yang berhasil diubah menjadi kerja.",
             work_formula: "W = Q1 - Q2",
-            work_formula_desc: "Kerja Output (W) = Energi Dipasok (Q1) - Energi Dibuang (Q2)",
-            efficiency_formula: "Efisiensi (η) = W / Q1 = (Q1 - Q2) / Q1",
-            efficiency_formula_desc: "Efisiensi siklus adalah rasio kerja output terhadap energi yang dipasok.",
-            application_note: "Prinsip-prinsip ini digunakan untuk menyelesaikan soal numerik sederhana terkait efisiensi siklus."
+            work_formula_desc: "Kerja (W) adalah energi panas yang masuk (Q1) dikurangi energi panas yang terbuang (Q2). Ini adalah energi yang benar-benar menjadi tenaga.",
+            efficiency_formula: "Efisiensi (η) = W / Q1",
+            efficiency_formula_desc: "Efisiensi adalah rasio antara kerja yang dihasilkan (W) dan total energi panas yang dimasukkan (Q1). Nilainya selalu kurang dari 100%.",
+            application_note: "Dengan memahami prinsip ini, kita dapat menganalisis mengapa mesin diesel memiliki efisiensi yang lebih tinggi dibandingkan mesin bensin."
           }
         },
         gas_cycle: {
@@ -251,25 +262,36 @@ const translations = {
           diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
           important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
           details: {
-            title: "Fundamental Principles of Heat-Engine Cycles",
-            points: [
-                "Defines a “heat-engine cycle” as a number of thermodynamic processes arranged in a given sequence, and repeated over constant intervals of time.",
-                "Real practical cycles are based on “ideal” theoretical cycles.",
-                "Most ideal cycles involve the following thermodynamic processes: heating/cooling at constant pressure, heating/cooling at constant volume, and adiabatic compression/expansion.",
-                "The cycle of thermodynamic processes is carried out on a “working fluid”.",
-                "Ideally, the working fluid is “perfect”, with its physical properties and structure remaining constant throughout the cycle.",
-                "Working fluids used in practical engines change during the cycle of processes.",
-                "The function of a heat-engine cycle is to produce the maximum possible output of useful work from a given quantity of energy supplied.",
-                "In most practical cycles, energy input is from the combustion of a fuel with air.",
-                "The “efficiency” of the cycle is the energy output per unit of energy supplied.",
-                "In the “ideal” case, energy output (W) is the difference between energy supplied (Q1) and energy rejected (Q2)."
+            title: "Fundamental Principles of Heat-Engine Cycles (Simplified)",
+            concepts: [
+                {
+                    title: "What is a Heat-Engine Cycle?",
+                    desc: "Imagine a recipe that you repeat over and over. A heat-engine cycle is a series of steps (thermodynamic processes) that happen in a specific, repeating order to convert heat energy (from fuel) into motion (mechanical work)."
+                },
+                {
+                    title: "Ideal vs. Real Cycles",
+                    desc: "To understand engines, we use an 'ideal cycle' as a perfect model. Real-world engines ('practical cycles') are never this perfect due to factors like friction and heat loss, but the ideal model is crucial as a design baseline."
+                },
+                {
+                    title: "The Main Steps in a Cycle",
+                    desc: "A cycle typically consists of four basic processes: 1. Compression, 2. Heat Addition (combustion), 3. Expansion (power stroke), and 4. Heat Rejection (exhaust). These can occur at constant volume or constant pressure."
+                },
+                {
+                    title: "The Working Fluid: The Energy Carrier",
+                    desc: "All these processes happen to the 'working fluid'. In a diesel engine, this is the compressed air, and then the mixture of air and burning fuel. This fluid is what absorbs heat and pushes the piston to create power."
+                },
+                {
+                    title: "The Main Goal: Maximum Efficiency",
+                    desc: "The primary function of the cycle is to produce the most useful work (power) possible from every drop of fuel used. The more efficient the cycle, the less fuel is wasted."
+                }
             ],
-            formula_title: "Cycle Efficiency Calculation",
+            formula_title: "Understanding Efficiency with Formulas",
+            formula_intro: "Efficiency (symbolized by η) is key to measuring an engine's performance. These formulas help us understand how much heat energy is successfully converted into work.",
             work_formula: "W = Q1 - Q2",
-            work_formula_desc: "Work Output (W) = Energy Supplied (Q1) - Energy Rejected (Q2)",
-            efficiency_formula: "Efficiency (η) = W / Q1 = (Q1 - Q2) / Q1",
-            efficiency_formula_desc: "The cycle efficiency is the ratio of the work output to the energy supplied.",
-            application_note: "These principles are used to solve simple numerical problems related to cycle efficiency."
+            work_formula_desc: "Work (W) is the heat energy put in (Q1) minus the waste heat energy rejected (Q2). This is the energy that actually becomes power.",
+            efficiency_formula: "Efficiency (η) = W / Q1",
+            efficiency_formula_desc: "Efficiency is the ratio of the work produced (W) to the total heat energy supplied (Q1). Its value is always less than 100%.",
+            application_note: "By understanding this principle, we can analyze why diesel engines have higher efficiency compared to gasoline engines."
           }
         },
         gas_cycle: {
@@ -582,23 +604,29 @@ const MarineEngineeringPage = () => {
                                         <hr className="my-6 border-gray-300" />
 
                                         <div className="bg-white p-4 rounded-lg border border-gray-200">
-                                            <h4 className="font-semibold text-blue-800 mb-3">{t.topics.items.heat_cycle.details.title}</h4>
-                                            <ul className="space-y-2 text-sm text-gray-700 list-disc list-inside mb-4">
-                                                {t.topics.items.heat_cycle.details.points.map((point, index) => <li key={index}>{point}</li>)}
-                                            </ul>
-                                            <div className="bg-gray-50 p-3 rounded-lg">
-                                                <h5 className="font-semibold text-gray-800 mb-2">{t.topics.items.heat_cycle.details.formula_title}</h5>
-                                                <div className="space-y-2">
-                                                    <div className="p-2 bg-blue-100 rounded">
-                                                        <p className="font-mono text-blue-800 text-center">{t.topics.items.heat_cycle.details.work_formula}</p>
-                                                        <p className="text-xs text-blue-700 text-center mt-1">{t.topics.items.heat_cycle.details.work_formula_desc}</p>
+                                            <h4 className="font-semibold text-blue-800 mb-4">{t.topics.items.heat_cycle.details.title}</h4>
+                                            <div className="space-y-4 mb-6">
+                                                {t.topics.items.heat_cycle.details.concepts.map((concept, index) => (
+                                                    <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                                                        <h5 className="font-semibold text-gray-800">{concept.title}</h5>
+                                                        <p className="text-sm text-gray-600 mt-1">{concept.desc}</p>
                                                     </div>
-                                                    <div className="p-2 bg-green-100 rounded">
-                                                        <p className="font-mono text-green-800 text-center">{t.topics.items.heat_cycle.details.efficiency_formula}</p>
-                                                        <p className="text-xs text-green-700 text-center mt-1">{t.topics.items.heat_cycle.details.efficiency_formula_desc}</p>
+                                                ))}
+                                            </div>
+                                            <div className="bg-gray-100 p-4 rounded-lg">
+                                                <h4 className="font-semibold text-gray-800 mb-2">{t.topics.items.heat_cycle.details.formula_title}</h4>
+                                                <p className="text-sm text-gray-600 mb-4">{t.topics.items.heat_cycle.details.formula_intro}</p>
+                                                <div className="space-y-3">
+                                                    <div className="p-3 bg-blue-100 rounded-lg">
+                                                        <p className="font-mono text-blue-800 text-center text-lg">{t.topics.items.heat_cycle.details.work_formula}</p>
+                                                        <p className="text-sm text-blue-700 text-center mt-1">{t.topics.items.heat_cycle.details.work_formula_desc}</p>
+                                                    </div>
+                                                    <div className="p-3 bg-green-100 rounded-lg">
+                                                        <p className="font-mono text-green-800 text-center text-lg">{t.topics.items.heat_cycle.details.efficiency_formula}</p>
+                                                        <p className="text-sm text-green-700 text-center mt-1">{t.topics.items.heat_cycle.details.efficiency_formula_desc}</p>
                                                     </div>
                                                 </div>
-                                                <p className="text-xs text-gray-600 mt-3 italic">{t.topics.items.heat_cycle.details.application_note}</p>
+                                                <p className="text-sm text-gray-600 mt-4 italic">{t.topics.items.heat_cycle.details.application_note}</p>
                                             </div>
                                         </div>
                                     </div>
