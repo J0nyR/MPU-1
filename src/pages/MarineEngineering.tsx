@@ -38,6 +38,27 @@ const translations = {
           diesel_title: "⚡ Siklus Diesel",
           diesel_points: ["• Pembakaran tekanan konstan", "• Rasio kompresi 14:1 - 23:1", "• Efisiensi 35-45%"],
           important: "Penting: Mesin diesel lebih efisien karena rasio kompresi yang lebih tinggi dan pembakaran yang lebih terkontrol.",
+          details: {
+            title: "Prinsip Dasar Siklus Mesin Kalor",
+            points: [
+                "Mendefinisikan \"siklus mesin kalor\" sebagai sejumlah proses termodinamika yang diatur dalam urutan tertentu, dan diulang dalam interval waktu yang konstan.",
+                "Siklus praktis yang nyata didasarkan pada siklus teoretis \"ideal\".",
+                "Sebagian besar siklus ideal melibatkan proses termodinamika berikut: pemanasan/pendinginan pada tekanan konstan, pemanasan/pendinginan pada volume konstan, dan kompresi/ekspansi adiabatik.",
+                "Siklus proses termodinamika dilakukan pada \"fluida kerja\".",
+                "Secara ideal, fluida kerja adalah \"sempurna\", dengan sifat fisik dan strukturnya tetap konstan sepanjang siklus.",
+                "Fluida kerja yang digunakan dalam mesin praktis berubah selama siklus proses.",
+                "Fungsi siklus mesin kalor adalah untuk menghasilkan output kerja bermanfaat semaksimal mungkin dari sejumlah energi yang diberikan.",
+                "Dalam sebagian besar siklus praktis, input energi berasal dari pembakaran bahan bakar dengan udara.",
+                "\"Efisiensi\" siklus adalah output energi per unit energi yang dipasok.",
+                "Dalam kasus \"ideal\", output energi (W) adalah selisih antara energi yang dipasok (Q1) dan energi yang dibuang (Q2)."
+            ],
+            formula_title: "Perhitungan Efisiensi Siklus",
+            work_formula: "W = Q1 - Q2",
+            work_formula_desc: "Kerja Output (W) = Energi Dipasok (Q1) - Energi Dibuang (Q2)",
+            efficiency_formula: "Efisiensi (η) = W / Q1 = (Q1 - Q2) / Q1",
+            efficiency_formula_desc: "Efisiensi siklus adalah rasio kerja output terhadap energi yang dipasok.",
+            application_note: "Prinsip-prinsip ini digunakan untuk menyelesaikan soal numerik sederhana terkait efisiensi siklus."
+          }
         },
         gas_cycle: {
           title: "1.4.1.1.2 Siklus gas ideal",
@@ -229,6 +250,27 @@ const translations = {
           diesel_title: "⚡ Diesel Cycle",
           diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
           important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
+          details: {
+            title: "Fundamental Principles of Heat-Engine Cycles",
+            points: [
+                "Defines a “heat-engine cycle” as a number of thermodynamic processes arranged in a given sequence, and repeated over constant intervals of time.",
+                "Real practical cycles are based on “ideal” theoretical cycles.",
+                "Most ideal cycles involve the following thermodynamic processes: heating/cooling at constant pressure, heating/cooling at constant volume, and adiabatic compression/expansion.",
+                "The cycle of thermodynamic processes is carried out on a “working fluid”.",
+                "Ideally, the working fluid is “perfect”, with its physical properties and structure remaining constant throughout the cycle.",
+                "Working fluids used in practical engines change during the cycle of processes.",
+                "The function of a heat-engine cycle is to produce the maximum possible output of useful work from a given quantity of energy supplied.",
+                "In most practical cycles, energy input is from the combustion of a fuel with air.",
+                "The “efficiency” of the cycle is the energy output per unit of energy supplied.",
+                "In the “ideal” case, energy output (W) is the difference between energy supplied (Q1) and energy rejected (Q2)."
+            ],
+            formula_title: "Cycle Efficiency Calculation",
+            work_formula: "W = Q1 - Q2",
+            work_formula_desc: "Work Output (W) = Energy Supplied (Q1) - Energy Rejected (Q2)",
+            efficiency_formula: "Efficiency (η) = W / Q1 = (Q1 - Q2) / Q1",
+            efficiency_formula_desc: "The cycle efficiency is the ratio of the work output to the energy supplied.",
+            application_note: "These principles are used to solve simple numerical problems related to cycle efficiency."
+          }
         },
         gas_cycle: {
           title: "1.4.1.1.2 Ideal gas cycle",
@@ -536,6 +578,29 @@ const MarineEngineeringPage = () => {
                                             <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.heat_cycle.diesel_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.heat_cycle.diesel_points.map(p=><li key={p}>{p}</li>)}</ul></div>
                                         </div>
                                         <div className="mt-4 p-3 bg-yellow-50 rounded border-l-4 border-yellow-400"><p className="text-sm text-yellow-800"><strong>{lang === 'id' ? 'Penting' : 'Important'}:</strong> {t.topics.items.heat_cycle.important.split(': ')[1]}</p></div>
+                                        
+                                        <hr className="my-6 border-gray-300" />
+
+                                        <div className="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 className="font-semibold text-blue-800 mb-3">{t.topics.items.heat_cycle.details.title}</h4>
+                                            <ul className="space-y-2 text-sm text-gray-700 list-disc list-inside mb-4">
+                                                {t.topics.items.heat_cycle.details.points.map((point, index) => <li key={index}>{point}</li>)}
+                                            </ul>
+                                            <div className="bg-gray-50 p-3 rounded-lg">
+                                                <h5 className="font-semibold text-gray-800 mb-2">{t.topics.items.heat_cycle.details.formula_title}</h5>
+                                                <div className="space-y-2">
+                                                    <div className="p-2 bg-blue-100 rounded">
+                                                        <p className="font-mono text-blue-800 text-center">{t.topics.items.heat_cycle.details.work_formula}</p>
+                                                        <p className="text-xs text-blue-700 text-center mt-1">{t.topics.items.heat_cycle.details.work_formula_desc}</p>
+                                                    </div>
+                                                    <div className="p-2 bg-green-100 rounded">
+                                                        <p className="font-mono text-green-800 text-center">{t.topics.items.heat_cycle.details.efficiency_formula}</p>
+                                                        <p className="text-xs text-green-700 text-center mt-1">{t.topics.items.heat_cycle.details.efficiency_formula_desc}</p>
+                                                    </div>
+                                                </div>
+                                                <p className="text-xs text-gray-600 mt-3 italic">{t.topics.items.heat_cycle.details.application_note}</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </TopicItem>
                                 {/* Ideal gas cycle */}
