@@ -82,6 +82,22 @@ const translations = {
             { name: "Siklus Ganda (Dual)", pv_diagram_desc: "Proses: Kombinasi Otto & Diesel. Penambahan panas terjadi sebagian pada volume konstan dan sebagian pada tekanan konstan.", engine_type: "Mesin Praktis: Model akurat untuk mesin diesel modern berkecepatan tinggi.", max_vals: "Maksimum: ~150 bar & ~2200°C." },
             { name: "Siklus Joule (Brayton)", pv_diagram_desc: "Proses: Kompresi adiabatik, penambahan panas isobarik, ekspansi adiabatik, pembuangan panas isobarik.", engine_type: "Mesin Praktis: Turbin gas, mesin jet.", max_vals: "Maksimum: ~30 bar & ~1400°C." }
           ],
+          diesel_focus_title: "Fokus pada Siklus Diesel: Diagram P-V & Efisiensi",
+          pv_diagram_title: "📊 Diagram P-V (Tekanan-Volume) untuk Siklus Diesel Ideal",
+          pv_steps: [
+            { title: "1→2: Kompresi Adiabatik", desc: "Udara dikompresi, menaikkan tekanan dan suhu." },
+            { title: "2→3: Penambahan Panas Isobarik", desc: "Bahan bakar diinjeksikan dan terbakar pada tekanan konstan." },
+            { title: "3→4: Ekspansi Adiabatik", desc: "Gas panas berekspansi, mendorong piston (langkah kerja)." },
+            { title: "4→1: Pembuangan Panas Isokhorik", desc: "Panas dibuang pada volume konstan." }
+          ],
+          efficiency_title: "🔢 Rumus Efisiensi Termal Siklus Diesel",
+          efficiency_formula: "η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ - 1))]",
+          efficiency_vars: [
+            "η = Efisiensi termal",
+            "r = Rasio kompresi (V1/V2)",
+            "ρ = Rasio cut-off (V3/V2)",
+            "γ = Rasio panas spesifik (Cp/Cv)"
+          ],
           acting_title: "Single-Acting vs. Double-Acting",
           acting_desc: "Istilah ini berlaku untuk mesin torak (reciprocating):",
           single_acting: "<strong>Single-Acting (Kerja Tunggal):</strong> Fluida kerja hanya bekerja pada satu sisi piston. Hampir semua mesin modern adalah single-acting.",
@@ -315,6 +331,22 @@ const translations = {
             { name: "Diesel Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric (constant pressure) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Compression-ignition reciprocating engine (diesel engine).", max_vals: "Maximums: ~120 bar & ~2000°C." },
             { name: "Dual Cycle", pv_diagram_desc: "Processes: A combination of Otto & Diesel. Heat addition occurs partly at constant volume and partly at constant pressure.", engine_type: "Practical Engine: An accurate model for modern, high-speed diesel engines.", max_vals: "Maximums: ~150 bar & ~2200°C." },
             { name: "Joule (Brayton) Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric heat addition, adiabatic expansion, isobaric heat rejection.", engine_type: "Practical Engine: Gas turbine, jet engine.", max_vals: "Maximums: ~30 bar & ~1400°C." }
+          ],
+          diesel_focus_title: "Focus on the Diesel Cycle: P-V Diagram & Efficiency",
+          pv_diagram_title: "📊 P-V (Pressure-Volume) Diagram for Ideal Diesel Cycle",
+          pv_steps: [
+            { title: "1→2: Adiabatic Compression", desc: "Air is compressed, raising its pressure and temperature." },
+            { title: "2→3: Isobaric Heat Addition", desc: "Fuel is injected and combusts at constant pressure." },
+            { title: "3→4: Adiabatic Expansion", desc: "Hot gas expands, pushing the piston (power stroke)." },
+            { title: "4→1: Isochoric Heat Rejection", desc: "Heat is rejected at constant volume." }
+          ],
+          efficiency_title: "🔢 Thermal Efficiency Formula for Diesel Cycle",
+          efficiency_formula: "η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ - 1))]",
+          efficiency_vars: [
+            "η = Thermal efficiency",
+            "r = Compression ratio (V1/V2)",
+            "ρ = Cut-off ratio (V3/V2)",
+            "γ = Specific heat ratio (Cp/Cv)"
           ],
           acting_title: "Single-Acting vs. Double-Acting",
           acting_desc: "This term applies to reciprocating engines:",
@@ -672,6 +704,31 @@ const MarineEngineeringPage = () => {
                                                 ))}
                                             </div>
                                         </div>
+
+                                        <hr className="my-6 border-gray-300" />
+                                        <div className="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h5 className="font-semibold text-green-800 mb-3">{t.topics.items.gas_cycle.diesel_focus_title}</h5>
+                                            <div className="grid md:grid-cols-2 gap-4">
+                                                <div>
+                                                    <h6 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.pv_diagram_title}</h6>
+                                                    <div className="space-y-2">
+                                                        {t.topics.items.gas_cycle.pv_steps.map((step, i) => (
+                                                            <div key={i} className="text-xs p-2 rounded bg-gray-50">
+                                                                <strong>{step.title}:</strong> {step.desc}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <h6 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.efficiency_title}</h6>
+                                                    <div className="bg-gray-100 p-3 rounded font-mono text-center text-sm mb-2 break-all">{t.topics.items.gas_cycle.efficiency_formula}</div>
+                                                    <ul className="text-xs text-gray-600 space-y-1">
+                                                        {t.topics.items.gas_cycle.efficiency_vars.map(v => <li key={v}>{v}</li>)}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr className="my-6 border-gray-300" />
 
                                         <div className="grid md:grid-cols-2 gap-4">
                                             <div className="bg-white p-4 rounded-lg border border-gray-200">
