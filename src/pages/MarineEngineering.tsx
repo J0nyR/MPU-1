@@ -1,0 +1,754 @@
+import { useState, FC, ReactNode } from "react";
+import { Star, CheckCircle, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const translations = {
+  id: {
+    header: {
+      title: "Mesin Penggerak Utama",
+      school: "Marine Engineering - SMKN 9 Pontianak",
+      competence: "Tingkat Kompetensi",
+      level: "Operasional",
+    },
+    nav: {
+      overview: "Overview",
+      topics: "Materi",
+      learning: "Tujuan Pembelajaran",
+      references: "Referensi",
+    },
+    overview: {
+      function: "Fungsi",
+      function_desc: "Teknik Mesin Kapal Tingkat Operasional",
+      function_comp: "Kompetensi: Mengoperasikan Mesin Utama dan Bantu serta Sistem Kontrol Terkait",
+      topic_focus: "Fokus Topik",
+      topic_focus_desc: "Konstruksi dasar dan prinsip operasi sistem permesinan",
+      topic_focus_engine: "(Mesin Diesel Kapal)",
+    },
+    topics: {
+      title: "Unit & Sub-topik",
+      unit: "1.4.1.1 Mesin Diesel Kapal",
+      items: {
+        heat_cycle: {
+          title: "1.4.1.1.1 Siklus mesin kalor",
+          def_title: "Definisi Siklus Mesin Kalor",
+          def_desc: "Siklus mesin kalor adalah serangkaian proses termodinamika yang mengubah energi panas menjadi kerja mekanik secara berulang.",
+          otto_title: "🔥 Siklus Otto (Bensin)",
+          otto_points: ["• Pembakaran volume konstan", "• Rasio kompresi 8:1 - 12:1", "• Efisiensi 25-30%"],
+          diesel_title: "⚡ Siklus Diesel",
+          diesel_points: ["• Pembakaran tekanan konstan", "• Rasio kompresi 14:1 - 23:1", "• Efisiensi 35-45%"],
+          important: "Penting: Mesin diesel lebih efisien karena rasio kompresi yang lebih tinggi dan pembakaran yang lebih terkontrol.",
+        },
+        gas_cycle: {
+          title: "1.4.1.1.2 Siklus gas ideal",
+          def_title: "Siklus Gas Ideal pada Mesin Diesel",
+          def_desc: "Model teoritis yang menggambarkan proses termodinamika dalam mesin dengan asumsi gas sempurna.",
+          pv_diagram: "📊 Diagram P-V (Pressure-Volume)",
+          pv_steps: [
+            { title: "1→2: Kompresi Adiabatik", desc: "Volume ↓, Tekanan ↑" },
+            { title: "2→3: Pembakaran Isobarik", desc: "Tekanan konstan" },
+            { title: "3→4: Ekspansi Adiabatik", desc: "Volume ↑, Tekanan ↓" },
+            { title: "4→1: Pembuangan Isokhorik", desc: "Volume konstan" },
+          ],
+          efficiency_formula: "🔢 Rumus Efisiensi Diesel",
+          formula_desc: "r = rasio kompresi, ρ = rasio cut-off, γ = rasio panas spesifik",
+          application: "Aplikasi Marine: Mesin diesel kapal menggunakan siklus dual (gabungan Otto-Diesel) untuk optimasi efisiensi dan tenaga.",
+        },
+        combustion: {
+            title: "1.4.1.1.3 Atomisasi & pembakaran bahan bakar diesel",
+            def_title: "Atomisasi & Pembakaran Bahan Bakar",
+            def_desc: "Proses pemecahan bahan bakar menjadi partikel-partikel kecil untuk pembakaran yang optimal.",
+            atomization_process: "💧 Proses Atomisasi",
+            atomization_steps: [
+                { title: "Injeksi", desc: "Tekanan tinggi<br>150-2000 bar" },
+                { title: "Atomisasi", desc: "Partikel 10-50 μm<br>Spray cone" },
+                { title: "Pencampuran", desc: "Dengan udara panas<br>600-800°C" },
+            ],
+            combustion_stages: "🔥 Tahapan Pembakaran",
+            stages: [
+                { id: "1", title: "Ignition Delay:", desc: "Persiapan pembakaran (0.5-1.5 ms)" },
+                { id: "2", title: "Rapid Combustion:", desc: "Pembakaran cepat (1-2 ms)" },
+                { id: "3", title: "Controlled Combustion:", desc: "Pembakaran terkontrol (2-4 ms)" },
+                { id: "4", title: "After Burning:", desc: "Pembakaran lanjutan (1-2 ms)" },
+            ],
+            factors_title: "⚙️ Faktor yang Mempengaruhi",
+            factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
+            factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
+            application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
+        },
+        engine_types: {
+            title: "1.4.1.1.4 Jenis-jenis mesin",
+            def_title: "Klasifikasi Mesin Diesel Kapal",
+            def_desc: "Mesin diesel kapal diklasifikasikan berdasarkan kecepatan, ukuran, dan aplikasinya.",
+            by_speed: "🚢 Berdasarkan Kecepatan",
+            speeds: [
+                { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
+                { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
+                { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
+            ],
+            by_app: "⚙️ Berdasarkan Aplikasi",
+            apps: {
+                main: { title: "Main Engine", points: ["• Propulsi utama kapal", "• Direct drive ke propeller", "• Power: 1000-100,000 HP", "• Crosshead atau Trunk piston"] },
+                aux: { title: "Auxiliary Engine", points: ["• Generator listrik", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
+                dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
+                hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
+            },
+            manufacturers: "🏭 Manufacturer Populer",
+            brands: [
+                { name: "MAN B&W", type: "Low Speed" },
+                { name: "Wärtsilä", type: "Medium Speed" },
+                { name: "Caterpillar", type: "High Speed" },
+                { name: "Mitsubishi", type: "All Types" },
+            ],
+            trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
+        },
+        principles: {
+            title: "1.4.1.1.5 Prinsip-prinsip mesin",
+            def_title: "Prinsip Kerja Mesin Diesel",
+            def_desc: "Prinsip kerja mesin diesel kapal diklasifikasikan menjadi dua: siklus 2-tak (dua langkah) dan 4-tak (empat langkah).",
+            four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
+            four_stroke_steps: [
+                "1. Langkah Hisap (Intake): Piston bergerak turun, katup hisap terbuka, udara segar masuk ke silinder.",
+                "2. Langkah Kompresi (Compression): Piston bergerak naik, kedua katup tertutup, udara dikompresi hingga suhu tinggi.",
+                "3. Langkah Kerja (Power/Expansion): Bahan bakar disemprotkan, terbakar karena suhu tinggi, gas berekspansi mendorong piston turun.",
+                "4. Langkah Buang (Exhaust): Piston bergerak naik, katup buang terbuka, gas sisa pembakaran didorong keluar.",
+            ],
+            four_stroke_note: "Catatan: Satu siklus kerja (menghasilkan tenaga) memerlukan dua putaran poros engkol (720°).",
+            two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
+            two_stroke_steps: [
+                "1. Langkah Kompresi & Pembuangan: Piston bergerak naik, katup buang (exhaust valve) tertutup. Udara di dalam silinder dikompresi.",
+                "2. Langkah Kerja & Pembilasan (Scavenging): Bahan bakar diinjeksikan dan terbakar, mendorong piston turun. Piston melewati lubang bilas (scavenging port) yang terbuka, gas sisa didorong keluar oleh udara segar yang masuk.",
+            ],
+            two_stroke_note: "Catatan: Satu siklus kerja (menghasilkan tenaga) memerlukan satu putaran poros engkol (360°). Mesin 2-tak lebih sederhana namun efisiensi pembilasan kurang sempurna.",
+        },
+        construction: {
+            title: "1.4.1.1.6 Konstruksi dasar",
+            def_title: "Konstruksi Dasar Mesin Diesel",
+            def_desc: "Struktur dasar mesin diesel terdiri dari bagian-bagian diam dan bagian-bagian bergerak yang bekerja sama menghasilkan daya.",
+            stationary_title: "🔩 Bagian Diam (Stationary Parts)",
+            stationary_parts: [
+                "• Bedplate: Dasar mesin, menopang komponen berat seperti crankshaft.",
+                "• Frame/A-frame: Struktur vertikal yang menghubungkan bedplate dengan blok silinder.",
+                "• Cylinder Block: Menampung liner silinder dan jalur pendinginan.",
+                "• Cylinder Head: Penutup silinder tempat katup dan injektor bahan bakar berada.",
+            ],
+            moving_title: "⚙️ Bagian Bergerak (Moving Parts)",
+            moving_parts: [
+                "• Piston: Bergerak naik-turun di dalam silinder, menerima tekanan dari pembakaran.",
+                "• Connecting Rod: Menghubungkan piston dengan crankshaft.",
+                "• Crankshaft: Mengubah gerakan linear piston menjadi gerakan rotasi.",
+                "• Flywheel: Menyimpan energi kinetik untuk menjaga putaran mesin stabil.",
+            ],
+        },
+        large_bore: {
+            title: "1.4.1.1.6.a Detail mesin (dua langkah) bore besar",
+            def_title: "Detail Mesin 2-Tak Bore Besar",
+            def_desc: "Mesin ini dirancang untuk daya tinggi dan kecepatan rendah, umumnya sebagai mesin penggerak utama kapal besar.",
+            features_title: "🏗️ Fitur Konstruksi Utama",
+            features: [
+                "• Crosshead: Menghubungkan piston dengan connecting rod melalui piston rod, memisahkan gaya samping dari piston.",
+                "• Scavenging Ports: Lubang pada liner silinder untuk masuknya udara bilas, dikontrol oleh gerakan piston.",
+                "• Exhaust Valve (Katup Buang): Katup besar di tengah cylinder head untuk mengeluarkan gas buang, dikontrol secara hidraulis atau mekanis.",
+                "• Piston Rod & Gland Box: Menghubungkan piston ke crosshead dan mencegah kebocoran minyak pelumas crankcase ke ruang pembakaran.",
+                "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
+            ],
+            advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
+        },
+        medium_speed: {
+            title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
+            def_title: "Detail Mesin 4-Tak Kecepatan Menengah & Tinggi",
+            def_desc: "Mesin ini digunakan sebagai mesin penggerak utama pada kapal yang lebih kecil atau sebagai mesin bantu (auxiliary engine) untuk generator listrik.",
+            features_title: "🏗️ Fitur Konstruksi Utama",
+            features: [
+                "• Trunk Piston: Piston yang juga berfungsi sebagai crosshead, menahan gaya samping dan gaya aksial.",
+                "• Cylinder Head with Valves: Setiap silinder memiliki katup hisap (intake valve) dan katup buang (exhaust valve) yang dikontrol oleh mekanisme katup (camshaft).",
+                "• Connecting Rod: Menghubungkan langsung trunk piston ke crankshaft.",
+                "• Wet or Dry Sump: Menggunakan sistem pelumasan basah (wet sump) atau kering (dry sump), di mana minyak pelumas juga melumasi bearing crankshaft.",
+                "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
+            ],
+            advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
+        },
+      },
+    },
+    learning: {
+      title: "Tujuan Pembelajaran",
+      objectives: [
+        { title: "Siklus Mesin Kalor & Gas", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
+        { title: "Atomisasi & Pembakaran Bahan Bakar", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
+        { title: "Jenis & Prinsip Mesin", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
+        { title: "Konstruksi Dasar", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
+      ],
+    },
+    references: {
+      title: "Sumber Referensi / References",
+      intro: "Materi ini disusun berdasarkan referensi utama berikut:",
+      list: [
+        "IMO Model Course 7.04",
+        "Pounder's Marine Diesel Engines (8th Edition)",
+        "Basic Engineering Thermodynamics (Harlow) - 5th ed",
+        "Motor Engineering Knowledge for Marine Engineers",
+        "Introduction to Marine Engineering",
+        "STCW 2010 Manila Amendment",
+      ],
+    },
+    footer: {
+      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
+    },
+  },
+  en: {
+    header: {
+      title: "Main Propulsion Engine",
+      school: "Marine Engineering - SMKN 9 Pontianak",
+      competence: "Competence Level",
+      level: "Operational",
+    },
+    nav: {
+      overview: "Overview",
+      topics: "Topics",
+      learning: "Learning Objectives",
+      references: "References",
+    },
+    overview: {
+      function: "Function",
+      function_desc: "Marine Engineering at Operational Level",
+      function_comp: "Competence: Operate Main and Auxiliary Machinery and Associated Control Systems",
+      topic_focus: "Topic Focus",
+      topic_focus_desc: "Basic construction and operation principles of machinery systems",
+      topic_focus_engine: "(Marine Diesel Engine)",
+    },
+    topics: {
+      title: "Unit & Sub-topics",
+      unit: "1.4.1.1 Marine Diesel Engine",
+      items: {
+        heat_cycle: {
+          title: "1.4.1.1.1 Heat-engine cycle",
+          def_title: "Definition of Heat-Engine Cycle",
+          def_desc: "A heat-engine cycle is a series of thermodynamic processes that repeatedly convert heat energy into mechanical work.",
+          otto_title: "🔥 Otto Cycle (Gasoline)",
+          otto_points: ["• Constant volume combustion", "• Compression ratio 8:1 - 12:1", "• Efficiency 25-30%"],
+          diesel_title: "⚡ Diesel Cycle",
+          diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
+          important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
+        },
+        gas_cycle: {
+          title: "1.4.1.1.2 Ideal gas cycle",
+          def_title: "Ideal Gas Cycle in Diesel Engines",
+          def_desc: "A theoretical model describing thermodynamic processes in an engine assuming a perfect gas.",
+          pv_diagram: "📊 P-V (Pressure-Volume) Diagram",
+          pv_steps: [
+            { title: "1→2: Adiabatic Compression", desc: "Volume ↓, Pressure ↑" },
+            { title: "2→3: Isobaric Combustion", desc: "Constant pressure" },
+            { title: "3→4: Adiabatic Expansion", desc: "Volume ↑, Pressure ↓" },
+            { title: "4→1: Isochoric Heat Rejection", desc: "Constant volume" },
+          ],
+          efficiency_formula: "🔢 Diesel Efficiency Formula",
+          formula_desc: "r = compression ratio, ρ = cut-off ratio, γ = specific heat ratio",
+          application: "Marine Application: Ship diesel engines use a dual cycle (combined Otto-Diesel) to optimize efficiency and power.",
+        },
+        combustion: {
+            title: "1.4.1.1.3 Diesel engine fuel atomization & combustion",
+            def_title: "Fuel Atomization & Combustion",
+            def_desc: "The process of breaking down fuel into fine particles for optimal combustion.",
+            atomization_process: "💧 Atomization Process",
+            atomization_steps: [
+                { title: "Injection", desc: "High pressure<br>150-2000 bar" },
+                { title: "Atomization", desc: "Particles 10-50 μm<br>Spray cone" },
+                { title: "Mixing", desc: "With hot air<br>600-800°C" },
+            ],
+            combustion_stages: "🔥 Combustion Stages",
+            stages: [
+                { id: "1", title: "Ignition Delay:", desc: "Preparation for combustion (0.5-1.5 ms)" },
+                { id: "2", title: "Rapid Combustion:", desc: "Fast combustion (1-2 ms)" },
+                { id: "3", title: "Controlled Combustion:", desc: "Controlled burning (2-4 ms)" },
+                { id: "4", title: "After Burning:", desc: "Late combustion (1-2 ms)" },
+            ],
+            factors_title: "⚙️ Influencing Factors",
+            factors_list1: ["• Fuel injection pressure", "• Compressed air temperature", "• Atomization quality (droplet size)"],
+            factors_list2: ["• Injection timing", "• In-cylinder air turbulence", "• Fuel cetane number"],
+            application: "Marine Application: Ship engines use Heavy Fuel Oil (HFO) which requires special heating and atomization for optimal combustion.",
+        },
+        engine_types: {
+            title: "1.4.1.1.4 Engine types",
+            def_title: "Classification of Marine Diesel Engines",
+            def_desc: "Marine diesel engines are classified by speed, size, and application.",
+            by_speed: "🚢 By Speed",
+            speeds: [
+                { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
+                { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
+                { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
+            ],
+            by_app: "⚙️ By Application",
+            apps: {
+                main: { title: "Main Engine", points: ["• Main ship propulsion", "• Direct drive to propeller", "• Power: 1000-100,000 HP", "• Crosshead or Trunk piston"] },
+                aux: { title: "Auxiliary Engine", points: ["• Electrical generator", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
+                dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
+                hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
+            },
+            manufacturers: "🏭 Popular Manufacturers",
+            brands: [
+                { name: "MAN B&W", type: "Low Speed" },
+                { name: "Wärtsilä", type: "Medium Speed" },
+                { name: "Caterpillar", type: "High Speed" },
+                { name: "Mitsubishi", type: "All Types" },
+            ],
+            trend: "Modern Trend: Modern marine diesel engines use common rail technology, electronic control, and SCR systems to reduce NOx and SOx emissions.",
+        },
+        principles: {
+            title: "1.4.1.1.5 Engine principles",
+            def_title: "Working Principles of Diesel Engines",
+            def_desc: "The working principle of marine diesel engines is classified into two types: 2-stroke cycle and 4-stroke cycle.",
+            four_stroke_title: "⚙️ 4-Stroke Engine Cycle",
+            four_stroke_steps: [
+                "1. Intake Stroke: Piston moves down, intake valve opens, fresh air enters the cylinder.",
+                "2. Compression Stroke: Piston moves up, both valves are closed, air is compressed to a high temperature.",
+                "3. Power/Expansion Stroke: Fuel is injected, ignites due to high temperature, expanding gas pushes the piston down.",
+                "4. Exhaust Stroke: Piston moves up, exhaust valve opens, residual combustion gases are pushed out.",
+            ],
+            four_stroke_note: "Note: One power cycle requires two crankshaft revolutions (720°).",
+            two_stroke_title: "⚙️ 2-Stroke Engine Cycle",
+            two_stroke_steps: [
+                "1. Compression & Exhaust Stroke: Piston moves up, closing the scavenging ports and exhaust valve. Air in the cylinder is compressed.",
+                "2. Power & Scavenging Stroke: Fuel is injected and combusts, pushing the piston down. The piston uncovers the scavenging ports, and fresh air pushes out the exhaust gases.",
+            ],
+            two_stroke_note: "Note: One power cycle requires one crankshaft revolution (360°). 2-stroke engines are simpler but have less perfect scavenging efficiency.",
+        },
+        construction: {
+            title: "1.4.1.1.6 Basic construction",
+            def_title: "Basic Construction of a Diesel Engine",
+            def_desc: "The basic structure of a diesel engine consists of stationary and moving parts that work together to produce power.",
+            stationary_title: "🔩 Stationary Parts",
+            stationary_parts: [
+                "• Bedplate: The foundation of the engine, supporting heavy components like the crankshaft.",
+                "• Frame/A-frame: The vertical structure connecting the bedplate to the cylinder block.",
+                "• Cylinder Block: Houses the cylinder liners and cooling passages.",
+                "• Cylinder Head: The cover for the cylinder, containing valves and fuel injectors.",
+            ],
+            moving_title: "⚙️ Moving Parts",
+            moving_parts: [
+                "• Piston: Moves up and down inside the cylinder, receiving pressure from combustion.",
+                "• Connecting Rod: Connects the piston to the crankshaft.",
+                "• Crankshaft: Converts the linear motion of the piston into rotational motion.",
+                "• Flywheel: Stores kinetic energy to maintain stable engine rotation.",
+            ],
+        },
+        large_bore: {
+            title: "1.4.1.1.6.a Large-bore (two-stroke) engine details",
+            def_title: "Details of Large-Bore 2-Stroke Engines",
+            def_desc: "These engines are designed for high power and low speed, typically as the main propulsion for large ships.",
+            features_title: "🏗️ Main Construction Features",
+            features: [
+                "• Crosshead: Connects the piston to the connecting rod via a piston rod, separating side forces from the piston.",
+                "• Scavenging Ports: Openings in the cylinder liner for scavenge air entry, controlled by piston movement.",
+                "• Exhaust Valve: A large valve in the center of the cylinder head to release exhaust gases, controlled hydraulically or mechanically.",
+                "• Piston Rod & Gland Box: Connects the piston to the crosshead and prevents crankcase lube oil leakage into the combustion space.",
+                "• Separate Crankcase: A separate space between the crankcase and cylinders to prevent lube oil contamination.",
+            ],
+            advantage: "Advantages: High power, high torque at low RPM, and excellent thermal efficiency. Suitable for direct drive propulsion.",
+        },
+        medium_speed: {
+            title: "1.4.1.1.6.b Medium-speed & high-speed (four-stroke) diesel engines",
+            def_title: "Details of Medium & High-Speed 4-Stroke Engines",
+            def_desc: "These engines are used as main propulsion on smaller vessels or as auxiliary engines for power generation.",
+            features_title: "🏗️ Main Construction Features",
+            features: [
+                "• Trunk Piston: A piston that also acts as a crosshead, absorbing both side and axial forces.",
+                "• Cylinder Head with Valves: Each cylinder has intake and exhaust valves controlled by a valve mechanism (camshaft).",
+                "• Connecting Rod: Directly connects the trunk piston to the crankshaft.",
+                "• Wet or Dry Sump: Uses a wet or dry sump lubrication system, where oil also lubricates crankshaft bearings.",
+                "• Geared Drive: Often requires a gearbox to match engine speed with propeller speed.",
+            ],
+            advantage: "Advantages: More compact size, lighter weight, and greater flexibility. Suitable for auxiliary engines or geared propulsion.",
+        },
+      },
+    },
+    learning: {
+      title: "Learning Objectives",
+      objectives: [
+        { title: "Heat-Engine & Gas Cycles", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
+        { title: "Fuel Atomization & Combustion", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
+        { title: "Engine Types & Principles", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
+        { title: "Basic Construction", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
+      ],
+    },
+    references: {
+      title: "References",
+      intro: "This material is compiled based on the following main references:",
+      list: [
+        "IMO Model Course 7.04",
+        "Pounder's Marine Diesel Engines (8th Edition)",
+        "Basic Engineering Thermodynamics (Harlow) - 5th ed",
+        "Motor Engineering Knowledge for Marine Engineers",
+        "Introduction to Marine Engineering",
+        "STCW 2010 Manila Amendment",
+      ],
+    },
+    footer: {
+      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
+    },
+  },
+};
+
+type Language = "id" | "en";
+type Section = "overview" | "topics" | "learning" | "references";
+
+const TopicItem: FC<{
+  topicId: string;
+  title: string;
+  isExpanded: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+  className?: string;
+}> = ({ topicId, title, isExpanded, onToggle, children, className }) => (
+  <div className={cn("p-3 rounded-lg border border-gray-200 transition-all duration-200 ease-in-out", className)}>
+    <div
+      className="flex items-center justify-between cursor-pointer"
+      onClick={onToggle}
+    >
+      <span className="font-medium text-gray-700">{title}</span>
+      <ChevronRight
+        className={cn("w-5 h-5 text-gray-400 transform transition-transform", {
+          "rotate-90": isExpanded,
+        })}
+      />
+    </div>
+    {isExpanded && <div className="topic-content mt-3">{children}</div>}
+  </div>
+);
+
+const MarineEngineeringPage = () => {
+  const [lang, setLang] = useState<Language>("id");
+  const [activeSection, setActiveSection] = useState<Section>("overview");
+  const [expandedTopics, setExpandedTopics] = useState<Set<string>>(new Set());
+
+  const t = translations[lang];
+
+  const toggleLanguage = () => setLang(lang === "id" ? "en" : "id");
+
+  const toggleTopic = (topicId: string) => {
+    setExpandedTopics((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(topicId)) {
+        newSet.delete(topicId);
+      } else {
+        newSet.add(topicId);
+      }
+      return newSet;
+    });
+  };
+
+  const NavButton: FC<{ sectionId: Section; children: ReactNode }> = ({ sectionId, children }) => (
+    <button
+      onClick={() => setActiveSection(sectionId)}
+      className={cn(
+        "py-4 px-2 border-b-2 font-medium",
+        activeSection === sectionId
+          ? "border-blue-500 text-blue-600"
+          : "border-transparent text-gray-500 hover:text-blue-600"
+      )}
+    >
+      {children}
+    </button>
+  );
+
+  return (
+    <div className="bg-gray-50 font-sans w-full max-w-full p-0 text-left">
+      <header className="text-white shadow-lg bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500">
+        <div className="container mx-auto px-6 py-8">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                <svg className="w-8 h-8 text-blue-600 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold">{t.header.title}</h1>
+                <p className="text-blue-100">{t.header.school}</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+                <div className="text-right">
+                    <p className="text-sm text-blue-100">{t.header.competence}</p>
+                    <p className="font-semibold">{t.header.level}</p>
+                </div>
+                <Button onClick={toggleLanguage} variant="secondary" size="sm">
+                    {lang === 'id' ? 'EN' : 'ID'}
+                </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav className="bg-white shadow-md sticky top-0 z-50">
+        <div className="container mx-auto px-6">
+          <div className="flex space-x-8">
+            <NavButton sectionId="overview">{t.nav.overview}</NavButton>
+            <NavButton sectionId="topics">{t.nav.topics}</NavButton>
+            <NavButton sectionId="learning">{t.nav.learning}</NavButton>
+            <NavButton sectionId="references">{t.nav.references}</NavButton>
+          </div>
+        </div>
+      </nav>
+
+      <main className="container mx-auto px-6 py-8">
+        {activeSection === 'overview' && (
+          <section id="overview">
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+                <div className="bg-white rounded-xl shadow-lg p-8 transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-2xl">
+                    <div className="flex items-center mb-6">
+                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4"><Star className="w-6 h-6 text-blue-600" /></div>
+                        <h2 className="text-2xl font-bold text-gray-800">{t.overview.function}</h2>
+                    </div>
+                    <p className="text-gray-600 leading-relaxed">
+                        <strong>{t.overview.function_desc}</strong><br />
+                        {t.overview.function_comp}
+                    </p>
+                </div>
+                <div className="bg-white rounded-xl shadow-lg p-8 transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-2xl">
+                    <div className="flex items-center mb-6">
+                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4"><CheckCircle className="w-6 h-6 text-green-600" /></div>
+                        <h2 className="text-2xl font-bold text-gray-800">{t.overview.topic_focus}</h2>
+                    </div>
+                    <p className="text-gray-600 leading-relaxed">
+                        {t.overview.topic_focus_desc}<br />
+                        <strong>{t.overview.topic_focus_engine}</strong>
+                    </p>
+                </div>
+            </div>
+          </section>
+        )}
+        
+        {activeSection === 'topics' && (
+            <section id="topics">
+                <div className="bg-white rounded-xl shadow-lg p-8">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.topics.title}</h2>
+                    <div className="space-y-4">
+                        <div className="border-l-4 border-blue-500 pl-6 py-4">
+                            <h3 className="text-xl font-semibold text-gray-800 mb-4">{t.topics.unit}</h3>
+                            <div className="space-y-3">
+                                {/* Heat-engine cycle */}
+                                <TopicItem topicId="heat_cycle" title={t.topics.items.heat_cycle.title} isExpanded={expandedTopics.has('heat_cycle')} onToggle={() => toggleTopic('heat_cycle')}>
+                                    <div className="bg-blue-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-blue-800 mb-2">{t.topics.items.heat_cycle.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.heat_cycle.def_desc}</p>
+                                        <div className="grid md:grid-cols-2 gap-4 mt-4">
+                                            <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.heat_cycle.otto_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.heat_cycle.otto_points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                            <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.heat_cycle.diesel_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.heat_cycle.diesel_points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                        </div>
+                                        <div className="mt-4 p-3 bg-yellow-50 rounded border-l-4 border-yellow-400"><p className="text-sm text-yellow-800"><strong>{lang === 'id' ? 'Penting' : 'Important'}:</strong> {t.topics.items.heat_cycle.important.split(': ')[1]}</p></div>
+                                    </div>
+                                </TopicItem>
+                                {/* Ideal gas cycle */}
+                                <TopicItem topicId="gas_cycle" title={t.topics.items.gas_cycle.title} isExpanded={expandedTopics.has('gas_cycle')} onToggle={() => toggleTopic('gas_cycle')}>
+                                    <div className="bg-green-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-green-800 mb-2">{t.topics.items.gas_cycle.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.gas_cycle.def_desc}</p>
+                                        <div className="space-y-3">
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.pv_diagram}</h5>
+                                                <div className="grid grid-cols-2 gap-2 text-xs">
+                                                    {t.topics.items.gas_cycle.pv_steps.map((step, i) => (
+                                                        <div key={i} className={cn("p-2 rounded", ["bg-blue-100", "bg-red-100", "bg-yellow-100", "bg-gray-100"][i])}>
+                                                            <strong>{step.title}</strong><br />
+                                                            <span className={cn(["text-blue-700", "text-red-700", "text-yellow-700", "text-gray-700"][i])}>{step.desc}</span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.efficiency_formula}</h5>
+                                                <div className="bg-gray-100 p-2 rounded font-mono text-sm">η = 1 - (1/r^(γ-1)) × [(ρ^γ - 1)/(γ(ρ - 1))]</div>
+                                                <p className="text-xs text-gray-600 mt-2">{t.topics.items.gas_cycle.formula_desc}</p>
+                                            </div>
+                                        </div>
+                                        <div className="mt-4 p-3 bg-green-100 rounded border-l-4 border-green-400"><p className="text-sm text-green-800">{t.topics.items.gas_cycle.application}</p></div>
+                                    </div>
+                                </TopicItem>
+                                {/* All other topics... */}
+                                <TopicItem topicId="combustion" title={t.topics.items.combustion.title} isExpanded={expandedTopics.has('combustion')} onToggle={() => toggleTopic('combustion')}>
+                                    <div className="bg-orange-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-orange-800 mb-2">{t.topics.items.combustion.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.combustion.def_desc}</p>
+                                        <div className="space-y-4">
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.combustion.atomization_process}</h5>
+                                                <div className="grid md:grid-cols-3 gap-2 text-xs">
+                                                    {t.topics.items.combustion.atomization_steps.map((step, i) => (
+                                                        <div key={i} className={cn("p-2 rounded text-center", ["bg-blue-50", "bg-green-50", "bg-red-50"][i])}>
+                                                            <div className={cn("font-semibold", ["text-blue-800", "text-green-800", "text-red-800"][i])}>{step.title}</div>
+                                                            <div className={cn(["text-blue-600", "text-green-600", "text-red-600"][i])} dangerouslySetInnerHTML={{ __html: step.desc }} />
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.combustion.combustion_stages}</h5>
+                                                <div className="space-y-2">
+                                                    {t.topics.items.combustion.stages.map((stage, i) => (
+                                                        <div key={i} className="flex items-center space-x-3">
+                                                            <div className={cn("w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold", ["bg-yellow-400", "bg-orange-400", "bg-red-400", "bg-gray-400"][i])}>{stage.id}</div>
+                                                            <div className="text-sm"><strong>{stage.title}</strong> {stage.desc}</div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.combustion.factors_title}</h5>
+                                                <div className="grid md:grid-cols-2 gap-2 text-xs">
+                                                    <ul className="space-y-1">{t.topics.items.combustion.factors_list1.map(f=><li key={f}>{f}</li>)}</ul>
+                                                    <ul className="space-y-1">{t.topics.items.combustion.factors_list2.map(f=><li key={f}>{f}</li>)}</ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="mt-4 p-3 bg-orange-100 rounded border-l-4 border-orange-400"><p className="text-sm text-orange-800">{t.topics.items.combustion.application}</p></div>
+                                    </div>
+                                </TopicItem>
+                                <TopicItem topicId="engine_types" title={t.topics.items.engine_types.title} isExpanded={expandedTopics.has('engine_types')} onToggle={() => toggleTopic('engine_types')}>
+                                    <div className="bg-purple-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-purple-800 mb-2">{t.topics.items.engine_types.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.engine_types.def_desc}</p>
+                                        <div className="space-y-4">
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.engine_types.by_speed}</h5>
+                                                <div className="grid md:grid-cols-3 gap-3">
+                                                    {t.topics.items.engine_types.speeds.map((s, i) => (
+                                                        <div key={i} className={cn("p-3 rounded border-l-4", ["border-red-400 bg-red-50", "border-yellow-400 bg-yellow-50", "border-green-400 bg-green-50"][i])}>
+                                                            <h6 className={cn("font-semibold text-sm", ["text-red-800", "text-yellow-800", "text-green-800"][i])}>{s.title}</h6>
+                                                            <div className={cn("text-xs mt-1", ["text-red-700", "text-yellow-700", "text-green-700"][i])}>
+                                                                <div>{s.rpm}</div><div>{s.use}</div><div>{s.type}</div><div>{s.bore}</div>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.engine_types.by_app}</h5>
+                                                <div className="grid md:grid-cols-2 gap-3">
+                                                    <div className="space-y-2">
+                                                        <div className="bg-blue-50 p-2 rounded"><h6 className="font-semibold text-blue-800 text-sm">{t.topics.items.engine_types.apps.main.title}</h6><ul className="text-xs text-blue-700 mt-1 space-y-1">{t.topics.items.engine_types.apps.main.points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                                        <div className="bg-orange-50 p-2 rounded"><h6 className="font-semibold text-orange-800 text-sm">{t.topics.items.engine_types.apps.aux.title}</h6><ul className="text-xs text-orange-700 mt-1 space-y-1">{t.topics.items.engine_types.apps.aux.points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                                    </div>
+                                                    <div className="space-y-2">
+                                                        <div className="bg-indigo-50 p-2 rounded"><h6 className="font-semibold text-indigo-800 text-sm">{t.topics.items.engine_types.apps.dual.title}</h6><ul className="text-xs text-indigo-700 mt-1 space-y-1">{t.topics.items.engine_types.apps.dual.points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                                        <div className="bg-teal-50 p-2 rounded"><h6 className="font-semibold text-teal-800 text-sm">{t.topics.items.engine_types.apps.hybrid.title}</h6><ul className="text-xs text-teal-700 mt-1 space-y-1">{t.topics.items.engine_types.apps.hybrid.points.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.engine_types.manufacturers}</h5>
+                                                <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                                                    {t.topics.items.engine_types.brands.map(b => (
+                                                        <div key={b.name} className="bg-gray-100 p-2 rounded text-center"><div className="font-semibold">{b.name}</div><div className="text-gray-600">{b.type}</div></div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="mt-4 p-3 bg-purple-100 rounded border-l-4 border-purple-400"><p className="text-sm text-purple-800">{t.topics.items.engine_types.trend}</p></div>
+                                    </div>
+                                </TopicItem>
+                                <TopicItem topicId="principles" title={t.topics.items.principles.title} isExpanded={expandedTopics.has('principles')} onToggle={() => toggleTopic('principles')}>
+                                    <div className="bg-indigo-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-indigo-800 mb-2">{t.topics.items.principles.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.principles.def_desc}</p>
+                                        <div className="space-y-4">
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.principles.four_stroke_title}</h5>
+                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.four_stroke_steps.map(s=><div key={s}>{s}</div>)}</div>
+                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800"><strong>{lang === 'id' ? 'Catatan' : 'Note'}:</strong> {t.topics.items.principles.four_stroke_note.split(': ')[1]}</div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded border">
+                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.principles.two_stroke_title}</h5>
+                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.two_stroke_steps.map(s=><div key={s}>{s}</div>)}</div>
+                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800"><strong>{lang === 'id' ? 'Catatan' : 'Note'}:</strong> {t.topics.items.principles.two_stroke_note.split(': ')[1]}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </TopicItem>
+                                <TopicItem topicId="construction" title={t.topics.items.construction.title} isExpanded={expandedTopics.has('construction')} onToggle={() => toggleTopic('construction')}>
+                                    <div className="bg-teal-50 p-4 rounded-lg mb-4">
+                                        <h4 className="font-semibold text-teal-800 mb-2">{t.topics.items.construction.def_title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.construction.def_desc}</p>
+                                        <div className="space-y-4">
+                                            <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.construction.stationary_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.construction.stationary_parts.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                            <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.construction.moving_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.construction.moving_parts.map(p=><li key={p}>{p}</li>)}</ul></div>
+                                        </div>
+                                    </div>
+                                </TopicItem>
+                                <div className="ml-6 space-y-3 mt-4">
+                                    <TopicItem topicId="large_bore" title={t.topics.items.large_bore.title} isExpanded={expandedTopics.has('large_bore')} onToggle={() => toggleTopic('large_bore')} className="bg-blue-50">
+                                        <div className="bg-sky-50 p-4 rounded-lg mb-4">
+                                            <h4 className="font-semibold text-sky-800 mb-2">{t.topics.items.large_bore.def_title}</h4>
+                                            <p className="text-gray-700 text-sm mb-3">{t.topics.items.large_bore.def_desc}</p>
+                                            <div className="space-y-4">
+                                                <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.large_bore.features_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.large_bore.features.map(f=><li key={f}>{f}</li>)}</ul></div>
+                                                <div className="mt-4 p-3 bg-blue-100 rounded border-l-4 border-blue-400"><p className="text-sm text-blue-800">{t.topics.items.large_bore.advantage}</p></div>
+                                            </div>
+                                        </div>
+                                    </TopicItem>
+                                    <TopicItem topicId="medium_speed" title={t.topics.items.medium_speed.title} isExpanded={expandedTopics.has('medium_speed')} onToggle={() => toggleTopic('medium_speed')} className="bg-blue-50">
+                                        <div className="bg-amber-50 p-4 rounded-lg mb-4">
+                                            <h4 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.def_title}</h4>
+                                            <p className="text-gray-700 text-sm mb-3">{t.topics.items.medium_speed.def_desc}</p>
+                                            <div className="space-y-4">
+                                                <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.medium_speed.features_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.medium_speed.features.map(f=><li key={f}>{f}</li>)}</ul></div>
+                                                <div className="mt-4 p-3 bg-orange-100 rounded border-l-4 border-orange-400"><p className="text-sm text-orange-800">{t.topics.items.medium_speed.advantage}</p></div>
+                                            </div>
+                                        </div>
+                                    </TopicItem>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        )}
+
+        {activeSection === 'learning' && (
+            <section id="learning">
+                <div className="bg-white rounded-xl shadow-lg p-8">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.learning.title}</h2>
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {t.learning.objectives.map((obj, i) => (
+                            <div key={i} className={cn("p-6 rounded-lg border-l-4", ["from-blue-50 to-blue-100 border-blue-500", "from-green-50 to-green-100 border-green-500", "from-purple-50 to-purple-100 border-purple-500", "from-orange-50 to-orange-100 border-orange-500"][i])} style={{background: `linear-gradient(to right, var(--tw-gradient-stops))`}}>
+                                <div className="flex items-start space-x-4">
+                                    <div className={cn("w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1", ["bg-blue-500", "bg-green-500", "bg-purple-500", "bg-orange-500"][i])}>
+                                        <span className="text-white font-bold text-sm">{i + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-gray-800 mb-2">{obj.title}</h3>
+                                        <p className="text-gray-600 text-sm mb-2">{lang === 'id' ? obj.desc : obj.en_desc}</p>
+                                        <p className="text-gray-500 text-xs italic">{lang === 'id' ? obj.en_desc : obj.desc}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        )}
+
+        {activeSection === 'references' && (
+            <section id="references">
+                <div className="bg-white rounded-xl shadow-lg p-8">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.references.title}</h2>
+                    <div className="space-y-4 text-gray-700">
+                        <p>{t.references.intro}</p>
+                        <ul className="list-disc list-inside space-y-2 text-sm text-gray-600">
+                            {t.references.list.map(ref => <li key={ref}>{ref}</li>)}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        )}
+      </main>
+
+      <footer className="bg-white shadow-inner mt-8">
+        <div className="container mx-auto px-6 py-8 text-center text-gray-500 text-sm">
+          {t.footer.copyright}
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default MarineEngineeringPage;
