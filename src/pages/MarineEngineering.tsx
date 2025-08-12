@@ -73,18 +73,29 @@ const translations = {
         },
         gas_cycle: {
           title: "1.4.1.1.2 Siklus gas ideal",
-          def_title: "Siklus Gas Ideal pada Mesin Diesel",
-          def_desc: "Model teoritis yang menggambarkan proses termodinamika dalam mesin dengan asumsi gas sempurna.",
-          pv_diagram: "📊 Diagram P-V (Pressure-Volume)",
-          pv_steps: [
-            { title: "1→2: Kompresi Adiabatik", desc: "Volume ↓, Tekanan ↑" },
-            { title: "2→3: Pembakaran Isobarik", desc: "Tekanan konstan" },
-            { title: "3→4: Ekspansi Adiabatik", desc: "Volume ↑, Tekanan ↓" },
-            { title: "4→1: Pembuangan Isokhorik", desc: "Volume konstan" },
+          def_title: "Definisi Siklus Gas Ideal",
+          def_desc: "Siklus gas ideal adalah siklus termodinamika yang menggunakan gas sempurna (ideal) sebagai fluida kerjanya. Ini adalah model teoretis yang menyederhanakan perilaku mesin nyata untuk analisis.",
+          cycles_intro: "Berikut adalah beberapa siklus gas ideal utama dan mesin praktis yang dimodelkannya:",
+          cycle_types: [
+            { name: "Siklus Otto", pv_diagram_desc: "Proses: Kompresi adiabatik, penambahan panas isokhorik (volume konstan), ekspansi adiabatik, pembuangan panas isokhorik.", engine_type: "Mesin Praktis: Mesin bensin (motor bakar torak) dengan pengapian busi.", max_vals: "Maksimum: ~60 bar & ~2500°C." },
+            { name: "Siklus Diesel", pv_diagram_desc: "Proses: Kompresi adiabatik, penambahan panas isobarik (tekanan konstan), ekspansi adiabatik, pembuangan panas isokhorik.", engine_type: "Mesin Praktis: Mesin diesel (motor bakar torak) dengan pengapian kompresi.", max_vals: "Maksimum: ~120 bar & ~2000°C." },
+            { name: "Siklus Ganda (Dual)", pv_diagram_desc: "Proses: Kombinasi Otto & Diesel. Penambahan panas terjadi sebagian pada volume konstan dan sebagian pada tekanan konstan.", engine_type: "Mesin Praktis: Model akurat untuk mesin diesel modern berkecepatan tinggi.", max_vals: "Maksimum: ~150 bar & ~2200°C." },
+            { name: "Siklus Joule (Brayton)", pv_diagram_desc: "Proses: Kompresi adiabatik, penambahan panas isobarik, ekspansi adiabatik, pembuangan panas isobarik.", engine_type: "Mesin Praktis: Turbin gas, mesin jet.", max_vals: "Maksimum: ~30 bar & ~1400°C." }
           ],
-          efficiency_formula: "🔢 Rumus Efisiensi Diesel",
-          formula_desc: "r = rasio kompresi, ρ = rasio cut-off, γ = rasio panas spesifik",
-          application: "Aplikasi Marine: Mesin diesel kapal menggunakan siklus dual (gabungan Otto-Diesel) untuk optimasi efisiensi dan tenaga.",
+          acting_title: "Single-Acting vs. Double-Acting",
+          acting_desc: "Istilah ini berlaku untuk mesin torak (reciprocating):",
+          single_acting: "<strong>Single-Acting (Kerja Tunggal):</strong> Fluida kerja hanya bekerja pada satu sisi piston. Hampir semua mesin modern adalah single-acting.",
+          double_acting: "<strong>Double-Acting (Kerja Ganda):</strong> Fluida kerja bekerja secara bergantian pada kedua sisi piston, menghasilkan langkah kerja pada setiap gerakan. Umumnya ditemukan pada mesin uap atau kompresor besar.",
+          timing_diagram_title: "Diagram Waktu Katup (Contoh Diesel 4-Tak)",
+          timing_diagram_intro: "Diagram ini menunjukkan sudut engkol (crank angle) saat katup membuka dan menutup untuk mengoptimalkan kinerja mesin.",
+          timing_events: [
+            { event: "Katup Hisap Buka (IVO)", angle: "10-20° Sebelum TMA" },
+            { event: "Katup Hisap Tutup (IVC)", angle: "30-40° Setelah TMB" },
+            { event: "Injeksi Bahan Bakar Mulai", angle: "5-15° Sebelum TMA" },
+            { event: "Katup Buang Buka (EVO)", angle: "40-50° Sebelum TMB" },
+            { event: "Katup Buang Tutup (EVC)", angle: "10-20° Setelah TMA" }
+          ],
+          timing_note: "Catatan: Adanya 'valve overlap' (katup hisap dan buang terbuka bersamaan di sekitar TMA) membantu membersihkan sisa gas buang (scavenging)."
         },
         combustion: {
             title: "1.4.1.1.3 Atomisasi & pembakaran bahan bakar diesel",
@@ -136,22 +147,22 @@ const translations = {
         },
         principles: {
             title: "1.4.1.1.5 Prinsip-prinsip mesin",
-            def_title: "Prinsip Kerja Mesin Diesel",
-            def_desc: "Prinsip kerja mesin diesel kapal diklasifikasikan menjadi dua: siklus 2-tak (dua langkah) dan 4-tak (empat langkah).",
+            def_title: "Prinsip Kerja Mesin Diesel & Bensin",
+            def_desc: "Prinsip kerja mesin torak diklasifikasikan menjadi siklus 2-tak dan 4-tak, dengan perbedaan kunci antara mesin diesel dan bensin.",
             four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
             four_stroke_steps: [
-                "1. Langkah Hisap (Intake): Piston bergerak turun, katup hisap terbuka, udara segar masuk ke silinder.",
-                "2. Langkah Kompresi (Compression): Piston bergerak naik, kedua katup tertutup, udara dikompresi hingga suhu tinggi.",
-                "3. Langkah Kerja (Power/Expansion): Bahan bakar disemprotkan, terbakar karena suhu tinggi, gas berekspansi mendorong piston turun.",
-                "4. Langkah Buang (Exhaust): Piston bergerak naik, katup buang terbuka, gas sisa pembakaran didorong keluar.",
+                { title: "1. Langkah Hisap", desc: "Piston turun, katup hisap terbuka. <strong>Diesel:</strong> Hanya udara masuk. <strong>Bensin:</strong> Campuran udara-bensin masuk." },
+                { title: "2. Langkah Kompresi", desc: "Piston naik, katup tertutup, memampatkan isi silinder dan menaikkan suhunya." },
+                { title: "3. Langkah Kerja", desc: "<strong>Diesel:</strong> Bahan bakar diinjeksikan ke udara panas & terbakar sendiri. <strong>Bensin:</strong> Busi menyalakan campuran udara-bensin. Ledakan mendorong piston turun." },
+                { title: "4. Langkah Buang", desc: "Piston naik, katup buang terbuka, mendorong gas sisa keluar." }
             ],
-            four_stroke_note: "Catatan: Satu siklus kerja (menghasilkan tenaga) memerlukan dua putaran poros engkol (720°).",
+            four_stroke_note: "Satu siklus kerja memerlukan dua putaran poros engkol (720°).",
             two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
             two_stroke_steps: [
-                "1. Langkah Kompresi & Pembuangan: Piston bergerak naik, katup buang (exhaust valve) tertutup. Udara di dalam silinder dikompresi.",
-                "2. Langkah Kerja & Pembilasan (Scavenging): Bahan bakar diinjeksikan dan terbakar, mendorong piston turun. Piston melewati lubang bilas (scavenging port) yang terbuka, gas sisa didorong keluar oleh udara segar yang masuk.",
+                { title: "1. Langkah Naik (Kompresi)", desc: "Piston naik, memampatkan udara di atasnya sambil menarik campuran baru ke dalam crankcase di bawahnya." },
+                { title: "2. Langkah Turun (Kerja & Bilas)", desc: "Pembakaran mendorong piston turun. Gerakan ini membuka port buang, lalu port bilas, memungkinkan campuran baru masuk dan mendorong gas sisa keluar (scavenging)." }
             ],
-            two_stroke_note: "Catatan: Satu siklus kerja (menghasilkan tenaga) memerlukan satu putaran poros engkol (360°). Mesin 2-tak lebih sederhana namun efisiensi pembilasan kurang sempurna.",
+            two_stroke_note: "Satu siklus kerja memerlukan satu putaran poros engkol (360°).",
         },
         construction: {
             title: "1.4.1.1.6 Konstruksi dasar",
@@ -296,18 +307,29 @@ const translations = {
         },
         gas_cycle: {
           title: "1.4.1.1.2 Ideal gas cycle",
-          def_title: "Ideal Gas Cycle in Diesel Engines",
-          def_desc: "A theoretical model describing thermodynamic processes in an engine assuming a perfect gas.",
-          pv_diagram: "📊 P-V (Pressure-Volume) Diagram",
-          pv_steps: [
-            { title: "1→2: Adiabatic Compression", desc: "Volume ↓, Pressure ↑" },
-            { title: "2→3: Isobaric Combustion", desc: "Constant pressure" },
-            { title: "3→4: Adiabatic Expansion", desc: "Volume ↑, Pressure ↓" },
-            { title: "4→1: Isochoric Heat Rejection", desc: "Constant volume" },
+          def_title: "Definition of Ideal Gas Cycle",
+          def_desc: "An ideal gas cycle is a thermodynamic cycle that uses a perfect (ideal) gas as its working fluid. It is a theoretical model that simplifies the behavior of real engines for analysis.",
+          cycles_intro: "The following are key ideal gas cycles and the practical engines they model:",
+          cycle_types: [
+            { name: "Otto Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isochoric (constant volume) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Spark-ignition reciprocating engine (gasoline engine).", max_vals: "Maximums: ~60 bar & ~2500°C." },
+            { name: "Diesel Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric (constant pressure) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Compression-ignition reciprocating engine (diesel engine).", max_vals: "Maximums: ~120 bar & ~2000°C." },
+            { name: "Dual Cycle", pv_diagram_desc: "Processes: A combination of Otto & Diesel. Heat addition occurs partly at constant volume and partly at constant pressure.", engine_type: "Practical Engine: An accurate model for modern, high-speed diesel engines.", max_vals: "Maximums: ~150 bar & ~2200°C." },
+            { name: "Joule (Brayton) Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric heat addition, adiabatic expansion, isobaric heat rejection.", engine_type: "Practical Engine: Gas turbine, jet engine.", max_vals: "Maximums: ~30 bar & ~1400°C." }
           ],
-          efficiency_formula: "🔢 Diesel Efficiency Formula",
-          formula_desc: "r = compression ratio, ρ = cut-off ratio, γ = specific heat ratio",
-          application: "Marine Application: Ship diesel engines use a dual cycle (combined Otto-Diesel) to optimize efficiency and power.",
+          acting_title: "Single-Acting vs. Double-Acting",
+          acting_desc: "This term applies to reciprocating engines:",
+          single_acting: "<strong>Single-Acting:</strong> The working fluid acts on only one side of the piston. Nearly all modern engines are single-acting.",
+          double_acting: "<strong>Double-Acting:</strong> The working fluid acts alternately on both sides of the piston, producing a power stroke in each direction. Commonly found in steam engines or large compressors.",
+          timing_diagram_title: "Valve Timing Diagram (Example for 4-Stroke Diesel)",
+          timing_diagram_intro: "This diagram shows the crank angles at which valves open and close to optimize engine performance.",
+          timing_events: [
+            { event: "Intake Valve Opens (IVO)", angle: "10-20° Before TDC" },
+            { event: "Intake Valve Closes (IVC)", angle: "30-40° After BDC" },
+            { event: "Fuel Injection Starts", angle: "5-15° Before TDC" },
+            { event: "Exhaust Valve Opens (EVO)", angle: "40-50° Before BDC" },
+            { event: "Exhaust Valve Closes (EVC)", angle: "10-20° After TDC" }
+          ],
+          timing_note: "Note: The 'valve overlap' (intake and exhaust valves open simultaneously around TDC) helps purge exhaust gases (scavenging)."
         },
         combustion: {
             title: "1.4.1.1.3 Diesel engine fuel atomization & combustion",
@@ -359,22 +381,22 @@ const translations = {
         },
         principles: {
             title: "1.4.1.1.5 Engine principles",
-            def_title: "Working Principles of Diesel Engines",
-            def_desc: "The working principle of marine diesel engines is classified into two types: 2-stroke cycle and 4-stroke cycle.",
+            def_title: "Working Principles of Diesel & Petrol Engines",
+            def_desc: "The working principle of reciprocating engines is classified into 2-stroke and 4-stroke cycles, with key differences between diesel and petrol engines.",
             four_stroke_title: "⚙️ 4-Stroke Engine Cycle",
             four_stroke_steps: [
-                "1. Intake Stroke: Piston moves down, intake valve opens, fresh air enters the cylinder.",
-                "2. Compression Stroke: Piston moves up, both valves are closed, air is compressed to a high temperature.",
-                "3. Power/Expansion Stroke: Fuel is injected, ignites due to high temperature, expanding gas pushes the piston down.",
-                "4. Exhaust Stroke: Piston moves up, exhaust valve opens, residual combustion gases are pushed out.",
+                { title: "1. Intake Stroke", desc: "Piston moves down, intake valve opens. <strong>Diesel:</strong> Air only enters. <strong>Petrol:</strong> Air-fuel mixture enters." },
+                { title: "2. Compression Stroke", desc: "Piston moves up, valves close, compressing the cylinder contents and raising its temperature." },
+                { title: "3. Power Stroke", desc: "<strong>Diesel:</strong> Fuel is injected into hot air & self-ignites. <strong>Petrol:</strong> Spark plug ignites air-fuel mixture. The explosion forces the piston down." },
+                { title: "4. Exhaust Stroke", desc: "Piston moves up, exhaust valve opens, pushing spent gases out." }
             ],
-            four_stroke_note: "Note: One power cycle requires two crankshaft revolutions (720°).",
+            four_stroke_note: "One power cycle requires two crankshaft revolutions (720°).",
             two_stroke_title: "⚙️ 2-Stroke Engine Cycle",
             two_stroke_steps: [
-                "1. Compression & Exhaust Stroke: Piston moves up, closing the scavenging ports and exhaust valve. Air in the cylinder is compressed.",
-                "2. Power & Scavenging Stroke: Fuel is injected and combusts, pushing the piston down. The piston uncovers the scavenging ports, and fresh air pushes out the exhaust gases.",
+                { title: "1. Upstroke (Compression)", desc: "Piston moves up, compressing the air above it while drawing a fresh charge into the crankcase below." },
+                { title: "2. Downstroke (Power & Scavenging)", desc: "Combustion forces the piston down. This movement uncovers the exhaust port, then the transfer port, allowing the new charge to enter and push out exhaust gases." }
             ],
-            two_stroke_note: "Note: One power cycle requires one crankshaft revolution (360°). 2-stroke engines are simpler but have less perfect scavenging efficiency.",
+            two_stroke_note: "One power cycle requires one crankshaft revolution (360°).",
         },
         construction: {
             title: "1.4.1.1.6 Basic construction",
@@ -635,26 +657,40 @@ const MarineEngineeringPage = () => {
                                 <TopicItem topicId="gas_cycle" title={t.topics.items.gas_cycle.title} isExpanded={expandedTopics.has('gas_cycle')} onToggle={() => toggleTopic('gas_cycle')}>
                                     <div className="bg-green-50 p-4 rounded-lg mb-4">
                                         <h4 className="font-semibold text-green-800 mb-2">{t.topics.items.gas_cycle.def_title}</h4>
-                                        <p className="text-gray-700 text-sm mb-3">{t.topics.items.gas_cycle.def_desc}</p>
-                                        <div className="space-y-3">
-                                            <div className="bg-white p-3 rounded border">
-                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.pv_diagram}</h5>
-                                                <div className="grid grid-cols-2 gap-2 text-xs">
-                                                    {t.topics.items.gas_cycle.pv_steps.map((step, i) => (
-                                                        <div key={i} className={cn("p-2 rounded", ["bg-blue-100", "bg-red-100", "bg-yellow-100", "bg-gray-100"][i])}>
-                                                            <strong>{step.title}</strong><br />
-                                                            <span className={cn(["text-blue-700", "text-red-700", "text-yellow-700", "text-gray-700"][i])}>{step.desc}</span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div className="bg-white p-3 rounded border">
-                                                <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.gas_cycle.efficiency_formula}</h5>
-                                                <div className="bg-gray-100 p-2 rounded font-mono text-sm">η = 1 - (1/r^(γ-1)) × [(ρ^γ - 1)/(γ(ρ - 1))]</div>
-                                                <p className="text-xs text-gray-600 mt-2">{t.topics.items.gas_cycle.formula_desc}</p>
+                                        <p className="text-gray-700 text-sm mb-4">{t.topics.items.gas_cycle.def_desc}</p>
+                                        
+                                        <div className="bg-white p-4 rounded-lg border border-gray-200 mb-4">
+                                            <p className="text-sm text-gray-600 mb-3">{t.topics.items.gas_cycle.cycles_intro}</p>
+                                            <div className="grid md:grid-cols-2 gap-3">
+                                                {t.topics.items.gas_cycle.cycle_types.map((cycle, i) => (
+                                                    <div key={i} className="bg-gray-50 p-3 rounded-lg">
+                                                        <h5 className="font-semibold text-gray-800">{cycle.name}</h5>
+                                                        <p className="text-xs text-gray-600 mt-1">{cycle.pv_diagram_desc}</p>
+                                                        <p className="text-xs text-blue-700 mt-1"><strong>{cycle.engine_type.split(':')[0]}:</strong>{cycle.engine_type.split(':')[1]}</p>
+                                                        <p className="text-xs text-red-700 mt-1"><strong>{cycle.max_vals.split(':')[0]}:</strong>{cycle.max_vals.split(':')[1]}</p>
+                                                    </div>
+                                                ))}
                                             </div>
                                         </div>
-                                        <div className="mt-4 p-3 bg-green-100 rounded border-l-4 border-green-400"><p className="text-sm text-green-800">{t.topics.items.gas_cycle.application}</p></div>
+
+                                        <div className="grid md:grid-cols-2 gap-4">
+                                            <div className="bg-white p-4 rounded-lg border border-gray-200">
+                                                <h5 className="font-semibold text-green-800 mb-2">{t.topics.items.gas_cycle.acting_title}</h5>
+                                                <p className="text-sm text-gray-600 mb-3">{t.topics.items.gas_cycle.acting_desc}</p>
+                                                <div className="space-y-2 text-xs">
+                                                    <p dangerouslySetInnerHTML={{ __html: t.topics.items.gas_cycle.single_acting }} />
+                                                    <p dangerouslySetInnerHTML={{ __html: t.topics.items.gas_cycle.double_acting }} />
+                                                </div>
+                                            </div>
+                                            <div className="bg-white p-4 rounded-lg border border-gray-200">
+                                                <h5 className="font-semibold text-green-800 mb-2">{t.topics.items.gas_cycle.timing_diagram_title}</h5>
+                                                <p className="text-sm text-gray-600 mb-3">{t.topics.items.gas_cycle.timing_diagram_intro}</p>
+                                                <ul className="space-y-1 text-xs">
+                                                    {t.topics.items.gas_cycle.timing_events.map(e => <li key={e.event}><strong>{e.event}:</strong> {e.angle}</li>)}
+                                                </ul>
+                                                <p className="text-xs text-gray-600 mt-2 italic">{t.topics.items.gas_cycle.timing_note}</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </TopicItem>
                                 {/* All other topics... */}
@@ -743,16 +779,16 @@ const MarineEngineeringPage = () => {
                                     <div className="bg-indigo-50 p-4 rounded-lg mb-4">
                                         <h4 className="font-semibold text-indigo-800 mb-2">{t.topics.items.principles.def_title}</h4>
                                         <p className="text-gray-700 text-sm mb-3">{t.topics.items.principles.def_desc}</p>
-                                        <div className="space-y-4">
+                                        <div className="grid md:grid-cols-2 gap-4">
                                             <div className="bg-white p-3 rounded border">
                                                 <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.principles.four_stroke_title}</h5>
-                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.four_stroke_steps.map(s=><div key={s}>{s}</div>)}</div>
-                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800"><strong>{lang === 'id' ? 'Catatan' : 'Note'}:</strong> {t.topics.items.principles.four_stroke_note.split(': ')[1]}</div>
+                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.four_stroke_steps.map(s=><div key={s.title}><strong className="text-gray-800">{s.title}:</strong> <span dangerouslySetInnerHTML={{ __html: s.desc }} /></div>)}</div>
+                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800">{t.topics.items.principles.four_stroke_note}</div>
                                             </div>
                                             <div className="bg-white p-3 rounded border">
                                                 <h5 className="font-medium text-gray-800 mb-2">{t.topics.items.principles.two_stroke_title}</h5>
-                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.two_stroke_steps.map(s=><div key={s}>{s}</div>)}</div>
-                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800"><strong>{lang === 'id' ? 'Catatan' : 'Note'}:</strong> {t.topics.items.principles.two_stroke_note.split(': ')[1]}</div>
+                                                <div className="space-y-2 text-xs text-gray-600">{t.topics.items.principles.two_stroke_steps.map(s=><div key={s.title}><strong className="text-gray-800">{s.title}:</strong> <span dangerouslySetInnerHTML={{ __html: s.desc }} /></div>)}</div>
+                                                <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-yellow-800">{t.topics.items.principles.two_stroke_note}</div>
                                             </div>
                                         </div>
                                     </div>
