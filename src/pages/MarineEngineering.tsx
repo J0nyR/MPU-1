@@ -188,6 +188,20 @@ const translations = {
                 { name: "Mitsubishi", type: "All Types" },
             ],
             trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
+            details: {
+                title: "Wawasan Klasifikasi dan Konstruksi Rinci",
+                intro: "Mesin diesel kapal secara umum dikategorikan berdasarkan diameter silinder (bore) dan kecepatan putarannya, yang menentukan konstruksi dan aplikasinya:",
+                points: [
+                    {
+                        title: "Mesin Bore Besar vs. Mesin Kecil",
+                        desc: "Mesin <strong>bore besar</strong> (umumnya kecepatan rendah) dilengkapi dengan <strong>batang torak (piston rod) dan kepala silang (crosshead)</strong>. Sebaliknya, mesin diesel yang lebih kecil (kecepatan menengah/tinggi) menggunakan <strong>piston jenis trunk (trunk piston)</strong> dan <strong>pena torak (gudgeon pin)</strong>."
+                    },
+                    {
+                        title: "Aplikasi Berdasarkan Kecepatan",
+                        desc: "Mesin <strong>kecepatan rendah</strong> hampir selalu terhubung langsung ke baling-baling untuk propulsi utama. Mesin <strong>kecepatan menengah dan tinggi</strong> sering digunakan sebagai penggerak langsung untuk generator listrik. Mesin kecepatan menengah (dan terkadang kecepatan tinggi) juga digunakan untuk propulsi utama, tetapi melalui <strong>gearbox pengurang kecepatan</strong>."
+                    }
+                ]
+            }
         },
         principles: {
             title: "1.4.1.1.5 Prinsip-prinsip mesin",
@@ -466,6 +480,20 @@ const translations = {
                 { name: "Mitsubishi", type: "All Types" },
             ],
             trend: "Modern Trend: Modern marine diesel engines use common rail technology, electronic control, and SCR systems to reduce NOx and SOx emissions.",
+            details: {
+                title: "Detailed Classification and Construction Insights",
+                intro: "Marine diesel engines are broadly categorized by their cylinder bore and rotational speed, which dictates their construction and application:",
+                points: [
+                    {
+                        title: "Large-Bore vs. Smaller Engines",
+                        desc: "<strong>Large-bore</strong> engines (typically low-speed) are fitted with <strong>piston rods and crossheads</strong>. In contrast, smaller diesel engines (medium/high-speed) use <strong>trunk pistons</strong> and <strong>gudgeon pins</strong>."
+                    },
+                    {
+                        title: "Application by Speed",
+                        desc: "<strong>Low-speed engines</strong> are almost always directly connected to the propeller for main propulsion. <strong>Medium and high-speed engines</strong> are often used as direct drives for electrical power generation. Medium-speed engines (and occasionally high-speed ones) are also used for main propulsion, but through a <strong>speed-reduction gearbox</strong>."
+                    }
+                ]
+            }
         },
         principles: {
             title: "1.4.1.1.5 Engine principles",
@@ -927,6 +955,21 @@ const MarineEngineeringPage = () => {
                                             </div>
                                         </div>
                                         <div className="mt-4 p-3 bg-purple-100 rounded border-l-4 border-purple-400"><p className="text-sm text-purple-800">{t.topics.items.engine_types.trend}</p></div>
+                                        
+                                        <hr className="my-6 border-gray-300" />
+
+                                        <div className="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 className="font-semibold text-purple-800 mb-3">{t.topics.items.engine_types.details.title}</h4>
+                                            <p className="text-sm text-gray-600 mb-4">{t.topics.items.engine_types.details.intro}</p>
+                                            <div className="space-y-4">
+                                                {t.topics.items.engine_types.details.points.map((point, index) => (
+                                                    <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                                                        <h5 className="font-semibold text-gray-800">{point.title}</h5>
+                                                        <p className="text-sm text-gray-600 mt-1" dangerouslySetInnerHTML={{ __html: point.desc }} />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
                                     </div>
                                 </TopicItem>
                                 <TopicItem topicId="principles" title={t.topics.items.principles.title} isExpanded={expandedTopics.has('principles')} onToggle={() => toggleTopic('principles')}>
