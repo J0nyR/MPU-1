@@ -349,6 +349,46 @@ const translations = {
                 "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
             ],
             advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
+            details: {
+                auxiliary_services_title: "Penggunaan Mesin Diesel Bantu",
+                auxiliary_services_list: [
+                    "Pembangkit listrik utama kapal",
+                    "Pompa kargo dan ballast",
+                    "Kompresor udara",
+                    "Sistem hidrolik",
+                    "Generator darurat"
+                ],
+                components_title: "Konstruksi & Material Komponen Utama (4-Tak)",
+                components_intro: "Berikut adalah deskripsi komponen utama mesin diesel 4-tak kecepatan menengah/tinggi:",
+                components_list: [
+                    { name: "Bedplate & Crankcase", desc: "Seringkali merupakan satu kesatuan (monobloc) pada mesin yang lebih kecil. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Cylinder Block & Liner", desc: "Blok menampung liner tipe 'basah' (wet liner) yang dapat diganti. Material Liner: Besi cor sentrifugal." },
+                    { name: "Cylinder Head", desc: "Menampung 2 katup hisap & 2 katup buang, injektor, dan katup start. Material: Besi cor paduan atau baja tuang." },
+                    { name: "Piston", desc: "Jenis trunk, seringkali komposit dengan mahkota baja dan badan aluminium. Didinginkan oleh minyak (oil-cooled). Material: Paduan baja & aluminium." },
+                    { name: "Connecting Rod", desc: "Menghubungkan piston ke crankshaft. Material: Baja tempa." },
+                    { name: "Crankshaft", desc: "Biasanya ditempa dari satu bagian (solid forged). Material: Baja paduan." },
+                    { name: "Valves & Gear", desc: "Katup dioperasikan oleh push rods dan rocker arms dari camshaft. Material Katup: Baja paduan tahan panas." }
+                ],
+                v_type_engine_title: "Fitur Utama Mesin Tipe 'V'",
+                v_type_engine_desc: "Mesin tipe 'V' memiliki dua baris silinder yang dipasang miring pada crankcase bersama, membentuk bentuk 'V'. Keuntungannya adalah rasio daya-terhadap-berat yang lebih baik dan ukuran yang lebih kompak dibandingkan mesin 'in-line' dengan jumlah silinder yang sama.",
+                propeller_drive_title: "Penggerak Baling-Baling dari Dua Mesin",
+                propeller_drive_desc: "Dua mesin kecepatan menengah dapat dihubungkan ke satu gearbox. Gearbox ini mengurangi kecepatan putaran tinggi dari mesin ke kecepatan putaran rendah yang efisien untuk baling-baling. Sistem ini memberikan redundansi dan fleksibilitas operasional.",
+                governor_title: "Prinsip Kerja Governor Sederhana",
+                governor_desc: "Governor berfungsi untuk menjaga kecepatan mesin tetap konstan meskipun beban berubah. Governor mekanis sederhana menggunakan pemberat sentrifugal (flyweights). Saat kecepatan mesin meningkat, pemberat bergerak keluar karena gaya sentrifugal, yang kemudian menggerakkan mekanisme untuk mengurangi pasokan bahan bakar. Sebaliknya, saat kecepatan turun, pemberat bergerak ke dalam dan meningkatkan pasokan bahan bakar.",
+                lubrication_system_title: "Sistem Pelumasan & Pendinginan Piston",
+                lubrication_system_desc: "Minyak pelumas dari sump dipompa melalui filter dan cooler. Sebagian besar minyak dialirkan ke bantalan utama crankshaft. Dari sana, minyak mengalir melalui lubang internal di crankshaft ke bantalan crankpin, lalu naik melalui connecting rod untuk melumasi gudgeon pin dan mendinginkan bagian bawah mahkota piston (piston crown).",
+                starting_methods_title: "Metode Start Mesin Bantu",
+                starting_methods_list: [
+                    "<strong>Pneumatik (Udara):</strong> Udara bertekanan tinggi dimasukkan langsung ke silinder untuk memutar mesin.",
+                    "<strong>Hidrolik:</strong> Motor hidrolik memutar flywheel mesin.",
+                    "<strong>Listrik:</strong> Motor starter listrik (mirip mobil) memutar flywheel."
+                ],
+                filter_maintenance_title: "Pentingnya Perawatan Filter",
+                filter_maintenance_desc: "Filter bahan bakar dan minyak pelumas yang bersih sangat penting. Filter yang tersumbat dapat menyebabkan penurunan tekanan, mengurangi aliran, dan menyebabkan kontaminan merusak komponen presisi seperti pompa bahan bakar, injektor, dan bantalan.",
+                emergency_generator_title: "Prosedur Generator Darurat",
+                emergency_generator_start: "<strong>Cara Start:</strong> Mesin generator darurat harus dapat di-start secara independen dari pasokan listrik utama kapal. Biasanya memiliki sistem start sendiri (misalnya, baterai atau sistem hidrolik terpisah) dan seringkali dapat di-start secara otomatis saat terjadi black-out.",
+                emergency_generator_checks: "<strong>Interval Pengecekan:</strong> Generator darurat harus diperiksa dan diuji secara berkala (misalnya, mingguan) untuk memastikan kesiapannya. Ini termasuk menjalankan mesin tanpa beban untuk beberapa saat dan memeriksa semua sistem pendukungnya."
+            }
         },
       },
     },
@@ -595,68 +635,68 @@ const translations = {
             ],
             two_stroke_note: "One power cycle requires one crankshaft revolution (360°).",
             details: {
-                indicator_title: "Diagram Indikator & Pengukuran Tekanan",
-                indicator_desc: "Diagram indikator menunjukkan hubungan tekanan dan volume di dalam silinder mesin. Meskipun tidak dapat digambar di sini, diagram ini penting untuk menganalisis kinerja mesin.",
-                indicator_problems: "<strong>Masalah Pengambilan Diagram Indikator:</strong> Sulit didapatkan dari mesin kecepatan tinggi karena perubahan tekanan yang sangat cepat. Untuk mesin kecepatan rendah dan menengah, lebih mudah namun tetap memerlukan peralatan khusus.",
-                peak_pressure: "<strong>Pengukuran Tekanan Puncak:</strong> Tekanan puncak sering diukur untuk memberikan indikasi daya dan kinerja mesin.",
-                power_calc_title: "Perhitungan Daya Mesin Diesel",
-                power_formula_intro: "Daya mesin diesel dapat dihitung menggunakan Mean Effective Pressure (m.e.p.) dan dimensi mesin:",
-                power_formula: "Daya Indikasi (kW) = (m.e.p. × L × A × N × n) / (2 × 60 × 1000) untuk 4-tak, atau (m.e.p. × L × A × N × n) / (60 × 1000) untuk 2-tak",
+                indicator_title: "Indicator Diagrams & Pressure Measurement",
+                indicator_desc: "An indicator diagram shows the pressure-volume relationship inside an engine cylinder. While a detailed sketch cannot be drawn here, it is crucial for analyzing engine performance.",
+                indicator_problems: "<strong>Problems in Obtaining Indicator Diagrams:</strong> It is difficult to get accurate diagrams from high-speed engines due to the rapid pressure changes. For slow and medium-speed engines, it is easier but still requires specialized equipment.",
+                peak_pressure: "<strong>Peak Pressure Measurement:</strong> Peak pressures are often measured to give an indication of engine power and performance.",
+                power_calc_title: "Diesel Engine Power Calculation",
+                power_formula_intro: "The power of a diesel engine can be calculated using the Mean Effective Pressure (m.e.p.) and the engine's dimensions:",
+                power_formula: "Indicated Power (kW) = (m.e.p. × L × A × N × n) / (2 × 60 × 1000) for 4-stroke, or (m.e.p. × L × A × N × n) / (60 × 1000) for 2-stroke",
                 power_vars: [
                     "m.e.p. = Mean Effective Pressure (kPa)",
-                    "L = Panjang langkah (meter)",
-                    "A = Luas area piston (m²)",
-                    "N = Jumlah silinder",
-                    "n = RPM (putaran per menit)"
+                    "L = Stroke length (meters)",
+                    "A = Piston area (m²)",
+                    "N = Number of cylinders",
+                    "n = RPM (revolutions per minute)"
                 ],
-                compression_pressure_title: "Tekanan Kompresi & Maksimum Khas",
+                compression_pressure_title: "Typical Compression & Maximum Pressures",
                 compression_pressure_table: [
                     { type: "Low-Speed Engine", compression: "~100-120 bar", max_pressure: "~150-180 bar" },
                     { type: "Medium-Speed Engine", compression: "~120-140 bar", max_pressure: "~180-220 bar" },
                     { type: "High-Speed Engine", compression: "~140-160 bar", max_pressure: "~200-250 bar" }
                 ],
-                supercharging_title: "Supercharging (Pengisian Super)",
-                supercharging_reason: "<strong>Alasan Supercharging:</strong> Untuk meningkatkan jumlah udara yang masuk ke silinder, sehingga lebih banyak bahan bakar dapat dibakar dan menghasilkan daya yang lebih tinggi dari ukuran mesin yang sama. Ini meningkatkan efisiensi dan daya spesifik.",
-                supercharge_pressures: "<strong>Tekanan Supercharge Khas:</strong> Umumnya 1.5 - 4.0 bar di atas tekanan atmosfer.",
-                supercharging_system: "<strong>Sistem Supercharging:</strong> Biasanya menggunakan turbocharger, yang terdiri dari turbin yang digerakkan oleh gas buang dan kompresor yang mengkompresi udara masuk. Udara terkompresi kemudian didinginkan oleh intercooler sebelum masuk ke silinder.",
-                pv_mrt_title: "Efek Variasi P dan T (PV = mRT)",
-                pv_mrt_desc: "Persamaan gas ideal (PV = mRT) menunjukkan bahwa untuk massa gas (m) dan konstanta gas (R) tertentu, tekanan (P) berbanding lurus dengan suhu (T) jika volume (V) konstan, dan sebaliknya. Dalam silinder mesin diesel, kompresi (penurunan V) meningkatkan P dan T, yang penting untuk pembakaran sendiri bahan bakar.",
-                fuel_injection_title: "Injeksi Bahan Bakar",
-                high_pressure_reason: "<strong>Mengapa Tekanan Tinggi Diperlukan:</strong> Tekanan injeksi yang tinggi (150-2000 bar) diperlukan untuk memastikan atomisasi bahan bakar yang sangat halus dan penetrasi yang cepat ke dalam udara terkompresi yang padat di dalam silinder. Ini penting untuk pencampuran yang baik dan pembakaran yang efisien.",
-                hydraulic_injector_features: "<strong>Fitur Injektor Bahan Bakar Hidraulik:</strong> Terdiri dari nozel dengan lubang-lubang kecil, katup jarum (needle valve) yang dikontrol oleh tekanan bahan bakar, dan pegas. Tekanan bahan bakar yang cukup tinggi akan mengangkat katup jarum dan menyemprotkan bahan bakar.",
-                energy_distribution_title: "Distribusi Energi dari Bahan Bakar",
+                supercharging_title: "Supercharging",
+                supercharging_reason: "<strong>Reason for Supercharging:</strong> To increase the mass of air entering the cylinder, allowing more fuel to be burnt and thus producing more power from the same engine size. This improves efficiency and specific power.",
+                supercharge_pressures: "<strong>Typical Supercharge Pressures:</strong> Generally 1.5 - 4.0 bar above atmospheric pressure.",
+                supercharging_system: "<strong>Supercharging System:</strong> Typically uses a turbocharger, consisting of a turbine driven by exhaust gases and a compressor that pressurizes the intake air. The compressed air is then cooled by an intercooler before entering the cylinders.",
+                pv_mrt_title: "Effect of Varying P and T (PV = mRT)",
+                pv_mrt_desc: "The ideal gas equation (PV = mRT) shows that for a given mass of gas (m) and gas constant (R), pressure (P) is directly proportional to temperature (T) if volume (V) is constant, and vice versa. In a diesel cylinder, compression (decreasing V) increases both P and T, which is essential for self-ignition of the fuel.",
+                fuel_injection_title: "Fuel Injection",
+                high_pressure_reason: "<strong>Why High Pressure is Required:</strong> High injection pressure (150-2000 bar) is needed to ensure very fine atomization of the fuel and rapid penetration into the dense compressed air in the cylinder. This is crucial for good mixing and efficient combustion.",
+                hydraulic_injector_features: "<strong>Essential Features of a Hydraulic Fuel Injector:</strong> Consists of a nozzle with small holes, a needle valve controlled by fuel pressure, and a spring. Sufficiently high fuel pressure lifts the needle valve and sprays the fuel.",
+                energy_distribution_title: "Distribution of Energy from Fuel",
                 energy_distribution_list: [
-                    "Kerja Bermanfaat (Output): ~40-50%",
-                    "Panas ke Media Pendingin (Air/Minyak): ~20-30%",
-                    "Energi yang Tertahan di Gas Buang: ~20-30%",
-                    "Energi yang Diserap dalam Gesekan Mesin: ~5-10%",
-                    "Energi yang Hilang Melalui Radiasi: ~1-2%"
+                    "Useful Work (Output): ~40-50%",
+                    "Heat to Cooling Media (Water/Oil): ~20-30%",
+                    "Energy Retained in Exhaust Gases: ~20-30%",
+                    "Energy Absorbed in Engine Friction: ~5-10%",
+                    "Energy Lost through Radiation: ~1-2%"
                 ],
-                performance_values_title: "Nilai Khas Kinerja Mesin Diesel Propulsi Laut",
+                performance_values_title: "Typical Performance Values for a Marine Propulsion Diesel Engine",
                 performance_values_list: [
-                    "Efisiensi Termal Rem (Brake Thermal Efficiency): ~45-55%",
-                    "Efisiensi Mekanis (Mechanical Efficiency): ~85-95%",
-                    "Konsumsi Bahan Bakar (Specific Fuel Consumption): ~160-180 g/kWh"
+                    "Brake Thermal Efficiency: ~45-55%",
+                    "Mechanical Efficiency: ~85-95%",
+                    "Specific Fuel Consumption: ~160-180 g/kWh"
                 ]
             }
         },
         construction: {
-            title: "1.4.1.1.6 Konstruksi dasar",
-            def_title: "Konstruksi Dasar Mesin Diesel",
-            def_desc: "Struktur dasar mesin diesel terdiri dari bagian-bagian diam dan bagian-bagian bergerak yang bekerja sama menghasilkan daya.",
-            stationary_title: "🔩 Bagian Diam (Stationary Parts)",
+            title: "1.4.1.1.6 Basic construction",
+            def_title: "Basic Construction of a Diesel Engine",
+            def_desc: "The basic structure of a diesel engine consists of stationary and moving parts that work together to produce power.",
+            stationary_title: "🔩 Stationary Parts",
             stationary_parts: [
-                "• Bedplate: Dasar mesin, menopang komponen berat seperti crankshaft.",
-                "• Frame/A-frame: Struktur vertikal yang menghubungkan bedplate dengan blok silinder.",
-                "• Cylinder Block: Menampung liner silinder dan jalur pendinginan.",
-                "• Cylinder Head: Penutup silinder tempat katup dan injektor bahan bakar berada.",
+                "• Bedplate: The foundation of the engine, supporting heavy components like the crankshaft.",
+                "• Frame/A-frame: The vertical structure connecting the bedplate to the cylinder block.",
+                "• Cylinder Block: Houses the cylinder liners and cooling passages.",
+                "• Cylinder Head: The cover for the cylinder, containing valves and fuel injectors.",
             ],
-            moving_title: "⚙️ Bagian Bergerak (Moving Parts)",
+            moving_title: "⚙️ Moving Parts",
             moving_parts: [
-                "• Piston: Bergerak naik-turun di dalam silinder, menerima tekanan dari pembakaran.",
-                "• Connecting Rod: Menghubungkan piston dengan crankshaft.",
-                "• Crankshaft: Mengubah gerakan linear piston menjadi gerakan rotasi.",
-                "• Flywheel: Menyimpan energi kinetik untuk menjaga putaran mesin stabil.",
+                "• Piston: Moves up and down inside the cylinder, receiving pressure from combustion.",
+                "• Connecting Rod: Connects the piston to the crankshaft.",
+                "• Crankshaft: Converts the linear motion of the piston into rotational motion.",
+                "• Flywheel: Stores kinetic energy to maintain stable engine rotation.",
             ],
         },
         large_bore: {
@@ -722,21 +762,61 @@ const translations = {
                 "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
             ],
             advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
+            details: {
+                auxiliary_services_title: "Services for Auxiliary Diesel Engines",
+                auxiliary_services_list: [
+                    "Main ship electrical power generation",
+                    "Cargo and ballast pumping",
+                    "Air compressors",
+                    "Hydraulic systems",
+                    "Emergency generator"
+                ],
+                components_title: "Main Component Construction & Materials (4-Stroke)",
+                components_intro: "The following describes the main components of a medium/high-speed 4-stroke diesel engine:",
+                components_list: [
+                    { name: "Bedplate & Crankcase", desc: "Often a single casting (monobloc) in smaller engines. Material: Cast iron or fabricated steel." },
+                    { name: "Cylinder Block & Liner", desc: "The block houses replaceable 'wet' type liners. Liner Material: Centrifugal cast iron." },
+                    { name: "Cylinder Head", desc: "Houses 2 inlet & 2 exhaust valves, injector, and starting valve. Material: Cast iron alloy or cast steel." },
+                    { name: "Piston", desc: "Trunk type, often composite with a steel crown and aluminum skirt. It is oil-cooled. Material: Steel alloy & aluminum." },
+                    { name: "Connecting Rod", desc: "Connects the piston to the crankshaft. Material: Forged steel." },
+                    { name: "Crankshaft", desc: "Usually solid forged from a single piece. Material: Steel alloy." },
+                    { name: "Valves & Gear", desc: "Valves are operated by push rods and rocker arms from the camshaft. Valve Material: Heat-resistant steel alloys." }
+                ],
+                v_type_engine_title: "Principal Features of a 'V'-Type Engine",
+                v_type_engine_desc: "A 'V'-type engine has two banks of cylinders mounted at an angle on a common crankcase, forming a 'V' shape. The advantage is a better power-to-weight ratio and a more compact size compared to an 'in-line' engine of the same cylinder number.",
+                propeller_drive_title: "Propeller Drive from Two Engines",
+                propeller_drive_desc: "Two medium-speed engines can be coupled to a single gearbox. This gearbox reduces the high rotational speed of the engines to a lower, efficient speed for the propeller. This system provides redundancy and operational flexibility.",
+                governor_title: "Simple Governor Operation",
+                governor_desc: "A governor's function is to maintain a constant engine speed under changing load conditions. A simple mechanical governor uses centrifugal flyweights. As engine speed increases, the weights move outwards due to centrifugal force, which then actuates a mechanism to reduce the fuel supply. Conversely, as speed drops, the weights move inwards and increase the fuel supply.",
+                lubrication_system_title: "Lubrication & Piston-Cooling System",
+                lubrication_system_desc: "Lube oil is drawn from the sump and pumped through filters and a cooler. The main supply goes to the crankshaft main bearings. From there, oil passes through internal drillings in the crankshaft to the crankpin bearings, then up through the connecting rod to lubricate the gudgeon pin and cool the underside of the piston crown.",
+                starting_methods_title: "Auxiliary Engine Starting Methods",
+                starting_methods_list: [
+                    "<strong>Pneumatic (Air):</strong> High-pressure air is admitted directly into the cylinders to turn the engine.",
+                    "<strong>Hydraulic:</strong> A hydraulic motor turns the engine's flywheel.",
+                    "<strong>Electrical:</strong> An electric starter motor (similar to a car) turns the flywheel."
+                ],
+                filter_maintenance_title: "Importance of Filter Maintenance",
+                filter_maintenance_desc: "Clean fuel and lube oil filters are critical. Clogged filters can cause a pressure drop, starving components of flow and allowing contaminants to damage precision parts like fuel pumps, injectors, and bearings.",
+                emergency_generator_title: "Emergency Generator Procedures",
+                emergency_generator_start: "<strong>Starting Method:</strong> The emergency generator engine must be startable independently of the main ship's power. It typically has its own starting system (e.g., dedicated batteries or hydraulic system) and can often start automatically upon a black-out.",
+                emergency_generator_checks: "<strong>Check Intervals:</strong> The emergency generator must be checked and tested periodically (e.g., weekly) to ensure its readiness. This includes running the engine off-load for a short period and checking all its supporting systems."
+            }
         },
       },
     },
     learning: {
-      title: "Tujuan Pembelajaran",
+      title: "Learning Objectives",
       objectives: [
-        { title: "Siklus Mesin Kalor & Gas", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
-        { title: "Atomisasi & Pembakaran Bahan Bakar", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
-        { title: "Jenis & Prinsip Mesin", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
-        { title: "Konstruksi Dasar", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
+        { title: "Heat-Engine & Gas Cycles", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
+        { title: "Fuel Atomization & Combustion", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
+        { title: "Engine Types & Principles", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
+        { title: "Basic Construction", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
       ],
     },
     references: {
-      title: "Sumber Referensi / References",
-      intro: "Materi ini disusun berdasarkan referensi utama berikut:",
+      title: "References",
+      intro: "This material is compiled based on the following main references:",
       list: [
         "IMO Model Course 7.04",
         "Pounder's Marine Diesel Engines (8th Edition)",
@@ -1265,6 +1345,58 @@ const MarineEngineeringPage = () => {
                                                 <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.medium_speed.features_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.medium_speed.features.map(f=><li key={f}>{f}</li>)}</ul></div>
                                                 <div className="mt-4 p-3 bg-orange-100 rounded border-l-4 border-orange-400"><p className="text-sm text-orange-800">{t.topics.items.medium_speed.advantage}</p></div>
                                             </div>
+                                            
+                                            {t.topics.items.medium_speed.details && (
+                                                <>
+                                                    <hr className="my-6 border-gray-300" />
+                                                    <div className="bg-white p-4 rounded-lg border border-gray-200 space-y-4">
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.auxiliary_services_title}</h5>
+                                                            <ul className="list-disc list-inside text-sm text-gray-600">
+                                                                {t.topics.items.medium_speed.details.auxiliary_services_list.map(s => <li key={s}>{s}</li>)}
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.components_title}</h5>
+                                                            <p className="text-sm text-gray-600 mb-3">{t.topics.items.medium_speed.details.components_intro}</p>
+                                                            <ul className="list-disc list-inside text-xs space-y-2">
+                                                                {t.topics.items.medium_speed.details.components_list.map(c => <li key={c.name}><strong>{c.name}:</strong> {c.desc}</li>)}
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.v_type_engine_title}</h5>
+                                                            <p className="text-sm text-gray-600">{t.topics.items.medium_speed.details.v_type_engine_desc}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.propeller_drive_title}</h5>
+                                                            <p className="text-sm text-gray-600">{t.topics.items.medium_speed.details.propeller_drive_desc}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.governor_title}</h5>
+                                                            <p className="text-sm text-gray-600">{t.topics.items.medium_speed.details.governor_desc}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.lubrication_system_title}</h5>
+                                                            <p className="text-sm text-gray-600">{t.topics.items.medium_speed.details.lubrication_system_desc}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.starting_methods_title}</h5>
+                                                            <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                                                                {t.topics.items.medium_speed.details.starting_methods_list.map(s => <li key={s} dangerouslySetInnerHTML={{ __html: s }} />)}
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.filter_maintenance_title}</h5>
+                                                            <p className="text-sm text-gray-600">{t.topics.items.medium_speed.details.filter_maintenance_desc}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="font-semibold text-amber-800 mb-2">{t.topics.items.medium_speed.details.emergency_generator_title}</h5>
+                                                            <p className="text-sm text-gray-600 mb-2" dangerouslySetInnerHTML={{ __html: t.topics.items.medium_speed.details.emergency_generator_start }} />
+                                                            <p className="text-sm text-gray-600" dangerouslySetInnerHTML={{ __html: t.topics.items.medium_speed.details.emergency_generator_checks }} />
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            )}
                                         </div>
                                     </TopicItem>
                                 </div>
