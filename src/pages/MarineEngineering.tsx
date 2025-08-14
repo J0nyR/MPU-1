@@ -299,1017 +299,42 @@ const translations = {
                 "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
             ],
             advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
-        },
-        medium_speed: {
-            title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
-            def_title: "Detail Mesin 4-Tak Kecepatan Menengah & Tinggi",
-            def_desc: "Mesin ini digunakan sebagai mesin penggerak utama pada kapal yang lebih kecil atau sebagai mesin bantu (auxiliary engine) untuk generator listrik.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Trunk Piston: Piston yang juga berfungsi sebagai crosshead, menahan gaya samping dan gaya aksial.",
-                "• Cylinder Head with Valves: Setiap silinder memiliki katup hisap (intake valve) dan katup buang (exhaust valve) yang dikontrol oleh mekanisme katup (camshaft).",
-                "• Connecting Rod: Menghubungkan langsung trunk piston ke crankshaft.",
-                "• Wet or Dry Sump: Menggunakan sistem pelumasan basah (wet sump) atau kering (dry sump), di mana minyak pelumas juga melumasi bearing crankshaft.",
-                "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
-            ],
-            advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
-        },
-      },
-    },
-    learning: {
-      title: "Tujuan Pembelajaran",
-      objectives: [
-        { title: "Siklus Mesin Kalor & Gas", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
-        { title: "Atomisasi & Pembakaran Bahan Bakar", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
-        { title: "Jenis & Prinsip Mesin", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
-        { title: "Konstruksi Dasar", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
-      ],
-    },
-    references: {
-      title: "Sumber Referensi / References",
-      intro: "Materi ini disusun berdasarkan referensi utama berikut:",
-      list: [
-        "IMO Model Course 7.04",
-        "Pounder's Marine Diesel Engines (8th Edition)",
-        "Basic Engineering Thermodynamics (Harlow) - 5th ed",
-        "Motor Engineering Knowledge for Marine Engineers",
-        "Introduction to Marine Engineering",
-        "STCW 2010 Manila Amendment",
-      ],
-    },
-    footer: {
-      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
-    },
-  },
-  en: {
-    header: {
-      title: "Main Propulsion Engine",
-      school: "Marine Engineering - SMKN 9 Pontianak",
-      competence: "Competence Level",
-      level: "Operational",
-    },
-    nav: {
-      overview: "Overview",
-      topics: "Topics",
-      learning: "Learning Objectives",
-      references: "References",
-    },
-    overview: {
-      function: "Function",
-      function_desc: "Marine Engineering at Operational Level",
-      function_comp: "Competence: Operate Main and Auxiliary Machinery and Associated Control Systems",
-      topic_focus: "Topic Focus",
-      topic_focus_desc: "Basic construction and operation principles of machinery systems",
-      topic_focus_engine: "(Marine Diesel Engine)",
-    },
-    topics: {
-      title: "Unit & Sub-topics",
-      unit: "1.4.1.1 Marine Diesel Engine",
-      items: {
-        heat_cycle: {
-          title: "1.4.1.1.1 Heat-engine cycle",
-          def_title: "Definition of Heat-Engine Cycle",
-          def_desc: "A heat-engine cycle is a series of thermodynamic processes that repeatedly convert heat energy into mechanical work.",
-          otto_title: "🔥 Otto Cycle (Gasoline)",
-          otto_points: ["• Constant volume combustion", "• Compression ratio 8:1 - 12:1", "• Efficiency 25-30%"],
-          diesel_title: "⚡ Diesel Cycle",
-          diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
-          important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
-          details: {
-            title: "Fundamental Principles of Heat-Engine Cycles (Simplified)",
-            concepts: [
-                {
-                    title: "What is a Heat-Engine Cycle?",
-                    desc: "Imagine a recipe that you repeat over and over. A heat-engine cycle is a series of steps (thermodynamic processes) that happen in a specific, repeating order to convert heat energy (from fuel) into motion (mechanical work)."
-                },
-                {
-                    title: "Ideal vs. Real Cycles",
-                    desc: "To understand engines, we use an 'ideal cycle' as a perfect model. Real-world engines ('practical cycles') are never this perfect due to factors like friction and heat loss, but the ideal model is crucial as a design baseline."
-                },
-                {
-                    title: "The Main Steps in a Cycle",
-                    desc: "A cycle typically consists of four basic processes: 1. Compression, 2. Heat Addition (combustion), 3. Expansion (power stroke), and 4. Heat Rejection (exhaust). These can occur at constant volume or constant pressure."
-                },
-                {
-                    title: "The Working Fluid: The Energy Carrier",
-                    desc: "All these processes happen to the 'working fluid'. In a diesel engine, this is the compressed air, and then the mixture of air and burning fuel. This fluid is what absorbs heat and pushes the piston to create power."
-                },
-                {
-                    title: "The Main Goal: Maximum Efficiency",
-                    desc: "The primary function of the cycle is to produce the most useful work (power) possible from every drop of fuel used. The more efficient the cycle, the less fuel is wasted."
-                }
-            ],
-            formula_title: "Understanding Efficiency with Formulas",
-            formula_intro: "Efficiency (symbolized by η) is key to measuring an engine's performance. These formulas help us understand how much heat energy is successfully converted into work.",
-            work_formula: "W = Q1 - Q2",
-            work_formula_desc: "Work (W) is the heat energy put in (Q1) minus the waste heat energy rejected (Q2). This is the energy that actually becomes power.",
-            efficiency_formula: "Efficiency (η) = W / Q1",
-            efficiency_formula_desc: "Efficiency is the ratio of the work produced (W) to the total heat energy supplied (Q1). Its value is always less than 100%.",
-            application_note: "By understanding this principle, we can analyze why diesel engines have higher efficiency compared to gasoline engines."
-          }
-        },
-        gas_cycle: {
-          title: "1.4.1.1.2 Ideal gas cycle",
-          def_title: "Definition of Ideal Gas Cycle",
-          def_desc: "An ideal gas cycle is a thermodynamic cycle that uses a perfect (ideal) gas as its working fluid. It is a theoretical model that simplifies the behavior of real engines for analysis.",
-          cycles_intro: "The following are key ideal gas cycles and the practical engines they model:",
-          cycle_types: [
-            { name: "Otto Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isochoric (constant volume) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Spark-ignition reciprocating engine (gasoline engine).", max_vals: "Maximums: ~60 bar & ~2500°C." },
-            { name: "Diesel Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric (constant pressure) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Compression-ignition reciprocating engine (diesel engine).", max_vals: "Maximums: ~120 bar & ~2000°C." },
-            { name: "Dual Cycle", pv_diagram_desc: "Processes: A combination of Otto & Diesel. Heat addition occurs partly at constant volume and partly at constant pressure.", engine_type: "Practical Engine: An accurate model for modern, high-speed diesel engines.", max_vals: "Maximums: ~150 bar & ~2200°C." },
-            { name: "Joule (Brayton) Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric heat addition, adiabatic expansion, isobaric heat rejection.", engine_type: "Practical Engine: Gas turbine, jet engine.", max_vals: "Maximums: ~30 bar & ~1400°C." }
-          ],
-          diesel_focus_title: "Focus on the Diesel Cycle: P-V Diagram & Efficiency",
-          pv_diagram_title: "📊 P-V (Pressure-Volume) Diagram for Ideal Diesel Cycle",
-          pv_steps: [
-            { title: "1→2: Adiabatic Compression", desc: "Air is compressed, raising its pressure and temperature." },
-            { title: "2→3: Isobaric Heat Addition", desc: "Fuel is injected and combusts at constant pressure." },
-            { title: "3→4: Adiabatic Expansion", desc: "Hot gas expands, pushing the piston (power stroke)." },
-            { title: "4→1: Isochoric Heat Rejection", desc: "Heat is rejected at constant volume." }
-          ],
-          efficiency_title: "🔢 Thermal Efficiency Formula for Diesel Cycle",
-          efficiency_formula: "η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ - 1))]",
-          efficiency_vars: [
-            "η = Thermal efficiency",
-            "r = Compression ratio (V1/V2)",
-            "ρ = Cut-off ratio (V3/V2)",
-            "γ = Specific heat ratio (Cp/Cv)"
-          ],
-          acting_title: "Single-Acting vs. Double-Acting",
-          acting_desc: "This term applies to reciprocating engines:",
-          single_acting: "<strong>Single-Acting:</strong> The working fluid acts on only one side of the piston. Nearly all modern engines are single-acting.",
-          double_acting: "<strong>Double-Acting:</strong> The working fluid acts alternately on both sides of the piston, producing a power stroke in each direction. Commonly found in steam engines or large compressors.",
-          timing_diagram_title: "Valve Timing Diagram (Example for 4-Stroke Diesel)",
-          timing_diagram_intro: "This diagram shows the crank angles at which valves open and close to optimize engine performance.",
-          timing_events: [
-            { event: "Intake Valve Opens (IVO)", angle: "10-20° Before TDC" },
-            { event: "Intake Valve Closes (IVC)", angle: "30-40° After BDC" },
-            { event: "Fuel Injection Starts", angle: "5-15° Before TDC" },
-            { event: "Exhaust Valve Opens (EVO)", angle: "40-50° Before BDC" },
-            { event: "Exhaust Valve Closes (EVC)", angle: "10-20° After TDC" }
-          ],
-          timing_note: "Note: The 'valve overlap' (intake and exhaust valves open simultaneously around TDC) helps purge exhaust gases (scavenging)."
-        },
-        combustion: {
-            title: "1.4.1.1.3 Atomisasi & pembakaran bahan bakar diesel",
-            def_title: "Fuel Atomization & Combustion",
-            def_desc: "The process of breaking down fuel into fine particles for optimal combustion.",
-            atomization_process: "💧 Atomization Process",
-            atomization_steps: [
-                { title: "Injeksi", desc: "High pressure<br>150-2000 bar" },
-                { title: "Atomisasi", desc: "Partikel 10-50 μm<br>Spray cone" },
-                { title: "Pencampuran", desc: "Dengan udara panas<br>600-800°C" },
-            ],
-            combustion_stages: "🔥 Tahapan Pembakaran",
-            stages: [
-                { id: "1", title: "Ignition Delay:", desc: "Persiapan pembakaran (0.5-1.5 ms)" },
-                { id: "2", title: "Rapid Combustion:", desc: "Pembakaran cepat (1-2 ms)" },
-                { id: "3", title: "Controlled Combustion:", desc: "Pembakaran terkontrol (2-4 ms)" },
-                { id: "4", title: "After Burning:", desc: "Pembakaran lanjutan (1-2 ms)" },
-            ],
-            factors_title: "⚙️ Faktor yang Mempengaruhi",
-            factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
-            factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
-            application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
             details: {
-                process_title: "Proses Kimia & Energi Pembakaran",
-                process_desc: "Pembakaran adalah reaksi kimia antara bahan bakar (hidrokarbon) dan oksigen dari udara. Reaksi ini melepaskan energi panas yang kemudian digunakan untuk melakukan kerja termodinamika.",
-                cv_title: "Nilai Kalor (Calorific Value - CV)",
-                cv_desc: "Panas yang dilepaskan saat satu unit zat terbakar. Untuk bahan bakar padat/cair, satuannya per massa (kJ/kg); untuk gas, per volume (kJ/m³).",
-                composition_title: "Komposisi & Sifat Bahan Bakar Kapal",
-                combustibles_title: "Unsur Mudah Terbakar Utama & Nilai Kalornya",
-                combustibles: [
-                    "Karbon (C): ~33.800 kJ/kg",
-                    "Hidrogen (H): ~144.000 kJ/kg",
-                    "Belerang (S): ~9.300 kJ/kg"
+                components_title: "Konstruksi Komponen Utama & Material",
+                components_intro: "Berikut adalah deskripsi komponen utama mesin diesel 2-tak bore besar:",
+                components_list: [
+                    { name: "Bedplate", desc: "Fondasi mesin yang menopang crankshaft. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Bantalan Utama (Main Bearing)", desc: "Menopang crankshaft di bedplate. Material: Baja dengan lapisan logam putih (white metal)." },
+                    { name: "Rangka 'A' (A-Frame)", desc: "Struktur pendukung antara bedplate dan blok silinder. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Pemandu (Guides)", desc: "Permukaan luncur untuk crosshead. Material: Besi cor." },
+                    { name: "Liner Silinder", desc: "Tabung tempat piston bergerak. Material: Besi cor paduan khusus." },
+                    { name: "Jaket Air Pendingin", desc: "Ruang di sekitar liner untuk sirkulasi air pendingin. Bagian dari blok silinder." },
+                    { name: "Kepala Silinder (Cylinder Head)", desc: "Menutup bagian atas silinder, menampung katup. Material: Besi cor atau baja tuang." },
+                    { name: "Diafragma", desc: "Memisahkan crankcase dari ruang bilas. Material: Baja fabrikasi." },
+                    { name: "Turbocharger", desc: "Meningkatkan tekanan udara masuk. Material: Berbagai paduan tahan panas." },
+                    { name: "Saluran Bilas (Scavenge Trunk)", desc: "Menyalurkan udara bilas ke silinder. Bagian dari blok silinder." },
+                    { name: "Pendingin Udara (Air Cooler)", desc: "Mendinginkan udara setelah dari turbocharger. Material: Paduan tembaga-nikel untuk tabung." },
+                    { name: "Poros Engkol (Crankshaft)", desc: "Mengubah gerak translasi menjadi rotasi. Material: Baja tempa paduan." },
+                    { name: "Batang Penghubung (Connecting Rod)", desc: "Menghubungkan crosshead ke crankshaft. Material: Baja tempa." },
+                    { name: "Kepala Silang (Crosshead)", desc: "Menghubungkan piston rod ke connecting rod. Material: Baja tempa dengan bantalan logam putih." },
+                    { name: "Torak (Piston)", desc: "Menerima gaya dari pembakaran. Mahkota (crown) dari baja paduan tahan panas, badan (skirt) dari besi cor." },
+                    { name: "Penggerak Camshaft", desc: "Rantai atau roda gigi yang mentransmisikan putaran dari crankshaft ke camshaft. Material: Baja paduan." }
                 ],
-                undesirables_title: "Unsur yang Tidak Diinginkan",
-                undesirables: [
-                    "<strong>Belerang (S):</strong> Meskipun mudah terbakar, ia menghasilkan emisi SOx dan dapat membentuk asam korosif.",
-                    "<strong>Natrium (Na) & Vanadium (V):</strong> Membentuk senyawa korosif pada suhu tinggi, menyebabkan 'korosi panas' pada komponen mesin."
+                valves_title: "Katup Utama dan Komponen Terkait",
+                valves_list: [
+                    { name: "Katup Buang (Exhaust Valve)", desc: "Mengontrol aliran gas buang. Dioperasikan secara hidraulis oleh push rod dan rocker arm. Material: Baja paduan tahan panas (Nimonic)." },
+                    { name: "Pelumas Silinder (Cylinder Lubricator)", desc: "Menyuntikkan minyak pelumas ke dinding liner. Dioperasikan secara mekanis atau elektronik." },
+                    { name: "Katup Bahan Bakar (Fuel Valve)", desc: "Menyemprotkan bahan bakar ke silinder. Dioperasikan oleh tekanan bahan bakar dari pompa." },
+                    { name: "Katup Pelepas Silinder (Cylinder Relief Valve)", desc: "Membuka secara otomatis jika tekanan silinder berlebih (misal, ~10% di atas normal) untuk mencegah kerusakan." },
+                    { name: "Katup Start Udara (Air-Starting Valve)", desc: "Memasukkan udara bertekanan tinggi untuk memutar mesin saat start. Dioperasikan oleh distributor udara." },
+                    { name: "Katup Pelepas Karter (Crankcase Relief Valve)", desc: "Mencegah tekanan berlebih di dalam karter akibat ledakan (oil mist explosion). Dilengkapi penahan api." },
+                    { name: "Pompa Bahan Bakar Tipe Jerk", desc: "Menciptakan tekanan injeksi yang sangat tinggi. Dioperasikan oleh camshaft." }
                 ],
-                fuel_properties_title: "Sifat Khas Bahan Bakar & Udara",
-                fuel_properties: [
-                    "Komposisi Udara: ~21% Oksigen, ~79% Nitrogen (berdasarkan volume).",
-                    "Nilai Kalor Khas Marine Diesel: ~42.700 kJ/kg."
-                ],
-                injector_title: "Detail Nozel Injektor Bahan Bakar",
-                atomization_swirl_title: "Atomisasi, Swirl, dan Penetrasi",
-                atomization_swirl_desc: "<strong>Atomisasi:</strong> Nozel injektor memaksa bahan bakar melalui lubang-lubang kecil bertekanan tinggi, memecahnya menjadi kabut halus. Ini meningkatkan luas permukaan untuk pencampuran dan penguapan yang cepat.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' (pusaran) udara di dalam silinder membantu mencampur kabut bahan bakar secara merata. 'Penetrasi' adalah jarak semprotan bahan bakar. Keseimbangan yang tepat memastikan bahan bakar mencapai semua oksigen tanpa mengenai dinding silinder.",
-                injector_care_title: "Perawatan Injektor",
-                injector_care_desc: "Lubang nozel sangat presisi dan harus selalu bersih. Penyumbatan atau kerusakan menyebabkan atomisasi buruk, pembakaran tidak sempurna, deposit karbon, dan kerusakan mesin."
+                clearances_title: "Jarak Bebas Kerja (Clearances) & Suaian Sesak (Interference Fits)",
+                clearances_desc: "Jarak bebas (clearances) sangat penting untuk lapisan film minyak pelumas pada bantalan dan untuk mengakomodasi ekspansi termal. Suaian sesak (interference fits) digunakan untuk pemasangan komponen yang tidak boleh bergerak, seperti pin. Nilai spesifik harus selalu mengacu pada manual pabrikan mesin.",
+                lubrication_title: "Distribusi Minyak Pelumas",
+                lubrication_desc: "Minyak pelumas dari sistem utama dipompa ke bantalan utama, lalu melalui lubang internal di crankshaft ke bantalan pin engkol (crankpin). Dari sana, minyak naik melalui lubang di connecting rod ke bantalan crosshead. Minyak kemudian disalurkan untuk melumasi pemandu (guides) dan untuk pendinginan piston (jika piston didinginkan oli) melalui pipa teleskopik atau mekanisme lengan ayun."
             }
-        },
-        engine_types: {
-            title: "1.4.1.1.4 Jenis-jenis mesin",
-            def_title: "Klasifikasi Mesin Diesel Kapal",
-            def_desc: "Mesin diesel kapal diklasifikasikan berdasarkan kecepatan, ukuran, dan aplikasinya.",
-            by_speed: "🚢 Berdasarkan Kecepatan",
-            speeds: [
-                { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
-                { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
-                { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
-            ],
-            by_app: "⚙️ Berdasarkan Aplikasi",
-            apps: {
-                main: { title: "Main Engine", points: ["• Propulsi utama kapal", "• Direct drive ke propeller", "• Power: 1000-100,000 HP", "• Crosshead atau Trunk piston"] },
-                aux: { title: "Auxiliary Engine", points: ["• Generator listrik", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
-                dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
-                hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
-            },
-            manufacturers: "🏭 Manufacturer Populer",
-            brands: [
-                { name: "MAN B&W", type: "Low Speed" },
-                { name: "Wärtsilä", type: "Medium Speed" },
-                { name: "Caterpillar", type: "High Speed" },
-                { name: "Mitsubishi", type: "All Types" },
-            ],
-            trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
-            details: {
-                title: "Wawasan Klasifikasi dan Konstruksi Rinci",
-                intro: "Mesin diesel kapal secara umum dikategorikan berdasarkan diameter silinder (bore) dan kecepatan putarannya, yang menentukan konstruksi dan aplikasinya:",
-                points: [
-                    {
-                        title: "Mesin Bore Besar vs. Mesin Kecil",
-                        desc: "Mesin <strong>bore besar</strong> (umumnya kecepatan rendah) dilengkapi dengan <strong>batang torak (piston rod) dan kepala silang (crosshead)</strong>. Sebaliknya, mesin diesel yang lebih kecil (kecepatan menengah/tinggi) menggunakan <strong>piston jenis trunk (trunk piston)</strong> dan <strong>pena torak (gudgeon pin)</strong>."
-                    },
-                    {
-                        title: "Aplikasi Berdasarkan Kecepatan",
-                        desc: "Mesin <strong>kecepatan rendah</strong> hampir selalu terhubung langsung ke baling-baling untuk propulsi utama. Mesin <strong>kecepatan menengah dan tinggi</strong> sering digunakan sebagai penggerak langsung untuk generator listrik. Mesin kecepatan menengah (dan terkadang kecepatan tinggi) juga digunakan untuk propulsi utama, tetapi melalui <strong>gearbox pengurang kecepatan</strong>."
-                    }
-                ]
-            }
-        },
-        principles: {
-            title: "1.4.1.1.5 Prinsip-prinsip mesin",
-            def_title: "Prinsip Kerja Mesin Diesel & Bensin",
-            def_desc: "Prinsip kerja mesin torak diklasifikasikan menjadi siklus 2-tak dan 4-tak, dengan perbedaan kunci antara mesin diesel dan bensin.",
-            four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
-            four_stroke_steps: [
-                { title: "1. Langkah Hisap", desc: "Piston turun, katup hisap terbuka. <strong>Diesel:</strong> Hanya udara masuk. <strong>Bensin:</strong> Campuran udara-bensin masuk." },
-                { title: "2. Langkah Kompresi", desc: "Piston naik, katup tertutup, memampatkan isi silinder dan menaikkan suhunya." },
-                { title: "3. Langkah Kerja", desc: "<strong>Diesel:</strong> Bahan bakar diinjeksikan ke udara panas & terbakar sendiri. <strong>Bensin:</strong> Busi menyalakan campuran udara-bensin. Ledakan mendorong piston turun." },
-                { title: "4. Langkah Buang", desc: "Piston naik, katup buang terbuka, mendorong gas sisa keluar." }
-            ],
-            four_stroke_note: "Satu siklus kerja memerlukan dua putaran poros engkol (720°).",
-            two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
-            two_stroke_steps: [
-                { title: "1. Langkah Naik (Kompresi)", desc: "Piston naik, memampatkan udara di atasnya sambil menarik campuran baru ke dalam crankcase di bawahnya." },
-                { title: "2. Langkah Turun (Kerja & Bilas)", desc: "Pembakaran mendorong piston turun. Gerakan ini membuka port buang, lalu port bilas, memungkinkan campuran baru masuk dan mendorong gas sisa keluar (scavenging)." }
-            ],
-            two_stroke_note: "Satu siklus kerja memerlukan satu putaran poros engkol (360°).",
-            details: {
-                indicator_title: "Diagram Indikator & Pengukuran Tekanan",
-                indicator_desc: "Diagram indikator menunjukkan hubungan tekanan dan volume di dalam silinder mesin. Meskipun tidak dapat digambar di sini, diagram ini penting untuk menganalisis kinerja mesin.",
-                indicator_problems: "<strong>Masalah Pengambilan Diagram Indikator:</strong> Sulit didapatkan dari mesin kecepatan tinggi karena perubahan tekanan yang sangat cepat. Untuk mesin kecepatan rendah dan menengah, lebih mudah namun tetap memerlukan peralatan khusus.",
-                peak_pressure: "<strong>Pengukuran Tekanan Puncak:</strong> Tekanan puncak sering diukur untuk memberikan indikasi daya dan kinerja mesin.",
-                power_calc_title: "Perhitungan Daya Mesin Diesel",
-                power_formula_intro: "Daya mesin diesel dapat dihitung menggunakan Mean Effective Pressure (m.e.p.) dan dimensi mesin:",
-                power_formula: "Daya Indikasi (kW) = (m.e.p. × L × A × N × n) / (2 × 60 × 1000) untuk 4-tak, atau (m.e.p. × L × A × N × n) / (60 × 1000) untuk 2-tak",
-                power_vars: [
-                    "m.e.p. = Mean Effective Pressure (kPa)",
-                    "L = Panjang langkah (meter)",
-                    "A = Luas area piston (m²)",
-                    "N = Jumlah silinder",
-                    "n = RPM (putaran per menit)"
-                ],
-                compression_pressure_title: "Tekanan Kompresi & Maksimum Khas",
-                compression_pressure_table: [
-                    { type: "Low-Speed Engine", compression: "~100-120 bar", max_pressure: "~150-180 bar" },
-                    { type: "Medium-Speed Engine", compression: "~120-140 bar", max_pressure: "~180-220 bar" },
-                    { type: "High-Speed Engine", compression: "~140-160 bar", max_pressure: "~200-250 bar" }
-                ],
-                supercharging_title: "Supercharging (Pengisian Super)",
-                supercharging_reason: "<strong>Alasan Supercharging:</strong> Untuk meningkatkan jumlah udara yang masuk ke silinder, sehingga lebih banyak bahan bakar dapat dibakar dan menghasilkan daya yang lebih tinggi dari ukuran mesin yang sama. Ini meningkatkan efisiensi dan daya spesifik.",
-                supercharge_pressures: "<strong>Tekanan Supercharge Khas:</strong> Umumnya 1.5 - 4.0 bar di atas tekanan atmosfer.",
-                supercharging_system: "<strong>Sistem Supercharging:</strong> Biasanya menggunakan turbocharger, yang terdiri dari turbin yang digerakkan oleh gas buang dan kompresor yang mengkompresi udara masuk. Udara terkompresi kemudian didinginkan oleh intercooler sebelum masuk ke silinder.",
-                pv_mrt_title: "Efek Variasi P dan T (PV = mRT)",
-                pv_mrt_desc: "Persamaan gas ideal (PV = mRT) menunjukkan bahwa untuk massa gas (m) dan konstanta gas (R) tertentu, tekanan (P) berbanding lurus dengan suhu (T) jika volume (V) konstan, dan sebaliknya. Dalam silinder mesin diesel, kompresi (penurunan V) meningkatkan P dan T, yang penting untuk pembakaran sendiri bahan bakar.",
-                fuel_injection_title: "Injeksi Bahan Bakar",
-                high_pressure_reason: "<strong>Mengapa Tekanan Tinggi Diperlukan:</strong> Tekanan injeksi yang tinggi (150-2000 bar) diperlukan untuk memastikan atomisasi bahan bakar yang sangat halus dan penetrasi yang cepat ke dalam udara terkompresi yang padat di dalam silinder. Ini penting untuk pencampuran yang baik dan pembakaran yang efisien.",
-                hydraulic_injector_features: "<strong>Fitur Injektor Bahan Bakar Hidraulik:</strong> Terdiri dari nozel dengan lubang-lubang kecil, katup jarum (needle valve) yang dikontrol oleh tekanan bahan bakar, dan pegas. Tekanan bahan bakar yang cukup tinggi akan mengangkat katup jarum dan menyemprotkan bahan bakar.",
-                energy_distribution_title: "Distribusi Energi dari Bahan Bakar",
-                energy_distribution_list: [
-                    "Kerja Bermanfaat (Output): ~40-50%",
-                    "Panas ke Media Pendingin (Air/Minyak): ~20-30%",
-                    "Energi yang Tertahan di Gas Buang: ~20-30%",
-                    "Energi yang Diserap dalam Gesekan Mesin: ~5-10%",
-                    "Energi yang Hilang Melalui Radiasi: ~1-2%"
-                ],
-                performance_values_title: "Nilai Khas Kinerja Mesin Diesel Propulsi Laut",
-                performance_values_list: [
-                    "Efisiensi Termal Rem (Brake Thermal Efficiency): ~45-55%",
-                    "Efisiensi Mekanis (Mechanical Efficiency): ~85-95%",
-                    "Konsumsi Bahan Bakar (Specific Fuel Consumption): ~160-180 g/kWh"
-                ]
-            }
-        },
-        construction: {
-            title: "1.4.1.1.6 Konstruksi dasar",
-            def_title: "Konstruksi Dasar Mesin Diesel",
-            def_desc: "Struktur dasar mesin diesel terdiri dari bagian-bagian diam dan bagian-bagian bergerak yang bekerja sama menghasilkan daya.",
-            stationary_title: "🔩 Bagian Diam (Stationary Parts)",
-            stationary_parts: [
-                "• Bedplate: Dasar mesin, menopang komponen berat seperti crankshaft.",
-                "• Frame/A-frame: Struktur vertikal yang menghubungkan bedplate dengan blok silinder.",
-                "• Cylinder Block: Menampung liner silinder dan jalur pendinginan.",
-                "• Cylinder Head: Penutup silinder tempat katup dan injektor bahan bakar berada.",
-            ],
-            moving_title: "⚙️ Bagian Bergerak (Moving Parts)",
-            moving_parts: [
-                "• Piston: Bergerak naik-turun di dalam silinder, menerima tekanan dari pembakaran.",
-                "• Connecting Rod: Menghubungkan piston dengan crankshaft.",
-                "• Crankshaft: Mengubah gerakan linear piston menjadi gerakan rotasi.",
-                "• Flywheel: Menyimpan energi kinetik untuk menjaga putaran mesin stabil.",
-            ],
-        },
-        large_bore: {
-            title: "1.4.1.1.6.a Detail mesin (dua langkah) bore besar",
-            def_title: "Detail Mesin 2-Tak Bore Besar",
-            def_desc: "Mesin ini dirancang untuk daya tinggi dan kecepatan rendah, umumnya sebagai mesin penggerak utama kapal besar.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Crosshead: Menghubungkan piston dengan connecting rod melalui piston rod, memisahkan gaya samping dari piston.",
-                "• Scavenging Ports: Lubang pada liner silinder untuk masuknya udara bilas, dikontrol oleh gerakan piston.",
-                "• Exhaust Valve (Katup Buang): Katup besar di tengah cylinder head untuk mengeluarkan gas buang, dikontrol secara hidraulis atau mekanis.",
-                "• Piston Rod & Gland Box: Menghubungkan piston ke crosshead dan mencegah kebocoran minyak pelumas crankcase ke ruang pembakaran.",
-                "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
-            ],
-            advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
-        },
-        medium_speed: {
-            title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
-            def_title: "Detail Mesin 4-Tak Kecepatan Menengah & Tinggi",
-            def_desc: "Mesin ini digunakan sebagai mesin penggerak utama pada kapal yang lebih kecil atau sebagai mesin bantu (auxiliary engine) untuk generator listrik.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Trunk Piston: Piston yang juga berfungsi sebagai crosshead, menahan gaya samping dan gaya aksial.",
-                "• Cylinder Head with Valves: Setiap silinder memiliki katup hisap (intake valve) dan katup buang (exhaust valve) yang dikontrol oleh mekanisme katup (camshaft).",
-                "• Connecting Rod: Menghubungkan langsung trunk piston ke crankshaft.",
-                "• Wet or Dry Sump: Menggunakan sistem pelumasan basah (wet sump) atau kering (dry sump), di mana minyak pelumas juga melumasi bearing crankshaft.",
-                "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
-            ],
-            advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
-        },
-      },
-    },
-    learning: {
-      title: "Tujuan Pembelajaran",
-      objectives: [
-        { title: "Siklus Mesin Kalor & Gas", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
-        { title: "Atomisasi & Pembakaran Bahan Bakar", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
-        { title: "Jenis & Prinsip Mesin", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
-        { title: "Konstruksi Dasar", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
-      ],
-    },
-    references: {
-      title: "Sumber Referensi / References",
-      intro: "Materi ini disusun berdasarkan referensi utama berikut:",
-      list: [
-        "IMO Model Course 7.04",
-        "Pounder's Marine Diesel Engines (8th Edition)",
-        "Basic Engineering Thermodynamics (Harlow) - 5th ed",
-        "Motor Engineering Knowledge for Marine Engineers",
-        "Introduction to Marine Engineering",
-        "STCW 2010 Manila Amendment",
-      ],
-    },
-    footer: {
-      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
-    },
-  },
-  en: {
-    header: {
-      title: "Main Propulsion Engine",
-      school: "Marine Engineering - SMKN 9 Pontianak",
-      competence: "Competence Level",
-      level: "Operational",
-    },
-    nav: {
-      overview: "Overview",
-      topics: "Topics",
-      learning: "Learning Objectives",
-      references: "References",
-    },
-    overview: {
-      function: "Function",
-      function_desc: "Marine Engineering at Operational Level",
-      function_comp: "Competence: Operate Main and Auxiliary Machinery and Associated Control Systems",
-      topic_focus: "Topic Focus",
-      topic_focus_desc: "Basic construction and operation principles of machinery systems",
-      topic_focus_engine: "(Marine Diesel Engine)",
-    },
-    topics: {
-      title: "Unit & Sub-topics",
-      unit: "1.4.1.1 Marine Diesel Engine",
-      items: {
-        heat_cycle: {
-          title: "1.4.1.1.1 Heat-engine cycle",
-          def_title: "Definition of Heat-Engine Cycle",
-          def_desc: "A heat-engine cycle is a series of thermodynamic processes that repeatedly convert heat energy into mechanical work.",
-          otto_title: "🔥 Otto Cycle (Gasoline)",
-          otto_points: ["• Constant volume combustion", "• Compression ratio 8:1 - 12:1", "• Efficiency 25-30%"],
-          diesel_title: "⚡ Diesel Cycle",
-          diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
-          important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
-          details: {
-            title: "Fundamental Principles of Heat-Engine Cycles (Simplified)",
-            concepts: [
-                {
-                    title: "What is a Heat-Engine Cycle?",
-                    desc: "Imagine a recipe that you repeat over and over. A heat-engine cycle is a series of steps (thermodynamic processes) that happen in a specific, repeating order to convert heat energy (from fuel) into motion (mechanical work)."
-                },
-                {
-                    title: "Ideal vs. Real Cycles",
-                    desc: "To understand engines, we use an 'ideal cycle' as a perfect model. Real-world engines ('practical cycles') are never this perfect due to factors like friction and heat loss, but the ideal model is crucial as a design baseline."
-                },
-                {
-                    title: "The Main Steps in a Cycle",
-                    desc: "A cycle typically consists of four basic processes: 1. Compression, 2. Heat Addition (combustion), 3. Expansion (power stroke), and 4. Heat Rejection (exhaust). These can occur at constant volume or constant pressure."
-                },
-                {
-                    title: "The Working Fluid: The Energy Carrier",
-                    desc: "All these processes happen to the 'working fluid'. In a diesel engine, this is the compressed air, and then the mixture of air and burning fuel. This fluid is what absorbs heat and pushes the piston to create power."
-                },
-                {
-                    title: "The Main Goal: Maximum Efficiency",
-                    desc: "The primary function of the cycle is to produce the most useful work (power) possible from every drop of fuel used. The more efficient the cycle, the less fuel is wasted."
-                }
-            ],
-            formula_title: "Understanding Efficiency with Formulas",
-            formula_intro: "Efficiency (symbolized by η) is key to measuring an engine's performance. These formulas help us understand how much heat energy is successfully converted into work.",
-            work_formula: "W = Q1 - Q2",
-            work_formula_desc: "Work (W) is the heat energy put in (Q1) minus the waste heat energy rejected (Q2). This is the energy that actually becomes power.",
-            efficiency_formula: "Efficiency (η) = W / Q1",
-            efficiency_formula_desc: "Efficiency is the ratio of the work produced (W) to the total heat energy supplied (Q1). Its value is always less than 100%.",
-            application_note: "By understanding this principle, we can analyze why diesel engines have higher efficiency compared to gasoline engines."
-          }
-        },
-        gas_cycle: {
-          title: "1.4.1.1.2 Ideal gas cycle",
-          def_title: "Definition of Ideal Gas Cycle",
-          def_desc: "An ideal gas cycle is a thermodynamic cycle that uses a perfect (ideal) gas as its working fluid. It is a theoretical model that simplifies the behavior of real engines for analysis.",
-          cycles_intro: "The following are key ideal gas cycles and the practical engines they model:",
-          cycle_types: [
-            { name: "Otto Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isochoric (constant volume) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Spark-ignition reciprocating engine (gasoline engine).", max_vals: "Maximums: ~60 bar & ~2500°C." },
-            { name: "Diesel Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric (constant pressure) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Compression-ignition reciprocating engine (diesel engine).", max_vals: "Maximums: ~120 bar & ~2000°C." },
-            { name: "Dual Cycle", pv_diagram_desc: "Processes: A combination of Otto & Diesel. Heat addition occurs partly at constant volume and partly at constant pressure.", engine_type: "Practical Engine: An accurate model for modern, high-speed diesel engines.", max_vals: "Maximums: ~150 bar & ~2200°C." },
-            { name: "Joule (Brayton) Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric heat addition, adiabatic expansion, isobaric heat rejection.", engine_type: "Practical Engine: Gas turbine, jet engine.", max_vals: "Maximums: ~30 bar & ~1400°C." }
-          ],
-          diesel_focus_title: "Focus on the Diesel Cycle: P-V Diagram & Efficiency",
-          pv_diagram_title: "📊 P-V (Pressure-Volume) Diagram for Ideal Diesel Cycle",
-          pv_steps: [
-            { title: "1→2: Adiabatic Compression", desc: "Air is compressed, raising its pressure and temperature." },
-            { title: "2→3: Isobaric Heat Addition", desc: "Fuel is injected and combusts at constant pressure." },
-            { title: "3→4: Adiabatic Expansion", desc: "Hot gas expands, pushing the piston (power stroke)." },
-            { title: "4→1: Isochoric Heat Rejection", desc: "Heat is rejected at constant volume." }
-          ],
-          efficiency_title: "🔢 Thermal Efficiency Formula for Diesel Cycle",
-          efficiency_formula: "η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ - 1))]",
-          efficiency_vars: [
-            "η = Thermal efficiency",
-            "r = Compression ratio (V1/V2)",
-            "ρ = Cut-off ratio (V3/V2)",
-            "γ = Specific heat ratio (Cp/Cv)"
-          ],
-          acting_title: "Single-Acting vs. Double-Acting",
-          acting_desc: "This term applies to reciprocating engines:",
-          single_acting: "<strong>Single-Acting:</strong> The working fluid acts on only one side of the piston. Nearly all modern engines are single-acting.",
-          double_acting: "<strong>Double-Acting:</strong> The working fluid acts alternately on both sides of the piston, producing a power stroke in each direction. Commonly found in steam engines or large compressors.",
-          timing_diagram_title: "Valve Timing Diagram (Example for 4-Stroke Diesel)",
-          timing_diagram_intro: "This diagram shows the crank angles at which valves open and close to optimize engine performance.",
-          timing_events: [
-            { event: "Intake Valve Opens (IVO)", angle: "10-20° Before TDC" },
-            { event: "Intake Valve Closes (IVC)", angle: "30-40° After BDC" },
-            { event: "Fuel Injection Starts", angle: "5-15° Before TDC" },
-            { event: "Exhaust Valve Opens (EVO)", angle: "40-50° Before BDC" },
-            { event: "Exhaust Valve Closes (EVC)", angle: "10-20° After TDC" }
-          ],
-          timing_note: "Note: The 'valve overlap' (intake and exhaust valves open simultaneously around TDC) helps purge exhaust gases (scavenging)."
-        },
-        combustion: {
-            title: "1.4.1.1.3 Atomisasi & pembakaran bahan bakar diesel",
-            def_title: "Fuel Atomization & Combustion",
-            def_desc: "The process of breaking down fuel into fine particles for optimal combustion.",
-            atomization_process: "💧 Proses Atomisasi",
-            atomization_steps: [
-                { title: "Injeksi", desc: "Tekanan tinggi<br>150-2000 bar" },
-                { title: "Atomisasi", desc: "Partikel 10-50 μm<br>Spray cone" },
-                { title: "Pencampuran", desc: "Dengan udara panas<br>600-800°C" },
-            ],
-            combustion_stages: "🔥 Tahapan Pembakaran",
-            stages: [
-                { id: "1", title: "Ignition Delay:", desc: "Persiapan pembakaran (0.5-1.5 ms)" },
-                { id: "2", title: "Rapid Combustion:", desc: "Pembakaran cepat (1-2 ms)" },
-                { id: "3", title: "Controlled Combustion:", desc: "Pembakaran terkontrol (2-4 ms)" },
-                { id: "4", title: "After Burning:", desc: "Pembakaran lanjutan (1-2 ms)" },
-            ],
-            factors_title: "⚙️ Faktor yang Mempengaruhi",
-            factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
-            factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
-            application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
-            details: {
-                process_title: "Proses Kimia & Energi Pembakaran",
-                process_desc: "Pembakaran adalah reaksi kimia antara bahan bakar (hidrokarbon) dan oksigen dari udara. Reaksi ini melepaskan energi panas yang kemudian digunakan untuk melakukan kerja termodinamika.",
-                cv_title: "Nilai Kalor (Calorific Value - CV)",
-                cv_desc: "Panas yang dilepaskan saat satu unit zat terbakar. Untuk bahan bakar padat/cair, satuannya per massa (kJ/kg); untuk gas, per volume (kJ/m³).",
-                composition_title: "Komposisi & Sifat Bahan Bakar Kapal",
-                combustibles_title: "Unsur Mudah Terbakar Utama & Nilai Kalornya",
-                combustibles: [
-                    "Karbon (C): ~33.800 kJ/kg",
-                    "Hidrogen (H): ~144.000 kJ/kg",
-                    "Belerang (S): ~9.300 kJ/kg"
-                ],
-                undesirables_title: "Unsur yang Tidak Diinginkan",
-                undesirables: [
-                    "<strong>Belerang (S):</strong> Meskipun mudah terbakar, ia menghasilkan emisi SOx dan dapat membentuk asam korosif.",
-                    "<strong>Natrium (Na) & Vanadium (V):</strong> Membentuk senyawa korosif pada suhu tinggi, menyebabkan 'korosi panas' pada komponen mesin."
-                ],
-                fuel_properties_title: "Sifat Khas Bahan Bakar & Udara",
-                fuel_properties: [
-                    "Komposisi Udara: ~21% Oksigen, ~79% Nitrogen (berdasarkan volume).",
-                    "Nilai Kalor Khas Marine Diesel: ~42.700 kJ/kg."
-                ],
-                injector_title: "Detail Nozel Injektor Bahan Bakar",
-                atomization_swirl_title: "Atomisasi, Swirl, dan Penetrasi",
-                atomization_swirl_desc: "<strong>Atomisasi:</strong> Nozel injektor memaksa bahan bakar melalui lubang-lubang kecil bertekanan tinggi, memecahnya menjadi kabut halus. Ini meningkatkan luas permukaan untuk pencampuran dan penguapan yang cepat.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' (pusaran) udara di dalam silinder membantu mencampur kabut bahan bakar secara merata. 'Penetrasi' adalah jarak semprotan bahan bakar. Keseimbangan yang tepat memastikan bahan bakar mencapai semua oksigen tanpa mengenai dinding silinder.",
-                injector_care_title: "Perawatan Injektor",
-                injector_care_desc: "Lubang nozel sangat presisi dan harus selalu bersih. Penyumbatan atau kerusakan menyebabkan atomisasi buruk, pembakaran tidak sempurna, deposit karbon, dan kerusakan mesin."
-            }
-        },
-        engine_types: {
-            title: "1.4.1.1.4 Jenis-jenis mesin",
-            def_title: "Klasifikasi Mesin Diesel Kapal",
-            def_desc: "Mesin diesel kapal diklasifikasikan berdasarkan kecepatan, ukuran, dan aplikasinya.",
-            by_speed: "🚢 Berdasarkan Kecepatan",
-            speeds: [
-                { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
-                { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
-                { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
-            ],
-            by_app: "⚙️ Berdasarkan Aplikasi",
-            apps: {
-                main: { title: "Main Engine", points: ["• Propulsi utama kapal", "• Direct drive ke propeller", "• Power: 1000-100,000 HP", "• Crosshead atau Trunk piston"] },
-                aux: { title: "Auxiliary Engine", points: ["• Generator listrik", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
-                dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
-                hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
-            },
-            manufacturers: "🏭 Manufacturer Populer",
-            brands: [
-                { name: "MAN B&W", type: "Low Speed" },
-                { name: "Wärtsilä", type: "Medium Speed" },
-                { name: "Caterpillar", type: "High Speed" },
-                { name: "Mitsubishi", type: "All Types" },
-            ],
-            trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
-            details: {
-                title: "Wawasan Klasifikasi dan Konstruksi Rinci",
-                intro: "Mesin diesel kapal secara umum dikategorikan berdasarkan diameter silinder (bore) dan kecepatan putarannya, yang menentukan konstruksi dan aplikasinya:",
-                points: [
-                    {
-                        title: "Mesin Bore Besar vs. Mesin Kecil",
-                        desc: "Mesin <strong>bore besar</strong> (umumnya kecepatan rendah) dilengkapi dengan <strong>batang torak (piston rod) dan kepala silang (crosshead)</strong>. Sebaliknya, mesin diesel yang lebih kecil (kecepatan menengah/tinggi) menggunakan <strong>piston jenis trunk (trunk piston)</strong> dan <strong>pena torak (gudgeon pin)</strong>."
-                    },
-                    {
-                        title: "Aplikasi Berdasarkan Kecepatan",
-                        desc: "Mesin <strong>kecepatan rendah</strong> hampir selalu terhubung langsung ke baling-baling untuk propulsi utama. Mesin <strong>kecepatan menengah dan tinggi</strong> sering digunakan sebagai penggerak langsung untuk generator listrik. Mesin kecepatan menengah (dan terkadang kecepatan tinggi) juga digunakan untuk propulsi utama, tetapi melalui <strong>gearbox pengurang kecepatan</strong>."
-                    }
-                ]
-            }
-        },
-        principles: {
-            title: "1.4.1.1.5 Prinsip-prinsip mesin",
-            def_title: "Prinsip Kerja Mesin Diesel & Bensin",
-            def_desc: "Prinsip kerja mesin torak diklasifikasikan menjadi siklus 2-tak dan 4-tak, dengan perbedaan kunci antara mesin diesel dan bensin.",
-            four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
-            four_stroke_steps: [
-                { title: "1. Langkah Hisap", desc: "Piston turun, katup hisap terbuka. <strong>Diesel:</strong> Hanya udara masuk. <strong>Bensin:</strong> Campuran udara-bensin masuk." },
-                { title: "2. Langkah Kompresi", desc: "Piston naik, katup tertutup, memampatkan isi silinder dan menaikkan suhunya." },
-                { title: "3. Langkah Kerja", desc: "<strong>Diesel:</strong> Bahan bakar diinjeksikan ke udara panas & terbakar sendiri. <strong>Bensin:</strong> Busi menyalakan campuran udara-bensin. Ledakan mendorong piston turun." },
-                { title: "4. Langkah Buang", desc: "Piston naik, katup buang terbuka, mendorong gas sisa keluar." }
-            ],
-            four_stroke_note: "Satu siklus kerja memerlukan dua putaran poros engkol (720°).",
-            two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
-            two_stroke_steps: [
-                { title: "1. Langkah Naik (Kompresi)", desc: "Piston naik, memampatkan udara di atasnya sambil menarik campuran baru ke dalam crankcase di bawahnya." },
-                { title: "2. Langkah Turun (Kerja & Bilas)", desc: "Pembakaran mendorong piston turun. Gerakan ini membuka port buang, lalu port bilas, memungkinkan campuran baru masuk dan mendorong gas sisa keluar (scavenging)." }
-            ],
-            two_stroke_note: "Satu siklus kerja memerlukan satu putaran poros engkol (360°).",
-            details: {
-                indicator_title: "Diagram Indikator & Pengukuran Tekanan",
-                indicator_desc: "Diagram indikator menunjukkan hubungan tekanan dan volume di dalam silinder mesin. Meskipun tidak dapat digambar di sini, diagram ini penting untuk menganalisis kinerja mesin.",
-                indicator_problems: "<strong>Masalah Pengambilan Diagram Indikator:</strong> Sulit didapatkan dari mesin kecepatan tinggi karena perubahan tekanan yang sangat cepat. Untuk mesin kecepatan rendah dan menengah, lebih mudah namun tetap memerlukan peralatan khusus.",
-                peak_pressure: "<strong>Pengukuran Tekanan Puncak:</strong> Tekanan puncak sering diukur untuk memberikan indikasi daya dan kinerja mesin.",
-                power_calc_title: "Perhitungan Daya Mesin Diesel",
-                power_formula_intro: "Daya mesin diesel dapat dihitung menggunakan Mean Effective Pressure (m.e.p.) dan dimensi mesin:",
-                power_formula: "Daya Indikasi (kW) = (m.e.p. × L × A × N × n) / (2 × 60 × 1000) untuk 4-tak, atau (m.e.p. × L × A × N × n) / (60 × 1000) untuk 2-tak",
-                power_vars: [
-                    "m.e.p. = Mean Effective Pressure (kPa)",
-                    "L = Panjang langkah (meter)",
-                    "A = Luas area piston (m²)",
-                    "N = Jumlah silinder",
-                    "n = RPM (putaran per menit)"
-                ],
-                compression_pressure_title: "Tekanan Kompresi & Maksimum Khas",
-                compression_pressure_table: [
-                    { type: "Low-Speed Engine", compression: "~100-120 bar", max_pressure: "~150-180 bar" },
-                    { type: "Medium-Speed Engine", compression: "~120-140 bar", max_pressure: "~180-220 bar" },
-                    { type: "High-Speed Engine", compression: "~140-160 bar", max_pressure: "~200-250 bar" }
-                ],
-                supercharging_title: "Supercharging (Pengisian Super)",
-                supercharging_reason: "<strong>Alasan Supercharging:</strong> Untuk meningkatkan jumlah udara yang masuk ke silinder, sehingga lebih banyak bahan bakar dapat dibakar dan menghasilkan daya yang lebih tinggi dari ukuran mesin yang sama. Ini meningkatkan efisiensi dan daya spesifik.",
-                supercharge_pressures: "<strong>Tekanan Supercharge Khas:</strong> Umumnya 1.5 - 4.0 bar di atas tekanan atmosfer.",
-                supercharging_system: "<strong>Sistem Supercharging:</strong> Biasanya menggunakan turbocharger, yang terdiri dari turbin yang digerakkan oleh gas buang dan kompresor yang mengkompresi udara masuk. Udara terkompresi kemudian didinginkan oleh intercooler sebelum masuk ke silinder.",
-                pv_mrt_title: "Efek Variasi P dan T (PV = mRT)",
-                pv_mrt_desc: "Persamaan gas ideal (PV = mRT) menunjukkan bahwa untuk massa gas (m) dan konstanta gas (R) tertentu, tekanan (P) berbanding lurus dengan suhu (T) jika volume (V) konstan, dan sebaliknya. Dalam silinder mesin diesel, kompresi (penurunan V) meningkatkan P dan T, yang penting untuk pembakaran sendiri bahan bakar.",
-                fuel_injection_title: "Injeksi Bahan Bakar",
-                high_pressure_reason: "<strong>Mengapa Tekanan Tinggi Diperlukan:</strong> Tekanan injeksi yang tinggi (150-2000 bar) diperlukan untuk memastikan atomisasi bahan bakar yang sangat halus dan penetrasi yang cepat ke dalam udara terkompresi yang padat di dalam silinder. Ini penting untuk pencampuran yang baik dan pembakaran yang efisien.",
-                hydraulic_injector_features: "<strong>Fitur Injektor Bahan Bakar Hidraulik:</strong> Terdiri dari nozel dengan lubang-lubang kecil, katup jarum (needle valve) yang dikontrol oleh tekanan bahan bakar, dan pegas. Tekanan bahan bakar yang cukup tinggi akan mengangkat katup jarum dan menyemprotkan bahan bakar.",
-                energy_distribution_title: "Distribusi Energi dari Bahan Bakar",
-                energy_distribution_list: [
-                    "Kerja Bermanfaat (Output): ~40-50%",
-                    "Panas ke Media Pendingin (Air/Minyak): ~20-30%",
-                    "Energi yang Tertahan di Gas Buang: ~20-30%",
-                    "Energi yang Diserap dalam Gesekan Mesin: ~5-10%",
-                    "Energi yang Hilang Melalui Radiasi: ~1-2%"
-                ],
-                performance_values_title: "Nilai Khas Kinerja Mesin Diesel Propulsi Laut",
-                performance_values_list: [
-                    "Efisiensi Termal Rem (Brake Thermal Efficiency): ~45-55%",
-                    "Efisiensi Mekanis (Mechanical Efficiency): ~85-95%",
-                    "Konsumsi Bahan Bakar (Specific Fuel Consumption): ~160-180 g/kWh"
-                ]
-            }
-        },
-        construction: {
-            title: "1.4.1.1.6 Konstruksi dasar",
-            def_title: "Konstruksi Dasar Mesin Diesel",
-            def_desc: "Struktur dasar mesin diesel terdiri dari bagian-bagian diam dan bagian-bagian bergerak yang bekerja sama menghasilkan daya.",
-            stationary_title: "🔩 Bagian Diam (Stationary Parts)",
-            stationary_parts: [
-                "• Bedplate: Dasar mesin, menopang komponen berat seperti crankshaft.",
-                "• Frame/A-frame: Struktur vertikal yang menghubungkan bedplate dengan blok silinder.",
-                "• Cylinder Block: Menampung liner silinder dan jalur pendinginan.",
-                "• Cylinder Head: Penutup silinder tempat katup dan injektor bahan bakar berada.",
-            ],
-            moving_title: "⚙️ Bagian Bergerak (Moving Parts)",
-            moving_parts: [
-                "• Piston: Bergerak naik-turun di dalam silinder, menerima tekanan dari pembakaran.",
-                "• Connecting Rod: Menghubungkan piston dengan crankshaft.",
-                "• Crankshaft: Mengubah gerakan linear piston menjadi gerakan rotasi.",
-                "• Flywheel: Menyimpan energi kinetik untuk menjaga putaran mesin stabil.",
-            ],
-        },
-        large_bore: {
-            title: "1.4.1.1.6.a Detail mesin (dua langkah) bore besar",
-            def_title: "Detail Mesin 2-Tak Bore Besar",
-            def_desc: "Mesin ini dirancang untuk daya tinggi dan kecepatan rendah, umumnya sebagai mesin penggerak utama kapal besar.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Crosshead: Menghubungkan piston dengan connecting rod melalui piston rod, memisahkan gaya samping dari piston.",
-                "• Scavenging Ports: Lubang pada liner silinder untuk masuknya udara bilas, dikontrol oleh gerakan piston.",
-                "• Exhaust Valve (Katup Buang): Katup besar di tengah cylinder head untuk mengeluarkan gas buang, dikontrol secara hidraulis atau mekanis.",
-                "• Piston Rod & Gland Box: Menghubungkan piston ke crosshead dan mencegah kebocoran minyak pelumas crankcase ke ruang pembakaran.",
-                "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
-            ],
-            advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
-        },
-        medium_speed: {
-            title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
-            def_title: "Detail Mesin 4-Tak Kecepatan Menengah & Tinggi",
-            def_desc: "Mesin ini digunakan sebagai mesin penggerak utama pada kapal yang lebih kecil atau sebagai mesin bantu (auxiliary engine) untuk generator listrik.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Trunk Piston: Piston yang juga berfungsi sebagai crosshead, menahan gaya samping dan gaya aksial.",
-                "• Cylinder Head with Valves: Setiap silinder memiliki katup hisap (intake valve) dan katup buang (exhaust valve) yang dikontrol oleh mekanisme katup (camshaft).",
-                "• Connecting Rod: Menghubungkan langsung trunk piston ke crankshaft.",
-                "• Wet or Dry Sump: Menggunakan sistem pelumasan basah (wet sump) atau kering (dry sump), di mana minyak pelumas juga melumasi bearing crankshaft.",
-                "• Geared Drive: Umumnya membutuhkan gearbox (transmisi) untuk menyesuaikan kecepatan mesin dengan kecepatan baling-baling.",
-            ],
-            advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
-        },
-      },
-    },
-    learning: {
-      title: "Tujuan Pembelajaran",
-      objectives: [
-        { title: "Siklus Mesin Kalor & Gas", desc: "Memahami prinsip siklus mesin kalor dan siklus gas ideal.", en_desc: "Understand heat-engine cycles and ideal gas cycles." },
-        { title: "Atomisasi & Pembakaran Bahan Bakar", desc: "Mendeskripsikan proses atomisasi bahan bakar dan tahapan pembakaran pada mesin diesel.", en_desc: "Describe fuel atomization and combustion stages in diesel engines." },
-        { title: "Jenis & Prinsip Mesin", desc: "Membedakan jenis dan prinsip kerja berbagai mesin diesel kapal.", en_desc: "Differentiate types and working principles of marine diesel engines." },
-        { title: "Konstruksi Dasar", desc: "Mengenal konstruksi dasar mesin: dua langkah (bore besar) dan empat langkah (medium/high speed).", en_desc: "Identify basic construction of two-stroke and four-stroke engines." },
-      ],
-    },
-    references: {
-      title: "Sumber Referensi / References",
-      intro: "Materi ini disusun berdasarkan referensi utama berikut:",
-      list: [
-        "IMO Model Course 7.04",
-        "Pounder's Marine Diesel Engines (8th Edition)",
-        "Basic Engineering Thermodynamics (Harlow) - 5th ed",
-        "Motor Engineering Knowledge for Marine Engineers",
-        "Introduction to Marine Engineering",
-        "STCW 2010 Manila Amendment",
-      ],
-    },
-    footer: {
-      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
-    },
-  },
-  en: {
-    header: {
-      title: "Main Propulsion Engine",
-      school: "Marine Engineering - SMKN 9 Pontianak",
-      competence: "Competence Level",
-      level: "Operational",
-    },
-    nav: {
-      overview: "Overview",
-      topics: "Topics",
-      learning: "Learning Objectives",
-      references: "References",
-    },
-    overview: {
-      function: "Function",
-      function_desc: "Marine Engineering at Operational Level",
-      function_comp: "Competence: Operate Main and Auxiliary Machinery and Associated Control Systems",
-      topic_focus: "Topic Focus",
-      topic_focus_desc: "Basic construction and operation principles of machinery systems",
-      topic_focus_engine: "(Marine Diesel Engine)",
-    },
-    topics: {
-      title: "Unit & Sub-topics",
-      unit: "1.4.1.1 Marine Diesel Engine",
-      items: {
-        heat_cycle: {
-          title: "1.4.1.1.1 Heat-engine cycle",
-          def_title: "Definition of Heat-Engine Cycle",
-          def_desc: "A heat-engine cycle is a series of thermodynamic processes that repeatedly convert heat energy into mechanical work.",
-          otto_title: "🔥 Otto Cycle (Gasoline)",
-          otto_points: ["• Constant volume combustion", "• Compression ratio 8:1 - 12:1", "• Efficiency 25-30%"],
-          diesel_title: "⚡ Diesel Cycle",
-          diesel_points: ["• Constant pressure combustion", "• Compression ratio 14:1 - 23:1", "• Efficiency 35-45%"],
-          important: "Important: Diesel engines are more efficient due to higher compression ratios and more controlled combustion.",
-          details: {
-            title: "Fundamental Principles of Heat-Engine Cycles (Simplified)",
-            concepts: [
-                {
-                    title: "What is a Heat-Engine Cycle?",
-                    desc: "Imagine a recipe that you repeat over and over. A heat-engine cycle is a series of steps (thermodynamic processes) that happen in a specific, repeating order to convert heat energy (from fuel) into motion (mechanical work)."
-                },
-                {
-                    title: "Ideal vs. Real Cycles",
-                    desc: "To understand engines, we use an 'ideal cycle' as a perfect model. Real-world engines ('practical cycles') are never this perfect due to factors like friction and heat loss, but the ideal model is crucial as a design baseline."
-                },
-                {
-                    title: "The Main Steps in a Cycle",
-                    desc: "A cycle typically consists of four basic processes: 1. Compression, 2. Heat Addition (combustion), 3. Expansion (power stroke), and 4. Heat Rejection (exhaust). These can occur at constant volume or constant pressure."
-                },
-                {
-                    title: "The Working Fluid: The Energy Carrier",
-                    desc: "All these processes happen to the 'working fluid'. In a diesel engine, this is the compressed air, and then the mixture of air and burning fuel. This fluid is what absorbs heat and pushes the piston to create power."
-                },
-                {
-                    title: "The Main Goal: Maximum Efficiency",
-                    desc: "The primary function of the cycle is to produce the most useful work (power) possible from every drop of fuel used. The more efficient the cycle, the less fuel is wasted."
-                }
-            ],
-            formula_title: "Understanding Efficiency with Formulas",
-            formula_intro: "Efficiency (symbolized by η) is key to measuring an engine's performance. These formulas help us understand how much heat energy is successfully converted into work.",
-            work_formula: "W = Q1 - Q2",
-            work_formula_desc: "Work (W) is the heat energy put in (Q1) minus the waste heat energy rejected (Q2). This is the energy that actually becomes power.",
-            efficiency_formula: "Efficiency (η) = W / Q1",
-            efficiency_formula_desc: "Efficiency is the ratio of the work produced (W) to the total heat energy supplied (Q1). Its value is always less than 100%.",
-            application_note: "By understanding this principle, we can analyze why diesel engines have higher efficiency compared to gasoline engines."
-          }
-        },
-        gas_cycle: {
-          title: "1.4.1.1.2 Ideal gas cycle",
-          def_title: "Definition of Ideal Gas Cycle",
-          def_desc: "An ideal gas cycle is a thermodynamic cycle that uses a perfect (ideal) gas as its working fluid. It is a theoretical model that simplifies the behavior of real engines for analysis.",
-          cycles_intro: "The following are key ideal gas cycles and the practical engines they model:",
-          cycle_types: [
-            { name: "Otto Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isochoric (constant volume) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Spark-ignition reciprocating engine (gasoline engine).", max_vals: "Maximums: ~60 bar & ~2500°C." },
-            { name: "Diesel Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric (constant pressure) heat addition, adiabatic expansion, isochoric heat rejection.", engine_type: "Practical Engine: Compression-ignition reciprocating engine (diesel engine).", max_vals: "Maximums: ~120 bar & ~2000°C." },
-            { name: "Dual Cycle", pv_diagram_desc: "Processes: A combination of Otto & Diesel. Heat addition occurs partly at constant volume and partly at constant pressure.", engine_type: "Practical Engine: An accurate model for modern, high-speed diesel engines.", max_vals: "Maximums: ~150 bar & ~2200°C." },
-            { name: "Joule (Brayton) Cycle", pv_diagram_desc: "Processes: Adiabatic compression, isobaric heat addition, adiabatic expansion, isobaric heat rejection.", engine_type: "Practical Engine: Gas turbine, jet engine.", max_vals: "Maximums: ~30 bar & ~1400°C." }
-          ],
-          diesel_focus_title: "Focus on the Diesel Cycle: P-V Diagram & Efficiency",
-          pv_diagram_title: "📊 P-V (Pressure-Volume) Diagram for Ideal Diesel Cycle",
-          pv_steps: [
-            { title: "1→2: Adiabatic Compression", desc: "Air is compressed, raising its pressure and temperature." },
-            { title: "2→3: Isobaric Heat Addition", desc: "Fuel is injected and combusts at constant pressure." },
-            { title: "3→4: Adiabatic Expansion", desc: "Hot gas expands, pushing the piston (power stroke)." },
-            { title: "4→1: Isochoric Heat Rejection", desc: "Heat is rejected at constant volume." }
-          ],
-          efficiency_title: "🔢 Thermal Efficiency Formula for Diesel Cycle",
-          efficiency_formula: "η = 1 - (1/r^(γ-1)) * [(ρ^γ - 1)/(γ(ρ - 1))]",
-          efficiency_vars: [
-            "η = Thermal efficiency",
-            "r = Compression ratio (V1/V2)",
-            "ρ = Cut-off ratio (V3/V2)",
-            "γ = Specific heat ratio (Cp/Cv)"
-          ],
-          acting_title: "Single-Acting vs. Double-Acting",
-          acting_desc: "This term applies to reciprocating engines:",
-          single_acting: "<strong>Single-Acting:</strong> The working fluid acts on only one side of the piston. Nearly all modern engines are single-acting.",
-          double_acting: "<strong>Double-Acting:</strong> The working fluid acts alternately on both sides of the piston, producing a power stroke in each direction. Commonly found in steam engines or large compressors.",
-          timing_diagram_title: "Valve Timing Diagram (Example for 4-Stroke Diesel)",
-          timing_diagram_intro: "This diagram shows the crank angles at which valves open and close to optimize engine performance.",
-          timing_events: [
-            { event: "Intake Valve Opens (IVO)", angle: "10-20° Before TDC" },
-            { event: "Intake Valve Closes (IVC)", angle: "30-40° After BDC" },
-            { event: "Fuel Injection Starts", angle: "5-15° Before TDC" },
-            { event: "Exhaust Valve Opens (EVO)", angle: "40-50° Before BDC" },
-            { event: "Exhaust Valve Closes (EVC)", angle: "10-20° After TDC" }
-          ],
-          timing_note: "Note: The 'valve overlap' (intake and exhaust valves open simultaneously around TDC) helps purge exhaust gases (scavenging)."
-        },
-        combustion: {
-            title: "1.4.1.1.3 Atomisasi & pembakaran bahan bakar diesel",
-            def_title: "Fuel Atomization & Combustion",
-            def_desc: "Proses pemecahan bahan bakar menjadi partikel-partikel kecil untuk pembakaran yang optimal.",
-            atomization_process: "💧 Proses Atomisasi",
-            atomization_steps: [
-                { title: "Injeksi", desc: "Tekanan tinggi<br>150-2000 bar" },
-                { title: "Atomisasi", desc: "Partikel 10-50 μm<br>Spray cone" },
-                { title: "Pencampuran", desc: "Dengan udara panas<br>600-800°C" },
-            ],
-            combustion_stages: "🔥 Tahapan Pembakaran",
-            stages: [
-                { id: "1", title: "Ignition Delay:", desc: "Persiapan pembakaran (0.5-1.5 ms)" },
-                { id: "2", title: "Rapid Combustion:", desc: "Pembakaran cepat (1-2 ms)" },
-                { id: "3", title: "Controlled Combustion:", desc: "Pembakaran terkontrol (2-4 ms)" },
-                { id: "4", title: "After Burning:", desc: "Pembakaran lanjutan (1-2 ms)" },
-            ],
-            factors_title: "⚙️ Faktor yang Mempengaruhi",
-            factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
-            factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
-            application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
-            details: {
-                process_title: "Proses Kimia & Energi Pembakaran",
-                process_desc: "Pembakaran adalah reaksi kimia antara bahan bakar (hidrokarbon) dan oksigen dari udara. Reaksi ini melepaskan energi panas yang kemudian digunakan untuk melakukan kerja termodinamika.",
-                cv_title: "Nilai Kalor (Calorific Value - CV)",
-                cv_desc: "Panas yang dilepaskan saat satu unit zat terbakar. Untuk bahan bakar padat/cair, satuannya per massa (kJ/kg); untuk gas, per volume (kJ/m³).",
-                composition_title: "Komposisi & Sifat Bahan Bakar Kapal",
-                combustibles_title: "Unsur Mudah Terbakar Utama & Nilai Kalornya",
-                combustibles: [
-                    "Karbon (C): ~33.800 kJ/kg",
-                    "Hidrogen (H): ~144.000 kJ/kg",
-                    "Belerang (S): ~9.300 kJ/kg"
-                ],
-                undesirables_title: "Unsur yang Tidak Diinginkan",
-                undesirables: [
-                    "<strong>Belerang (S):</strong> Meskipun mudah terbakar, ia menghasilkan emisi SOx dan dapat membentuk asam korosif.",
-                    "<strong>Natrium (Na) & Vanadium (V):</strong> Membentuk senyawa korosif pada suhu tinggi, menyebabkan 'korosi panas' pada komponen mesin."
-                ],
-                fuel_properties_title: "Sifat Khas Bahan Bakar & Udara",
-                fuel_properties: [
-                    "Komposisi Udara: ~21% Oksigen, ~79% Nitrogen (berdasarkan volume).",
-                    "Nilai Kalor Khas Marine Diesel: ~42.700 kJ/kg."
-                ],
-                injector_title: "Detail Nozel Injektor Bahan Bakar",
-                atomization_swirl_title: "Atomisasi, Swirl, dan Penetrasi",
-                atomization_swirl_desc: "<strong>Atomisasi:</strong> Nozel injektor memaksa bahan bakar melalui lubang-lubang kecil bertekanan tinggi, memecahnya menjadi kabut halus. Ini meningkatkan luas permukaan untuk pencampuran dan penguapan yang cepat.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' (pusaran) udara di dalam silinder membantu mencampur kabut bahan bakar secara merata. 'Penetrasi' adalah jarak semprotan bahan bakar. Keseimbangan yang tepat memastikan bahan bakar mencapai semua oksigen tanpa mengenai dinding silinder.",
-                injector_care_title: "Perawatan Injektor",
-                injector_care_desc: "Lubang nozel sangat presisi dan harus selalu bersih. Penyumbatan atau kerusakan menyebabkan atomisasi buruk, pembakaran tidak sempurna, deposit karbon, dan kerusakan mesin."
-            }
-        },
-        engine_types: {
-            title: "1.4.1.1.4 Jenis-jenis mesin",
-            def_title: "Klasifikasi Mesin Diesel Kapal",
-            def_desc: "Mesin diesel kapal diklasifikasikan berdasarkan kecepatan, ukuran, dan aplikasinya.",
-            by_speed: "🚢 Berdasarkan Kecepatan",
-            speeds: [
-                { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
-                { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
-                { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
-            ],
-            by_app: "⚙️ Berdasarkan Aplikasi",
-            apps: {
-                main: { title: "Main Engine", points: ["• Propulsi utama kapal", "• Direct drive ke propeller", "• Power: 1000-100,000 HP", "• Crosshead atau Trunk piston"] },
-                aux: { title: "Auxiliary Engine", points: ["• Generator listrik", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
-                dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
-                hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
-            },
-            manufacturers: "🏭 Manufacturer Populer",
-            brands: [
-                { name: "MAN B&W", type: "Low Speed" },
-                { name: "Wärtsilä", type: "Medium Speed" },
-                { name: "Caterpillar", type: "High Speed" },
-                { name: "Mitsubishi", type: "All Types" },
-            ],
-            trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
-            details: {
-                title: "Wawasan Klasifikasi dan Konstruksi Rinci",
-                intro: "Mesin diesel kapal secara umum dikategorikan berdasarkan diameter silinder (bore) dan kecepatan putarannya, yang menentukan konstruksi dan aplikasinya:",
-                points: [
-                    {
-                        title: "Mesin Bore Besar vs. Mesin Kecil",
-                        desc: "Mesin <strong>bore besar</strong> (umumnya kecepatan rendah) dilengkapi dengan <strong>batang torak (piston rod) dan kepala silang (crosshead)</strong>. Sebaliknya, mesin diesel yang lebih kecil (kecepatan menengah/tinggi) menggunakan <strong>piston jenis trunk (trunk piston)</strong> dan <strong>pena torak (gudgeon pin)</strong>."
-                    },
-                    {
-                        title: "Aplikasi Berdasarkan Kecepatan",
-                        desc: "Mesin <strong>kecepatan rendah</strong> hampir selalu terhubung langsung ke baling-baling untuk propulsi utama. Mesin <strong>kecepatan menengah dan tinggi</strong> sering digunakan sebagai penggerak langsung untuk generator listrik. Mesin kecepatan menengah (dan terkadang kecepatan tinggi) juga digunakan untuk propulsi utama, tetapi melalui <strong>gearbox pengurang kecepatan</strong>."
-                    }
-                ]
-            }
-        },
-        principles: {
-            title: "1.4.1.1.5 Prinsip-prinsip mesin",
-            def_title: "Prinsip Kerja Mesin Diesel & Bensin",
-            def_desc: "Prinsip kerja mesin torak diklasifikasikan menjadi siklus 2-tak dan 4-tak, dengan perbedaan kunci antara mesin diesel dan bensin.",
-            four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
-            four_stroke_steps: [
-                { title: "1. Langkah Hisap", desc: "Piston turun, katup hisap terbuka. <strong>Diesel:</strong> Hanya udara masuk. <strong>Bensin:</strong> Campuran udara-bensin masuk." },
-                { title: "2. Langkah Kompresi", desc: "Piston naik, katup tertutup, memampatkan isi silinder dan menaikkan suhunya." },
-                { title: "3. Langkah Kerja", desc: "<strong>Diesel:</strong> Bahan bakar diinjeksikan ke udara panas & terbakar sendiri. <strong>Bensin:</strong> Busi menyalakan campuran udara-bensin. Ledakan mendorong piston turun." },
-                { title: "4. Langkah Buang", desc: "Piston naik, katup buang terbuka, mendorong gas sisa keluar." }
-            ],
-            four_stroke_note: "Satu siklus kerja memerlukan dua putaran poros engkol (720°).",
-            two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
-            two_stroke_steps: [
-                { title: "1. Langkah Naik (Kompresi)", desc: "Piston naik, memampatkan udara di atasnya sambil menarik campuran baru ke dalam crankcase di bawahnya." },
-                { title: "2. Langkah Turun (Kerja & Bilas)", desc: "Pembakaran mendorong piston turun. Gerakan ini membuka port buang, lalu port bilas, memungkinkan campuran baru masuk dan mendorong gas sisa keluar (scavenging)." }
-            ],
-            two_stroke_note: "Satu siklus kerja memerlukan satu putaran poros engkol (360°).",
-            details: {
-                indicator_title: "Diagram Indikator & Pengukuran Tekanan",
-                indicator_desc: "Diagram indikator menunjukkan hubungan tekanan dan volume di dalam silinder mesin. Meskipun tidak dapat digambar di sini, diagram ini penting untuk menganalisis kinerja mesin.",
-                indicator_problems: "<strong>Masalah Pengambilan Diagram Indikator:</strong> Sulit didapatkan dari mesin kecepatan tinggi karena perubahan tekanan yang sangat cepat. Untuk mesin kecepatan rendah dan menengah, lebih mudah namun tetap memerlukan peralatan khusus.",
-                peak_pressure: "<strong>Pengukuran Tekanan Puncak:</strong> Tekanan puncak sering diukur untuk memberikan indikasi daya dan kinerja mesin.",
-                power_calc_title: "Perhitungan Daya Mesin Diesel",
-                power_formula_intro: "Daya mesin diesel dapat dihitung menggunakan Mean Effective Pressure (m.e.p.) dan dimensi mesin:",
-                power_formula: "Daya Indikasi (kW) = (m.e.p. × L × A × N × n) / (2 × 60 × 1000) untuk 4-tak, atau (m.e.p. × L × A × N × n) / (60 × 1000) untuk 2-tak",
-                power_vars: [
-                    "m.e.p. = Mean Effective Pressure (kPa)",
-                    "L = Panjang langkah (meter)",
-                    "A = Luas area piston (m²)",
-                    "N = Jumlah silinder",
-                    "n = RPM (putaran per menit)"
-                ],
-                compression_pressure_title: "Tekanan Kompresi & Maksimum Khas",
-                compression_pressure_table: [
-                    { type: "Low-Speed Engine", compression: "~100-120 bar", max_pressure: "~150-180 bar" },
-                    { type: "Medium-Speed Engine", compression: "~120-140 bar", max_pressure: "~180-220 bar" },
-                    { type: "High-Speed Engine", compression: "~140-160 bar", max_pressure: "~200-250 bar" }
-                ],
-                supercharging_title: "Supercharging (Pengisian Super)",
-                supercharging_reason: "<strong>Alasan Supercharging:</strong> Untuk meningkatkan jumlah udara yang masuk ke silinder, sehingga lebih banyak bahan bakar dapat dibakar dan menghasilkan daya yang lebih tinggi dari ukuran mesin yang sama. Ini meningkatkan efisiensi dan daya spesifik.",
-                supercharge_pressures: "<strong>Tekanan Supercharge Khas:</strong> Umumnya 1.5 - 4.0 bar di atas tekanan atmosfer.",
-                supercharging_system: "<strong>Sistem Supercharging:</strong> Biasanya menggunakan turbocharger, yang terdiri dari turbin yang digerakkan oleh gas buang dan kompresor yang mengkompresi udara masuk. Udara terkompresi kemudian didinginkan oleh intercooler sebelum masuk ke silinder.",
-                pv_mrt_title: "Efek Variasi P dan T (PV = mRT)",
-                pv_mrt_desc: "Persamaan gas ideal (PV = mRT) menunjukkan bahwa untuk massa gas (m) dan konstanta gas (R) tertentu, tekanan (P) berbanding lurus dengan suhu (T) jika volume (V) konstan, dan sebaliknya. Dalam silinder mesin diesel, kompresi (penurunan V) meningkatkan P dan T, yang penting untuk pembakaran sendiri bahan bakar.",
-                fuel_injection_title: "Injeksi Bahan Bakar",
-                high_pressure_reason: "<strong>Mengapa Tekanan Tinggi Diperlukan:</strong> Tekanan injeksi yang tinggi (150-2000 bar) diperlukan untuk memastikan atomisasi bahan bakar yang sangat halus dan penetrasi yang cepat ke dalam udara terkompresi yang padat di dalam silinder. Ini penting untuk pencampuran yang baik dan pembakaran yang efisien.",
-                hydraulic_injector_features: "<strong>Fitur Injektor Bahan Bakar Hidraulik:</strong> Terdiri dari nozel dengan lubang-lubang kecil, katup jarum (needle valve) yang dikontrol oleh tekanan bahan bakar, dan pegas. Tekanan bahan bakar yang cukup tinggi akan mengangkat katup jarum dan menyemprotkan bahan bakar.",
-                energy_distribution_title: "Distribusi Energi dari Bahan Bakar",
-                energy_distribution_list: [
-                    "Kerja Bermanfaat (Output): ~40-50%",
-                    "Panas ke Media Pendingin (Air/Minyak): ~20-30%",
-                    "Energi yang Tertahan di Gas Buang: ~20-30%",
-                    "Energi yang Diserap dalam Gesekan Mesin: ~5-10%",
-                    "Energi yang Hilang Melalui Radiasi: ~1-2%"
-                ],
-                performance_values_title: "Nilai Khas Kinerja Mesin Diesel Propulsi Laut",
-                performance_values_list: [
-                    "Efisiensi Termal Rem (Brake Thermal Efficiency): ~45-55%",
-                    "Efisiensi Mekanis (Mechanical Efficiency): ~85-95%",
-                    "Konsumsi Bahan Bakar (Specific Fuel Consumption): ~160-180 g/kWh"
-                ]
-            }
-        },
-        construction: {
-            title: "1.4.1.1.6 Konstruksi dasar",
-            def_title: "Konstruksi Dasar Mesin Diesel",
-            def_desc: "Struktur dasar mesin diesel terdiri dari bagian-bagian diam dan bagian-bagian bergerak yang bekerja sama menghasilkan daya.",
-            stationary_title: "🔩 Bagian Diam (Stationary Parts)",
-            stationary_parts: [
-                "• Bedplate: Dasar mesin, menopang komponen berat seperti crankshaft.",
-                "• Frame/A-frame: Struktur vertikal yang menghubungkan bedplate dengan blok silinder.",
-                "• Cylinder Block: Menampung liner silinder dan jalur pendinginan.",
-                "• Cylinder Head: Penutup silinder tempat katup dan injektor bahan bakar berada.",
-            ],
-            moving_title: "⚙️ Bagian Bergerak (Moving Parts)",
-            moving_parts: [
-                "• Piston: Bergerak naik-turun di dalam silinder, menerima tekanan dari pembakaran.",
-                "• Connecting Rod: Menghubungkan piston dengan crankshaft.",
-                "• Crankshaft: Mengubah gerakan linear piston menjadi gerakan rotasi.",
-                "• Flywheel: Menyimpan energi kinetik untuk menjaga putaran mesin stabil.",
-            ],
-        },
-        large_bore: {
-            title: "1.4.1.1.6.a Detail mesin (dua langkah) bore besar",
-            def_title: "Detail Mesin 2-Tak Bore Besar",
-            def_desc: "Mesin ini dirancang untuk daya tinggi dan kecepatan rendah, umumnya sebagai mesin penggerak utama kapal besar.",
-            features_title: "🏗️ Fitur Konstruksi Utama",
-            features: [
-                "• Crosshead: Menghubungkan piston dengan connecting rod melalui piston rod, memisahkan gaya samping dari piston.",
-                "• Scavenging Ports: Lubang pada liner silinder untuk masuknya udara bilas, dikontrol oleh gerakan piston.",
-                "• Exhaust Valve (Katup Buang): Katup besar di tengah cylinder head untuk mengeluarkan gas buang, dikontrol secara hidraulis atau mekanis.",
-                "• Piston Rod & Gland Box: Menghubungkan piston ke crosshead dan mencegah kebocoran minyak pelumas crankcase ke ruang pembakaran.",
-                "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
-            ],
-            advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
         },
         medium_speed: {
             title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
@@ -1467,108 +492,108 @@ const translations = {
             def_desc: "The process of breaking down fuel into fine particles for optimal combustion.",
             atomization_process: "💧 Atomization Process",
             atomization_steps: [
-                { title: "Injeksi", desc: "Tekanan tinggi<br>150-2000 bar" },
-                { title: "Atomisasi", desc: "Partikel 10-50 μm<br>Spray cone" },
-                { title: "Pencampuran", desc: "Dengan udara panas<br>600-800°C" },
+                { title: "Injection", desc: "High pressure<br>150-2000 bar" },
+                { title: "Atomization", desc: "Particles 10-50 μm<br>Spray cone" },
+                { title: "Mixing", desc: "With hot air<br>600-800°C" },
             ],
-            combustion_stages: "🔥 Tahapan Pembakaran",
+            combustion_stages: "🔥 Combustion Stages",
             stages: [
-                { id: "1", title: "Ignition Delay:", desc: "Persiapan pembakaran (0.5-1.5 ms)" },
-                { id: "2", title: "Rapid Combustion:", desc: "Pembakaran cepat (1-2 ms)" },
-                { id: "3", title: "Controlled Combustion:", desc: "Pembakaran terkontrol (2-4 ms)" },
-                { id: "4", title: "After Burning:", desc: "Pembakaran lanjutan (1-2 ms)" },
+                { id: "1", title: "Ignition Delay:", desc: "Preparation for combustion (0.5-1.5 ms)" },
+                { id: "2", title: "Rapid Combustion:", desc: "Fast combustion (1-2 ms)" },
+                { id: "3", title: "Controlled Combustion:", desc: "Controlled burning (2-4 ms)" },
+                { id: "4", title: "After Burning:", desc: "Late combustion (1-2 ms)" },
             ],
-            factors_title: "⚙️ Faktor yang Mempengaruhi",
-            factors_list1: ["• Tekanan injeksi bahan bakar", "• Temperatur udara kompresi", "• Kualitas atomisasi (ukuran droplet)"],
-            factors_list2: ["• Timing injeksi", "• Turbulensi udara dalam silinder", "• Cetane number bahan bakar"],
-            application: "Aplikasi Marine: Mesin kapal menggunakan Heavy Fuel Oil (HFO) yang memerlukan pemanasan dan atomisasi khusus untuk pembakaran optimal.",
+            factors_title: "⚙️ Influencing Factors",
+            factors_list1: ["• Fuel injection pressure", "• Compressed air temperature", "• Atomization quality (droplet size)"],
+            factors_list2: ["• Injection timing", "• In-cylinder air turbulence", "• Fuel cetane number"],
+            application: "Marine Application: Ship engines use Heavy Fuel Oil (HFO) which requires special heating and atomization for optimal combustion.",
             details: {
                 process_title: "Chemical Process & Energy of Combustion",
-                process_desc: "Pembakaran adalah reaksi kimia antara bahan bakar (hidrokarbon) dan oksigen dari udara. Reaksi ini melepaskan energi panas yang kemudian digunakan untuk melakukan kerja termodinamika.",
-                cv_title: "Nilai Kalor (Calorific Value - CV)",
-                cv_desc: "Panas yang dilepaskan saat satu unit zat terbakar. Untuk bahan bakar padat/cair, satuannya per massa (kJ/kg); untuk gas, per volume (kJ/m³).",
-                composition_title: "Komposisi & Sifat Bahan Bakar Kapal",
-                combustibles_title: "Unsur Mudah Terbakar Utama & Nilai Kalornya",
+                process_desc: "Combustion is a chemical reaction between fuel (hydrocarbons) and oxygen from the air. This reaction releases heat energy, which is then used to perform thermodynamic work.",
+                cv_title: "Calorific Value (CV)",
+                cv_desc: "The heat released when a unit of a substance is combusted. For solid/liquid fuels, it's per unit mass (kJ/kg); for gases, per unit volume (kJ/m³).",
+                composition_title: "Marine Fuel Composition & Properties",
+                combustibles_title: "Main Combustible Elements & Their Calorific Values",
                 combustibles: [
-                    "Karbon (C): ~33.800 kJ/kg",
-                    "Hidrogen (H): ~144.000 kJ/kg",
-                    "Belerang (S): ~9.300 kJ/kg"
+                    "Carbon (C): ~33,800 kJ/kg",
+                    "Hydrogen (H): ~144,000 kJ/kg",
+                    "Sulphur (S): ~9,300 kJ/kg"
                 ],
-                undesirables_title: "Unsur yang Tidak Diinginkan",
+                undesirables_title: "Undesirable Elements",
                 undesirables: [
-                    "<strong>Belerang (S):</strong> Meskipun mudah terbakar, ia menghasilkan emisi SOx dan dapat membentuk asam korosif.",
-                    "<strong>Natrium (Na) & Vanadium (V):</strong> Membentuk senyawa korosif pada suhu tinggi, menyebabkan 'korosi panas' pada komponen mesin."
+                    "<strong>Sulphur (S):</strong> Although combustible, it produces SOx emissions and can lead to corrosive acid formation.",
+                    "<strong>Sodium (Na) & Vanadium (V):</strong> Form corrosive compounds at high temperatures, leading to 'hot corrosion' on engine parts."
                 ],
-                fuel_properties_title: "Sifat Khas Bahan Bakar & Udara",
+                fuel_properties_title: "Typical Fuel & Air Properties",
                 fuel_properties: [
-                    "Komposisi Udara: ~21% Oksigen, ~79% Nitrogen (berdasarkan volume).",
-                    "Nilai Kalor Khas Marine Diesel: ~42.700 kJ/kg."
+                    "Air Composition: ~21% Oxygen, ~79% Nitrogen (by volume).",
+                    "Typical CV for Marine Diesel: ~42,700 kJ/kg."
                 ],
-                injector_title: "Detail Nozel Injektor Bahan Bakar",
-                atomization_swirl_title: "Atomisasi, Swirl, dan Penetrasi",
-                atomization_swirl_desc: "<strong>Atomisasi:</strong> Nozel injektor memaksa bahan bakar melalui lubang-lubang kecil bertekanan tinggi, memecahnya menjadi kabut halus. Ini meningkatkan luas permukaan untuk pencampuran dan penguapan yang cepat.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' (pusaran) udara di dalam silinder membantu mencampur kabut bahan bakar secara merata. 'Penetrasi' adalah jarak semprotan bahan bakar. Keseimbangan yang tepat memastikan bahan bakar mencapai semua oksigen tanpa mengenai dinding silinder.",
-                injector_care_title: "Perawatan Injektor",
-                injector_care_desc: "Lubang nozel sangat presisi dan harus selalu bersih. Penyumbatan atau kerusakan menyebabkan atomisasi buruk, pembakaran tidak sempurna, deposit karbon, dan kerusakan mesin."
+                injector_title: "Fuel Injector Nozzle Details",
+                atomization_swirl_title: "Atomization, Swirl, and Penetration",
+                atomization_swirl_desc: "<strong>Atomization:</strong> The injector nozzle forces fuel through tiny holes at high pressure, breaking it into a fine mist. This increases the surface area for rapid mixing and evaporation.<br/><br/><strong>Swirl & Penetration:</strong> 'Swirl' is the rotational motion of air in the cylinder, which helps mix the fuel mist evenly. 'Penetration' is the distance the fuel spray travels. Proper balance ensures the fuel reaches all available oxygen without hitting the cylinder walls.",
+                injector_care_title: "Injector Care",
+                injector_care_desc: "Nozzle holes are precision-drilled and must be kept perfectly clean. Blockages or damage lead to poor atomization, incomplete combustion, carbon deposits, and engine damage."
             }
         },
         engine_types: {
-            title: "1.4.1.1.4 Jenis-jenis mesin",
-            def_title: "Klasifikasi Mesin Diesel Kapal",
-            def_desc: "Mesin diesel kapal diklasifikasikan berdasarkan kecepatan, ukuran, dan aplikasinya.",
-            by_speed: "🚢 Berdasarkan Kecepatan",
+            title: "1.4.1.1.4 Engine types",
+            def_title: "Classification of Marine Diesel Engines",
+            def_desc: "Marine diesel engines are classified by speed, size, and application.",
+            by_speed: "🚢 By Speed",
             speeds: [
                 { title: "Low Speed", rpm: "60-150 RPM", use: "Main Engine", type: "2-stroke", bore: "Bore: 260-980mm" },
                 { title: "Medium Speed", rpm: "300-1000 RPM", use: "Main/Auxiliary", type: "4-stroke", bore: "Bore: 120-480mm" },
                 { title: "High Speed", rpm: "1000-5000 RPM", use: "Auxiliary Engine", type: "4-stroke", bore: "Bore: 80-200mm" },
             ],
-            by_app: "⚙️ Berdasarkan Aplikasi",
+            by_app: "⚙️ By Application",
             apps: {
-                main: { title: "Main Engine", points: ["• Propulsi utama kapal", "• Direct drive ke propeller", "• Power: 1000-100,000 HP", "• Crosshead atau Trunk piston"] },
-                aux: { title: "Auxiliary Engine", points: ["• Generator listrik", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
+                main: { title: "Main Engine", points: ["• Main ship propulsion", "• Direct drive to propeller", "• Power: 1000-100,000 HP", "• Crosshead or Trunk piston"] },
+                aux: { title: "Auxiliary Engine", points: ["• Electrical generator", "• Emergency power", "• Power: 100-5000 HP", "• Trunk piston design"] },
                 dual: { title: "Dual Fuel Engine", points: ["• Gas + Marine Gas Oil", "• Eco-friendly operation", "• Lower emissions", "• LNG carriers"] },
                 hybrid: { title: "Hybrid Engine", points: ["• Diesel + Electric motor", "• Battery backup", "• Fuel efficiency", "• Port operations"] },
             },
-            manufacturers: "🏭 Manufacturer Populer",
+            manufacturers: "🏭 Popular Manufacturers",
             brands: [
                 { name: "MAN B&W", type: "Low Speed" },
                 { name: "Wärtsilä", type: "Medium Speed" },
                 { name: "Caterpillar", type: "High Speed" },
                 { name: "Mitsubishi", type: "All Types" },
             ],
-            trend: "Trend Modern: Mesin diesel kapal modern menggunakan teknologi common rail, electronic control, dan sistem SCR untuk mengurangi emisi NOx dan SOx.",
+            trend: "Modern Trend: Modern marine diesel engines use common rail technology, electronic control, and SCR systems to reduce NOx and SOx emissions.",
             details: {
-                title: "Wawasan Klasifikasi dan Konstruksi Rinci",
-                intro: "Mesin diesel kapal secara umum dikategorikan berdasarkan diameter silinder (bore) dan kecepatan putarannya, yang menentukan konstruksi dan aplikasinya:",
+                title: "Detailed Classification and Construction Insights",
+                intro: "Marine diesel engines are broadly categorized by their cylinder bore and rotational speed, which dictates their construction and application:",
                 points: [
                     {
-                        title: "Mesin Bore Besar vs. Mesin Kecil",
-                        desc: "Mesin <strong>bore besar</strong> (umumnya kecepatan rendah) dilengkapi dengan <strong>batang torak (piston rod) dan kepala silang (crosshead)</strong>. Sebaliknya, mesin diesel yang lebih kecil (kecepatan menengah/tinggi) menggunakan <strong>piston jenis trunk (trunk piston)</strong> dan <strong>pena torak (gudgeon pin)</strong>."
+                        title: "Large-Bore vs. Smaller Engines",
+                        desc: "<strong>Large-bore</strong> engines (typically low-speed) are fitted with <strong>piston rods and crossheads</strong>. In contrast, smaller diesel engines (medium/high-speed) use <strong>trunk pistons</strong> and <strong>gudgeon pins</strong>."
                     },
                     {
-                        title: "Aplikasi Berdasarkan Kecepatan",
-                        desc: "Mesin <strong>kecepatan rendah</strong> hampir selalu terhubung langsung ke baling-baling untuk propulsi utama. Mesin <strong>kecepatan menengah dan tinggi</strong> sering digunakan sebagai penggerak langsung untuk generator listrik. Mesin kecepatan menengah (dan terkadang kecepatan tinggi) juga digunakan untuk propulsi utama, tetapi melalui <strong>gearbox pengurang kecepatan</strong>."
+                        title: "Application by Speed",
+                        desc: "<strong>Low-speed engines</strong> are almost always directly connected to the propeller for main propulsion. <strong>Medium and high-speed engines</strong> are often used as direct drives for electrical power generation. Medium-speed engines (and occasionally high-speed ones) are also used for main propulsion, but through a <strong>speed-reduction gearbox</strong>."
                     }
                 ]
             }
         },
         principles: {
-            title: "1.4.1.1.5 Prinsip-prinsip mesin",
-            def_title: "Prinsip Kerja Mesin Diesel & Bensin",
-            def_desc: "Prinsip kerja mesin torak diklasifikasikan menjadi siklus 2-tak dan 4-tak, dengan perbedaan kunci antara mesin diesel dan bensin.",
-            four_stroke_title: "⚙️ Siklus Mesin 4-Tak (Empat Langkah)",
+            title: "1.4.1.1.5 Engine principles",
+            def_title: "Working Principles of Diesel & Petrol Engines",
+            def_desc: "The working principle of reciprocating engines is classified into 2-stroke and 4-stroke cycles, with key differences between diesel and petrol engines.",
+            four_stroke_title: "⚙️ 4-Stroke Engine Cycle",
             four_stroke_steps: [
-                { title: "1. Langkah Hisap", desc: "Piston turun, katup hisap terbuka. <strong>Diesel:</strong> Hanya udara masuk. <strong>Bensin:</strong> Campuran udara-bensin masuk." },
-                { title: "2. Langkah Kompresi", desc: "Piston naik, katup tertutup, memampatkan isi silinder dan menaikkan suhunya." },
-                { title: "3. Langkah Kerja", desc: "<strong>Diesel:</strong> Bahan bakar diinjeksikan ke udara panas & terbakar sendiri. <strong>Bensin:</strong> Busi menyalakan campuran udara-bensin. Ledakan mendorong piston turun." },
-                { title: "4. Langkah Buang", desc: "Piston naik, katup buang terbuka, mendorong gas sisa keluar." }
+                { title: "1. Intake Stroke", desc: "Piston moves down, intake valve opens. <strong>Diesel:</strong> Air only enters. <strong>Petrol:</strong> Air-fuel mixture enters." },
+                { title: "2. Compression Stroke", desc: "Piston moves up, valves close, compressing the cylinder contents and raising its temperature." },
+                { title: "3. Power Stroke", desc: "<strong>Diesel:</strong> Fuel is injected into hot air & self-ignites. <strong>Petrol:</strong> Spark plug ignites air-fuel mixture. The explosion forces the piston down." },
+                { title: "4. Exhaust Stroke", desc: "Piston moves up, exhaust valve opens, pushing spent gases out." }
             ],
-            four_stroke_note: "Satu siklus kerja memerlukan dua putaran poros engkol (720°).",
-            two_stroke_title: "⚙️ Siklus Mesin 2-Tak (Dua Langkah)",
+            four_stroke_note: "One power cycle requires two crankshaft revolutions (720°).",
+            two_stroke_title: "⚙️ 2-Stroke Engine Cycle",
             two_stroke_steps: [
-                { title: "1. Langkah Naik (Kompresi)", desc: "Piston naik, memampatkan udara di atasnya sambil menarik campuran baru ke dalam crankcase di bawahnya." },
-                { title: "2. Langkah Turun (Kerja & Bilas)", desc: "Pembakaran mendorong piston turun. Gerakan ini membuka port buang, lalu port bilas, memungkinkan campuran baru masuk dan mendorong gas sisa keluar (scavenging)." }
+                { title: "1. Upstroke (Compression)", desc: "Piston moves up, compressing the air above it while drawing a fresh charge into the crankcase below." },
+                { title: "2. Downstroke (Power & Scavenging)", desc: "Combustion forces the piston down. This movement uncovers the exhaust port, then the transfer port, allowing the new charge to enter and push out exhaust gases." }
             ],
-            two_stroke_note: "Satu siklus kerja memerlukan satu putaran poros engkol (360°).",
+            two_stroke_note: "One power cycle requires one crankshaft revolution (360°).",
             details: {
                 indicator_title: "Diagram Indikator & Pengukuran Tekanan",
                 indicator_desc: "Diagram indikator menunjukkan hubungan tekanan dan volume di dalam silinder mesin. Meskipun tidak dapat digambar di sini, diagram ini penting untuk menganalisis kinerja mesin.",
@@ -1647,6 +672,42 @@ const translations = {
                 "• Separate Crankcase: Ruang terpisah antara crankcase dan silinder untuk mencegah kontaminasi minyak pelumas.",
             ],
             advantage: "Keunggulan: Daya besar, torsi tinggi pada RPM rendah, dan efisiensi termal yang sangat baik. Cocok untuk propulsi langsung (direct drive) ke baling-baling.",
+            details: {
+                components_title: "Konstruksi Komponen Utama & Material",
+                components_intro: "Berikut adalah deskripsi komponen utama mesin diesel 2-tak bore besar:",
+                components_list: [
+                    { name: "Bedplate", desc: "Fondasi mesin yang menopang crankshaft. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Bantalan Utama (Main Bearing)", desc: "Menopang crankshaft di bedplate. Material: Baja dengan lapisan logam putih (white metal)." },
+                    { name: "Rangka 'A' (A-Frame)", desc: "Struktur pendukung antara bedplate dan blok silinder. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Pemandu (Guides)", desc: "Permukaan luncur untuk crosshead. Material: Besi cor." },
+                    { name: "Liner Silinder", desc: "Tabung tempat piston bergerak. Material: Besi cor paduan khusus." },
+                    { name: "Jaket Air Pendingin", desc: "Ruang di sekitar liner untuk sirkulasi air pendingin. Bagian dari blok silinder." },
+                    { name: "Kepala Silinder (Cylinder Head)", desc: "Menutup bagian atas silinder, menampung katup. Material: Besi cor atau baja tuang." },
+                    { name: "Diafragma", desc: "Memisahkan crankcase dari ruang bilas. Material: Baja fabrikasi." },
+                    { name: "Turbocharger", desc: "Meningkatkan tekanan udara masuk. Material: Berbagai paduan tahan panas." },
+                    { name: "Saluran Bilas (Scavenge Trunk)", desc: "Menyalurkan udara bilas ke silinder. Bagian dari blok silinder." },
+                    { name: "Pendingin Udara (Air Cooler)", desc: "Mendinginkan udara setelah dari turbocharger. Material: Paduan tembaga-nikel untuk tabung." },
+                    { name: "Poros Engkol (Crankshaft)", desc: "Mengubah gerak translasi menjadi rotasi. Material: Baja tempa paduan." },
+                    { name: "Batang Penghubung (Connecting Rod)", desc: "Menghubungkan crosshead ke crankshaft. Material: Baja tempa." },
+                    { name: "Kepala Silang (Crosshead)", desc: "Menghubungkan piston rod ke connecting rod. Material: Baja tempa dengan bantalan logam putih." },
+                    { name: "Torak (Piston)", desc: "Menerima gaya dari pembakaran. Mahkota (crown) dari baja paduan tahan panas, badan (skirt) dari besi cor." },
+                    { name: "Penggerak Camshaft", desc: "Rantai atau roda gigi yang mentransmisikan putaran dari crankshaft ke camshaft. Material: Baja paduan." }
+                ],
+                valves_title: "Katup Utama dan Komponen Terkait",
+                valves_list: [
+                    { name: "Katup Buang (Exhaust Valve)", desc: "Mengontrol aliran gas buang. Dioperasikan secara hidraulis oleh push rod dan rocker arm. Material: Baja paduan tahan panas (Nimonic)." },
+                    { name: "Pelumas Silinder (Cylinder Lubricator)", desc: "Menyuntikkan minyak pelumas ke dinding liner. Dioperasikan secara mekanis atau elektronik." },
+                    { name: "Katup Bahan Bakar (Fuel Valve)", desc: "Menyemprotkan bahan bakar ke silinder. Dioperasikan oleh tekanan bahan bakar dari pompa." },
+                    { name: "Katup Pelepas Silinder (Cylinder Relief Valve)", desc: "Membuka secara otomatis jika tekanan silinder berlebih (misal, ~10% di atas normal) untuk mencegah kerusakan." },
+                    { name: "Katup Start Udara (Air-Starting Valve)", desc: "Memasukkan udara bertekanan tinggi untuk memutar mesin saat start. Dioperasikan oleh distributor udara." },
+                    { name: "Katup Pelepas Karter (Crankcase Relief Valve)", desc: "Mencegah tekanan berlebih di dalam karter akibat ledakan (oil mist explosion). Dilengkapi penahan api." },
+                    { name: "Pompa Bahan Bakar Tipe Jerk", desc: "Menciptakan tekanan injeksi yang sangat tinggi. Dioperasikan oleh camshaft." }
+                ],
+                clearances_title: "Jarak Bebas Kerja (Clearances) & Suaian Sesak (Interference Fits)",
+                clearances_desc: "Jarak bebas (clearances) sangat penting untuk lapisan film minyak pelumas pada bantalan dan untuk mengakomodasi ekspansi termal. Suaian sesak (interference fits) digunakan untuk pemasangan komponen yang tidak boleh bergerak, seperti pin. Nilai spesifik harus selalu mengacu pada manual pabrikan mesin.",
+                lubrication_title: "Distribusi Minyak Pelumas",
+                lubrication_desc: "Minyak pelumas dari sistem utama dipompa ke bantalan utama, lalu melalui lubang internal di crankshaft ke bantalan pin engkol (crankpin). Dari sana, minyak naik melalui lubang di connecting rod ke bantalan crosshead. Minyak kemudian disalurkan untuk melumasi pemandu (guides) dan untuk pendinginan piston (jika piston didinginkan oli) melalui pipa teleskopik atau mekanisme lengan ayun."
+            }
         },
         medium_speed: {
             title: "1.4.1.1.6.b Mesin diesel (empat langkah) kecepatan sedang & tinggi",
@@ -2167,6 +1228,32 @@ const MarineEngineeringPage = () => {
                                             <div className="space-y-4">
                                                 <div className="bg-white p-3 rounded border"><h5 className="font-medium text-gray-800 mb-2">{t.topics.items.large_bore.features_title}</h5><ul className="text-xs text-gray-600 space-y-1">{t.topics.items.large_bore.features.map(f=><li key={f}>{f}</li>)}</ul></div>
                                                 <div className="mt-4 p-3 bg-blue-100 rounded border-l-4 border-blue-400"><p className="text-sm text-blue-800">{t.topics.items.large_bore.advantage}</p></div>
+                                            </div>
+                                            
+                                            <hr className="my-6 border-gray-300" />
+
+                                            <div className="bg-white p-4 rounded-lg border border-gray-200 space-y-4">
+                                                <div>
+                                                    <h5 className="font-semibold text-sky-800 mb-2">{t.topics.items.large_bore.details.components_title}</h5>
+                                                    <p className="text-sm text-gray-600 mb-3">{t.topics.items.large_bore.details.components_intro}</p>
+                                                    <ul className="list-disc list-inside text-xs space-y-2">
+                                                        {t.topics.items.large_bore.details.components_list.map(c => <li key={c.name}><strong>{c.name}:</strong> {c.desc}</li>)}
+                                                    </ul>
+                                                </div>
+                                                <div>
+                                                    <h5 className="font-semibold text-sky-800 mb-2">{t.topics.items.large_bore.details.valves_title}</h5>
+                                                    <ul className="list-disc list-inside text-xs space-y-2">
+                                                        {t.topics.items.large_bore.details.valves_list.map(v => <li key={v.name}><strong>{v.name}:</strong> {v.desc}</li>)}
+                                                    </ul>
+                                                </div>
+                                                <div>
+                                                    <h5 className="font-semibold text-sky-800 mb-2">{t.topics.items.large_bore.details.clearances_title}</h5>
+                                                    <p className="text-sm text-gray-600">{t.topics.items.large_bore.details.clearances_desc}</p>
+                                                </div>
+                                                <div>
+                                                    <h5 className="font-semibold text-sky-800 mb-2">{t.topics.items.large_bore.details.lubrication_title}</h5>
+                                                    <p className="text-sm text-gray-600">{t.topics.items.large_bore.details.lubrication_desc}</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </TopicItem>
