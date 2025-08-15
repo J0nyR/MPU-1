@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Link } from "react-router-dom";
 import { ArrowLeft, Lightbulb } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Footer } from "@/components/Footer";
 
 const quizData = {
     id: {
@@ -244,8 +245,8 @@ const AssessmentPage = () => {
     const toggleLanguage = () => setLang(lang === "id" ? "en" : "id");
 
     return (
-        <div className="bg-gray-50 min-h-screen p-4 sm:p-6 md:p-8">
-            <div className="max-w-4xl mx-auto">
+        <div className="bg-gray-50 min-h-screen flex flex-col p-4 sm:p-6 md:p-8">
+            <div className="max-w-4xl mx-auto w-full flex-grow">
                 <div className="flex items-center justify-between mb-4">
                      <Button asChild variant="outline" size="sm">
                         <Link to="/marine-engineering">
@@ -303,6 +304,7 @@ const AssessmentPage = () => {
                     ))}
                 </Accordion>
             </div>
+            <Footer />
         </div>
     );
 };

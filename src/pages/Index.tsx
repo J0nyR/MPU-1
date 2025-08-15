@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { MadeWithDyad } from "@/components/made-with-dyad";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
@@ -24,7 +24,7 @@ const Index = () => {
             </Button>
         </div>
       </div>
-      <MadeWithDyad />
+      <Footer />
     </div>
   );
 };

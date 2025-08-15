@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { Footer } from "@/components/Footer";
 
 const glossaryData = {
     id: {
@@ -83,8 +84,8 @@ const GlossaryPage = () => {
     const toggleLanguage = () => setLang(lang === "id" ? "en" : "id");
 
     return (
-        <div className="bg-gray-50 min-h-screen p-4 sm:p-6 md:p-8">
-            <div className="max-w-4xl mx-auto">
+        <div className="bg-gray-50 min-h-screen flex flex-col p-4 sm:p-6 md:p-8">
+            <div className="max-w-4xl mx-auto w-full flex-grow">
                 <div className="flex items-center justify-between mb-6">
                     <Button asChild variant="outline" size="sm">
                         <Link to="/marine-engineering">
@@ -113,6 +114,7 @@ const GlossaryPage = () => {
                     ))}
                 </div>
             </div>
+            <Footer />
         </div>
     );
 };
