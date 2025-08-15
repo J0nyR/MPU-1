@@ -2,6 +2,7 @@ import { useState, FC, ReactNode } from "react";
 import { Star, CheckCircle, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 const translations = {
   id: {
@@ -14,6 +15,8 @@ const translations = {
     nav: {
       overview: "Home",
       topics: "Materi",
+      glossary: "Glosarium",
+      assessment: "Tes Kemampuan",
       learning: "Tujuan Pembelajaran",
       references: "Referensi",
     },
@@ -428,6 +431,8 @@ const translations = {
     nav: {
       overview: "Home",
       topics: "Topics",
+      glossary: "Glossary",
+      assessment: "Assessment",
       learning: "Learning Objectives",
       references: "References",
     },
@@ -896,6 +901,15 @@ const MarineEngineeringPage = () => {
     </button>
   );
 
+  const NavLink: FC<{ to: string; children: ReactNode }> = ({ to, children }) => (
+    <Link
+      to={to}
+      className="py-4 px-2 border-b-2 font-medium border-transparent text-gray-500 hover:text-blue-600"
+    >
+      {children}
+    </Link>
+  );
+
   return (
     <div className="bg-gray-50 font-sans w-full max-w-full p-0 text-left">
       <header className="text-white shadow-lg bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500">
@@ -930,6 +944,8 @@ const MarineEngineeringPage = () => {
           <div className="flex space-x-8">
             <NavButton sectionId="overview">{t.nav.overview}</NavButton>
             <NavButton sectionId="topics">{t.nav.topics}</NavButton>
+            <NavLink to="/glossary">{t.nav.glossary}</NavLink>
+            <NavLink to="/assessment">{t.nav.assessment}</NavLink>
           </div>
         </div>
       </nav>
