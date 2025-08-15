@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 const translations = {
   id: {
     header: {
-      title: "Mesin Penggerak Utama",
+      title: "Mesin Penggerak Utama 1",
       school: "Marine Engineering - SMKN 9 Pontianak",
       competence: "Tingkat Kompetensi",
       level: "Operasional",
     },
     nav: {
-      overview: "Overview",
+      overview: "Home",
       topics: "Materi",
       learning: "Tujuan Pembelajaran",
       references: "Referensi",
@@ -414,18 +414,19 @@ const translations = {
       ],
     },
     footer: {
-      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
+      school: "SMKN 9 Pontianak",
+      copyright: "Copyright by Jony Rabuansyah",
     },
   },
   en: {
     header: {
-      title: "Main Propulsion Engine",
+      title: "Main Propulsion Engine 1",
       school: "Marine Engineering - SMKN 9 Pontianak",
       competence: "Competence Level",
       level: "Operational",
     },
     nav: {
-      overview: "Overview",
+      overview: "Home",
       topics: "Topics",
       learning: "Learning Objectives",
       references: "References",
@@ -571,7 +572,7 @@ const translations = {
                 ],
                 injector_title: "Fuel Injector Nozzle Details",
                 atomization_swirl_title: "Atomization, Swirl, and Penetration",
-                atomization_swirl_desc: "<strong>Atomization:</strong> The injector nozzle forces fuel through tiny holes at high pressure, breaking it into a fine mist. This increases the surface area for rapid mixing and evaporation.<br/><br/><strong>Swirl & Penetration:</strong> 'Swirl' is the rotational motion of air in the cylinder, which helps mix the fuel mist evenly. 'Penetration' is the distance the fuel spray travels. Proper balance ensures the fuel reaches all available oxygen without hitting the cylinder walls.",
+                atomization_swirl_desc: "<strong>Atomization:</strong> The injector nozzle forces fuel through tiny holes at high pressure, breaking it into a fine mist. This increases the surface area for rapid mixing and evaporation.<br/><br/><strong>Swirl & Penetrasi:</strong> 'Swirl' is the rotational motion of air in the cylinder, which helps mix the fuel mist evenly. 'Penetration' is the distance the fuel spray travels. Proper balance ensures the fuel reaches all available oxygen without hitting the cylinder walls.",
                 injector_care_title: "Injector Care",
                 injector_care_desc: "Nozzle holes are precision-drilled and must be kept perfectly clean. Blockages or damage lead to poor atomization, incomplete combustion, carbon deposits, and engine damage."
             }
@@ -827,13 +828,14 @@ const translations = {
       ],
     },
     footer: {
-      copyright: "© 2023 Marine Engineering. All Rights Reserved.",
+      school: "SMKN 9 Pontianak",
+      copyright: "Copyright by Jony Rabuansyah",
     },
   },
 };
 
 type Language = "id" | "en";
-type Section = "overview" | "topics" | "learning" | "references";
+type Section = "overview" | "topics";
 
 const TopicItem: FC<{
   topicId: string;
@@ -928,8 +930,6 @@ const MarineEngineeringPage = () => {
           <div className="flex space-x-8">
             <NavButton sectionId="overview">{t.nav.overview}</NavButton>
             <NavButton sectionId="topics">{t.nav.topics}</NavButton>
-            <NavButton sectionId="learning">{t.nav.learning}</NavButton>
-            <NavButton sectionId="references">{t.nav.references}</NavButton>
           </div>
         </div>
       </nav>
@@ -957,6 +957,34 @@ const MarineEngineeringPage = () => {
                         {t.overview.topic_focus_desc}<br />
                         <strong>{t.overview.topic_focus_engine}</strong>
                     </p>
+                </div>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.learning.title}</h2>
+                <div className="grid md:grid-cols-2 gap-6">
+                    {t.learning.objectives.map((obj, i) => (
+                        <div key={i} className={cn("p-6 rounded-lg border-l-4", ["from-blue-50 to-blue-100 border-blue-500", "from-green-50 to-green-100 border-green-500", "from-purple-50 to-purple-100 border-purple-500", "from-orange-50 to-orange-100 border-orange-500"][i])} style={{background: `linear-gradient(to right, var(--tw-gradient-stops))`}}>
+                            <div className="flex items-start space-x-4">
+                                <div className={cn("w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1", ["bg-blue-500", "bg-green-500", "bg-purple-500", "bg-orange-500"][i])}>
+                                    <span className="text-white font-bold text-sm">{i + 1}</span>
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-gray-800 mb-2">{obj.title}</h3>
+                                    <p className="text-gray-600 text-sm mb-2">{lang === 'id' ? obj.desc : obj.en_desc}</p>
+                                    <p className="text-gray-500 text-xs italic">{lang === 'id' ? obj.en_desc : obj.desc}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-8">
+                <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.references.title}</h2>
+                <div className="space-y-4 text-gray-700">
+                    <p>{t.references.intro}</p>
+                    <ul className="list-disc list-inside space-y-2 text-sm text-gray-600">
+                        {t.references.list.map(ref => <li key={ref}>{ref}</li>)}
+                    </ul>
                 </div>
             </div>
           </section>
@@ -1406,49 +1434,12 @@ const MarineEngineeringPage = () => {
                 </div>
             </section>
         )}
-
-        {activeSection === 'learning' && (
-            <section id="learning">
-                <div className="bg-white rounded-xl shadow-lg p-8">
-                    <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.learning.title}</h2>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {t.learning.objectives.map((obj, i) => (
-                            <div key={i} className={cn("p-6 rounded-lg border-l-4", ["from-blue-50 to-blue-100 border-blue-500", "from-green-50 to-green-100 border-green-500", "from-purple-50 to-purple-100 border-purple-500", "from-orange-50 to-orange-100 border-orange-500"][i])} style={{background: `linear-gradient(to right, var(--tw-gradient-stops))`}}>
-                                <div className="flex items-start space-x-4">
-                                    <div className={cn("w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1", ["bg-blue-500", "bg-green-500", "bg-purple-500", "bg-orange-500"][i])}>
-                                        <span className="text-white font-bold text-sm">{i + 1}</span>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-gray-800 mb-2">{obj.title}</h3>
-                                        <p className="text-gray-600 text-sm mb-2">{lang === 'id' ? obj.desc : obj.en_desc}</p>
-                                        <p className="text-gray-500 text-xs italic">{lang === 'id' ? obj.en_desc : obj.desc}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-        )}
-
-        {activeSection === 'references' && (
-            <section id="references">
-                <div className="bg-white rounded-xl shadow-lg p-8">
-                    <h2 className="text-2xl font-bold text-gray-800 mb-8">{t.references.title}</h2>
-                    <div className="space-y-4 text-gray-700">
-                        <p>{t.references.intro}</p>
-                        <ul className="list-disc list-inside space-y-2 text-sm text-gray-600">
-                            {t.references.list.map(ref => <li key={ref}>{ref}</li>)}
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        )}
       </main>
 
       <footer className="bg-white shadow-inner mt-8">
         <div className="container mx-auto px-6 py-8 text-center text-gray-500 text-sm">
-          {t.footer.copyright}
+          <p className="font-semibold">{t.footer.school}</p>
+          <p>{t.footer.copyright}</p>
         </div>
       </footer>
     </div>
