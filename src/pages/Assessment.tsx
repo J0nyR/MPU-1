@@ -87,6 +87,36 @@ const quizData = {
                     { q: "Menurut persamaan gas ideal (PV=mRT), jika volume (V) dikurangi saat kompresi, apa yang terjadi pada tekanan (P) dan suhu (T)?", o: ["Keduanya turun", "P naik, T turun", "P turun, T naik", "Keduanya naik"], a: 3 },
                 ]
             },
+            {
+                title: "1.4.1.1.6.a Detail Mesin 2-Tak Bore Besar",
+                questions: [
+                    { q: "Apa fungsi utama dari crosshead pada mesin 2-tak bore besar?", o: ["Menghubungkan piston langsung ke crankshaft", "Menyerap gaya samping dari connecting rod", "Membuka dan menutup port bilas", "Mendinginkan piston"], a: 1 },
+                    { q: "Udara bilas (scavenge air) masuk ke dalam silinder melalui...", o: ["Katup hisap di cylinder head", "Lubang-lubang di mahkota piston", "Scavenging ports di bagian bawah liner", "Turbocharger langsung"], a: 2 },
+                    { q: "Di mana letak katup buang (exhaust valve) pada mesin 2-tak modern kecepatan rendah?", o: ["Di sisi blok silinder", "Di bagian bawah liner silinder", "Di tengah cylinder head", "Menempel pada piston"], a: 2 },
+                    { q: "Komponen apa yang mencegah kebocoran minyak dari crankcase ke ruang bilas?", o: ["Cincin piston (piston rings)", "Piston rod gland box (stuffing box)", "Katup pelepas karter", "Bantalan utama (main bearing)"], a: 1 },
+                    { q: "Mengapa crankcase pada mesin 2-tak bore besar terpisah dari silinder?", o: ["Untuk mempermudah perakitan", "Untuk mengurangi berat mesin", "Untuk mencegah kontaminasi minyak pelumas oleh sisa pembakaran", "Agar bisa menggunakan piston yang lebih pendek"], a: 2 },
+                    { q: "Material apa yang umum digunakan untuk mahkota piston (piston crown) karena harus tahan panas tinggi?", o: ["Aluminium", "Besi cor", "Baja paduan tahan panas", "Logam putih (white metal)"], a: 2 },
+                    { q: "Apa tujuan dari katup pelepas silinder (cylinder relief valve)?", o: ["Mengatur tekanan kompresi", "Membuang gas buang", "Mencegah tekanan berlebih yang berbahaya di dalam silinder", "Memasukkan udara start"], a: 2 },
+                    { q: "Bagaimana minyak pelumas untuk pendinginan piston disalurkan ke piston?", o: ["Melalui lubang di crankshaft dan connecting rod", "Disemprotkan dari bawah oleh nozel", "Dicampur dengan bahan bakar", "Melalui pipa teleskopik atau mekanisme lengan ayun"], a: 3 },
+                    { q: "Struktur vertikal yang menghubungkan bedplate dengan blok silinder disebut...", o: ["A-Frame", "Cylinder Head", "Guides", "Diafragma"], a: 0 },
+                    { q: "Keunggulan utama mesin 2-tak kecepatan rendah adalah...", o: ["Putaran yang sangat cepat", "Ukuran yang sangat kompak", "Torsi tinggi pada RPM rendah", "Perawatan yang lebih mudah"], a: 2 },
+                ]
+            },
+            {
+                title: "1.4.1.1.6.b Mesin 4-Tak Kecepatan Sedang & Tinggi",
+                questions: [
+                    { q: "Jenis piston apa yang digunakan pada mesin 4-tak kecepatan sedang yang juga berfungsi menahan gaya samping?", o: ["Crosshead piston", "Trunk piston", "Composite piston", "Double-acting piston"], a: 1 },
+                    { q: "Berapa jumlah katup hisap dan buang yang umum pada cylinder head mesin 4-tak modern?", o: ["1 hisap, 1 buang", "2 hisap, 1 buang", "1 hisap, 2 buang", "2 hisap, 2 buang"], a: 3 },
+                    { q: "Mengapa mesin kecepatan sedang sering memerlukan gearbox untuk propulsi utama?", o: ["Untuk meningkatkan kecepatan mesin", "Untuk mengurangi kecepatan mesin agar sesuai untuk baling-baling", "Untuk membalik arah putaran", "Untuk mendinginkan mesin"], a: 1 },
+                    { q: "Keuntungan utama dari mesin tipe 'V' dibandingkan tipe 'in-line' adalah...", o: ["Lebih senyap", "Lebih mudah dirawat", "Rasio daya-terhadap-berat yang lebih baik dan lebih kompak", "Menggunakan lebih sedikit bahan bakar"], a: 2 },
+                    { q: "Apa aplikasi paling umum untuk mesin diesel kecepatan tinggi di kapal?", o: ["Propulsi utama kapal tanker", "Penggerak pompa kargo besar", "Penggerak generator listrik", "Penggerak bow thruster"], a: 2 },
+                    { q: "Metode start mana yang TIDAK umum digunakan untuk mesin bantu?", o: ["Pneumatik (Udara)", "Listrik", "Hidrolik", "Manual dengan engkol tangan"], a: 3 },
+                    { q: "Apa fungsi utama dari governor?", o: ["Mengatur waktu injeksi bahan bakar", "Menjaga kecepatan mesin tetap konstan saat beban berubah", "Meningkatkan tekanan pelumasan", "Membuka katup buang"], a: 1 },
+                    { q: "Bagaimana piston pada mesin 4-tak kecepatan sedang biasanya didinginkan?", o: ["Oleh air pendingin yang bersirkulasi di dalamnya", "Oleh udara bilas", "Oleh semprotan minyak pelumas dari bawah", "Tidak memerlukan pendinginan khusus"], a: 2 },
+                    { q: "Liner silinder yang dapat diganti dan dikelilingi langsung oleh air pendingin disebut...", o: ["Dry liner", "Monobloc liner", "Wet liner", "Integrated liner"], a: 2 },
+                    { q: "Pada mesin tipe trunk piston, connecting rod terhubung ke piston melalui...", o: ["Piston rod", "Crosshead", "Gudgeon pin", "Crankpin"], a: 2 },
+                ]
+            },
         ]
     },
     en: {
@@ -168,6 +198,36 @@ const quizData = {
                     { q: "Mechanical Efficiency is the ratio of...", o: ["Indicated Power to Brake Power", "Brake Power to Indicated Power", "Fuel consumption to power", "Heat input to work output"], a: 1 },
                     { q: "In a 2-stroke engine, the process of fresh air entering and exhaust gas exiting at nearly the same time is called...", o: ["Compression", "Expansion", "Scavenging", "Injection"], a: 2 },
                     { q: "According to the ideal gas law (PV=mRT), if volume (V) is decreased during compression, what happens to pressure (P) and temperature (T)?", o: ["They both decrease", "P increases, T decreases", "P decreases, T increases", "They both increase"], a: 3 },
+                ]
+            },
+            {
+                title: "1.4.1.1.6.a Details of Large-Bore 2-Stroke Engines",
+                questions: [
+                    { q: "What is the main function of a crosshead in a large-bore 2-stroke engine?", o: ["To connect the piston directly to the crankshaft", "To absorb side thrust from the connecting rod", "To open and close the scavenge ports", "To cool the piston"], a: 1 },
+                    { q: "Scavenge air enters the cylinder through...", o: ["Inlet valves in the cylinder head", "Holes in the piston crown", "Scavenging ports in the lower part of the liner", "The turbocharger directly"], a: 2 },
+                    { q: "Where is the exhaust valve located in a modern low-speed 2-stroke engine?", o: ["On the side of the engine block", "At the bottom of the cylinder liner", "In the center of the cylinder head", "Attached to the piston"], a: 2 },
+                    { q: "Which component prevents oil leakage from the crankcase into the scavenge space?", o: ["Piston rings", "Piston rod gland box (stuffing box)", "Crankcase relief valve", "Main bearings"], a: 1 },
+                    { q: "Why is the crankcase separated from the cylinders in a large-bore 2-stroke engine?", o: ["To make assembly easier", "To reduce engine weight", "To prevent contamination of the lube oil by combustion products", "To allow for a shorter piston"], a: 2 },
+                    { q: "What material is typically used for a piston crown due to its need to withstand high heat?", o: ["Aluminum", "Cast iron", "Heat-resistant steel alloy", "White metal"], a: 2 },
+                    { q: "What is the purpose of a cylinder relief valve?", o: ["To regulate compression pressure", "To expel exhaust gases", "To prevent dangerously high pressure in the cylinder", "To admit starting air"], a: 2 },
+                    { q: "How is cooling oil delivered to the piston?", o: ["Through drillings in the crankshaft and connecting rod", "Sprayed from below by a nozzle", "Mixed with the fuel", "Via telescopic pipes or a swinging arm mechanism"], a: 3 },
+                    { q: "The vertical structure connecting the bedplate to the cylinder block is called the...", o: ["A-Frame", "Cylinder Head", "Guides", "Diaphragm"], a: 0 },
+                    { q: "The main advantage of a low-speed 2-stroke engine is...", o: ["Very high rotational speed", "A very compact size", "High torque at low RPM", "Easier maintenance"], a: 2 },
+                ]
+            },
+            {
+                title: "1.4.1.1.6.b Medium & High-Speed 4-Stroke Engines",
+                questions: [
+                    { q: "What type of piston is used in medium-speed 4-stroke engines that also absorbs side thrust?", o: ["Crosshead piston", "Trunk piston", "Composite piston", "Double-acting piston"], a: 1 },
+                    { q: "What is the common arrangement of inlet and exhaust valves in a modern 4-stroke cylinder head?", o: ["1 inlet, 1 exhaust", "2 inlet, 1 exhaust", "1 inlet, 2 exhaust", "2 inlet, 2 exhaust"], a: 3 },
+                    { q: "Why do medium-speed engines often require a gearbox for main propulsion?", o: ["To increase the engine speed", "To reduce the engine speed to one suitable for the propeller", "To reverse the direction of rotation", "To cool the engine"], a: 1 },
+                    { q: "The main advantage of a 'V'-type engine over an 'in-line' type is...", o: ["Quieter operation", "Easier maintenance", "Better power-to-weight ratio and more compact", "Uses less fuel"], a: 2 },
+                    { q: "What is the most common application for high-speed diesel engines on ships?", o: ["Main propulsion for tankers", "Driving large cargo pumps", "Driving electrical generators", "Driving bow thrusters"], a: 2 },
+                    { q: "Which starting method is NOT typically used for auxiliary engines?", o: ["Pneumatic (Air)", "Electric", "Hydraulic", "Manual hand-cranking"], a: 3 },
+                    { q: "What is the primary function of a governor?", o: ["To control the fuel injection timing", "To maintain a constant engine speed under changing load", "To increase lubrication pressure", "To open the exhaust valves"], a: 1 },
+                    { q: "How are pistons in medium-speed 4-stroke engines typically cooled?", o: ["By water circulating through them", "By scavenge air", "By a spray of lubricating oil from underneath", "They do not require special cooling"], a: 2 },
+                    { q: "A replaceable cylinder liner that is directly surrounded by cooling water is called a...", o: ["Dry liner", "Monobloc liner", "Wet liner", "Integrated liner"], a: 2 },
+                    { q: "In a trunk piston engine, the connecting rod is attached to the piston via a...", o: ["Piston rod", "Crosshead", "Gudgeon pin", "Crankpin"], a: 2 },
                 ]
             },
         ]
