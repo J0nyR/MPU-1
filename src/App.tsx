@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import MarineEngineeringPage from "./pages/MarineEngineering";
 import GlossaryPage from "./pages/Glossary";
 import AssessmentPage from "./pages/Assessment";
+import SyllabusPage from "./pages/Syllabus";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/marine-engineering" element={<MarineEngineeringPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/assessment" element={<AssessmentPage />} />
+          <Route path="/syllabus" element={<SyllabusPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

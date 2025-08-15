@@ -15,6 +15,7 @@ const translations = {
     nav: {
       overview: "Home",
       topics: "Materi",
+      syllabus: "Silabus",
       glossary: "Glosarium",
       assessment: "Tes Kemampuan",
       learning: "Tujuan Pembelajaran",
@@ -431,6 +432,7 @@ const translations = {
     nav: {
       overview: "Home",
       topics: "Topics",
+      syllabus: "Syllabus",
       glossary: "Glossary",
       assessment: "Assessment",
       learning: "Learning Objectives",
@@ -769,44 +771,44 @@ const translations = {
             ],
             advantage: "Keunggulan: Ukuran lebih kompak, bobot lebih ringan, dan fleksibilitas penggunaan. Cocok untuk mesin bantu atau propulsi dengan gearbox.",
             details: {
-                auxiliary_services_title: "Services for Auxiliary Diesel Engines",
+                auxiliary_services_title: "Penggunaan Mesin Diesel Bantu",
                 auxiliary_services_list: [
-                    "Main ship electrical power generation",
-                    "Cargo and ballast pumping",
-                    "Air compressors",
-                    "Hydraulic systems",
-                    "Emergency generator"
+                    "Pembangkit listrik utama kapal",
+                    "Pompa kargo dan ballast",
+                    "Kompresor udara",
+                    "Sistem hidrolik",
+                    "Generator darurat"
                 ],
-                components_title: "Main Component Construction & Materials (4-Stroke)",
-                components_intro: "The following describes the main components of a medium/high-speed 4-stroke diesel engine:",
+                components_title: "Konstruksi & Material Komponen Utama (4-Tak)",
+                components_intro: "Berikut adalah deskripsi komponen utama mesin diesel 4-tak kecepatan menengah/tinggi:",
                 components_list: [
-                    { name: "Bedplate & Crankcase", desc: "Often a single casting (monobloc) in smaller engines. Material: Cast iron or fabricated steel." },
-                    { name: "Cylinder Block & Liner", desc: "The block houses replaceable 'wet' type liners. Liner Material: Centrifugal cast iron." },
-                    { name: "Cylinder Head", desc: "Houses 2 inlet & 2 exhaust valves, injector, and starting valve. Material: Cast iron alloy or cast steel." },
-                    { name: "Piston", desc: "Trunk type, often composite with a steel crown and aluminum skirt. It is oil-cooled. Material: Steel alloy & aluminum." },
-                    { name: "Connecting Rod", desc: "Connects the piston to the crankshaft. Material: Forged steel." },
-                    { name: "Crankshaft", desc: "Usually solid forged from a single piece. Material: Steel alloy." },
-                    { name: "Valves & Gear", desc: "Valves are operated by push rods and rocker arms from the camshaft. Valve Material: Heat-resistant steel alloys." }
+                    { name: "Bedplate & Crankcase", desc: "Seringkali merupakan satu kesatuan (monobloc) pada mesin yang lebih kecil. Material: Besi cor atau baja fabrikasi." },
+                    { name: "Cylinder Block & Liner", desc: "Blok menampung liner tipe 'basah' (wet liner) yang dapat diganti. Material Liner: Besi cor sentrifugal." },
+                    { name: "Cylinder Head", desc: "Menampung 2 katup hisap & 2 katup buang, injektor, dan katup start. Material: Besi cor paduan atau baja tuang." },
+                    { name: "Piston", desc: "Jenis trunk, seringkali komposit dengan mahkota baja dan badan aluminium. Didinginkan oleh minyak (oil-cooled). Material: Paduan baja & aluminium." },
+                    { name: "Connecting Rod", desc: "Menghubungkan piston ke crankshaft. Material: Baja tempa." },
+                    { name: "Crankshaft", desc: "Biasanya ditempa dari satu bagian (solid forged). Material: Baja paduan." },
+                    { name: "Valves & Gear", desc: "Katup dioperasikan oleh push rods dan rocker arms dari camshaft. Material Katup: Baja paduan tahan panas." }
                 ],
-                v_type_engine_title: "Principal Features of a 'V'-Type Engine",
-                v_type_engine_desc: "A 'V'-type engine has two banks of cylinders mounted at an angle on a common crankcase, forming a 'V' shape. The advantage is a better power-to-weight ratio and a more compact size compared to an 'in-line' engine of the same cylinder number.",
-                propeller_drive_title: "Propeller Drive from Two Engines",
-                propeller_drive_desc: "Two medium-speed engines can be coupled to a single gearbox. This gearbox reduces the high rotational speed of the engines to a lower, efficient speed for the propeller. This system provides redundancy and operational flexibility.",
-                governor_title: "Simple Governor Operation",
-                governor_desc: "A governor's function is to maintain a constant engine speed under changing load conditions. A simple mechanical governor uses centrifugal flyweights. As engine speed increases, the weights move outwards due to centrifugal force, which then actuates a mechanism to reduce the fuel supply. Conversely, as speed drops, the weights move inwards and increase the fuel supply.",
-                lubrication_system_title: "Lubrication & Piston-Cooling System",
-                lubrication_system_desc: "Lube oil is drawn from the sump and pumped through filters and a cooler. The main supply goes to the crankshaft main bearings. From there, oil passes through internal drillings in the crankshaft to the crankpin bearings, then up through the connecting rod to lubricate the gudgeon pin and cool the underside of the piston crown.",
-                starting_methods_title: "Auxiliary Engine Starting Methods",
+                v_type_engine_title: "Fitur Utama Mesin Tipe 'V'",
+                v_type_engine_desc: "Mesin tipe 'V' memiliki dua baris silinder yang dipasang miring pada crankcase bersama, membentuk bentuk 'V'. Keuntungannya adalah rasio daya-terhadap-berat yang lebih baik dan ukuran yang lebih kompak dibandingkan mesin 'in-line' dengan jumlah silinder yang sama.",
+                propeller_drive_title: "Penggerak Baling-Baling dari Dua Mesin",
+                propeller_drive_desc: "Dua mesin kecepatan menengah dapat dihubungkan ke satu gearbox. Gearbox ini mengurangi kecepatan putaran tinggi dari mesin ke kecepatan putaran rendah yang efisien untuk baling-baling. Sistem ini memberikan redundansi dan fleksibilitas operasional.",
+                governor_title: "Prinsip Kerja Governor Sederhana",
+                governor_desc: "Governor berfungsi untuk menjaga kecepatan mesin tetap konstan meskipun beban berubah. Governor mekanis sederhana menggunakan pemberat sentrifugal (flyweights). Saat kecepatan mesin meningkat, pemberat bergerak keluar karena gaya sentrifugal, yang kemudian menggerakkan mekanisme untuk mengurangi pasokan bahan bakar. Sebaliknya, saat kecepatan turun, pemberat bergerak ke dalam dan meningkatkan pasokan bahan bakar.",
+                lubrication_system_title: "Sistem Pelumasan & Pendinginan Piston",
+                lubrication_system_desc: "Minyak pelumas dari sump dipompa melalui filter dan cooler. Sebagian besar minyak dialirkan ke bantalan utama crankshaft. Dari sana, minyak mengalir melalui lubang internal di crankshaft ke bantalan crankpin, lalu naik melalui connecting rod untuk melumasi gudgeon pin dan mendinginkan bagian bawah mahkota piston (piston crown).",
+                starting_methods_title: "Metode Start Mesin Bantu",
                 starting_methods_list: [
-                    "<strong>Pneumatic (Air):</strong> High-pressure air is admitted directly into the cylinders to turn the engine.",
-                    "<strong>Hydraulic:</strong> A hydraulic motor turns the engine's flywheel.",
-                    "<strong>Electrical:</strong> An electric starter motor (similar to a car) turns the flywheel."
+                    "<strong>Pneumatik (Udara):</strong> Udara bertekanan tinggi dimasukkan langsung ke silinder untuk memutar mesin.",
+                    "<strong>Hidrolik:</strong> Motor hidrolik memutar flywheel mesin.",
+                    "<strong>Listrik:</strong> Motor starter listrik (mirip mobil) memutar flywheel."
                 ],
-                filter_maintenance_title: "Importance of Filter Maintenance",
-                filter_maintenance_desc: "Clean fuel and lube oil filters are critical. Clogged filters can cause a pressure drop, starving components of flow and allowing contaminants to damage precision parts like fuel pumps, injectors, and bearings.",
-                emergency_generator_title: "Emergency Generator Procedures",
-                emergency_generator_start: "<strong>Starting Method:</strong> The emergency generator engine must be startable independently of the main ship's power. It typically has its own starting system (e.g., dedicated batteries or hydraulic system) and can often start automatically upon a black-out.",
-                emergency_generator_checks: "<strong>Check Intervals:</strong> The emergency generator must be checked and tested periodically (e.g., weekly) to ensure its readiness. This includes running the engine off-load for a short period and checking all its supporting systems."
+                filter_maintenance_title: "Pentingnya Perawatan Filter",
+                filter_maintenance_desc: "Filter bahan bakar dan minyak pelumas yang bersih sangat penting. Filter yang tersumbat dapat menyebabkan penurunan tekanan, mengurangi aliran, dan menyebabkan kontaminan merusak komponen presisi seperti pompa bahan bakar, injektor, dan bantalan.",
+                emergency_generator_title: "Prosedur Generator Darurat",
+                emergency_generator_start: "<strong>Cara Start:</strong> Mesin generator darurat harus dapat di-start secara independen dari pasokan listrik utama kapal. Biasanya memiliki sistem start sendiri (misalnya, baterai atau sistem hidrolik terpisah) dan seringkali dapat di-start secara otomatis saat terjadi black-out.",
+                emergency_generator_checks: "<strong>Interval Pengecekan:</strong> Generator darurat harus diperiksa dan diuji secara berkala (misalnya, mingguan) untuk memastikan kesiapannya. Ini termasuk menjalankan mesin tanpa beban untuk beberapa saat dan memeriksa semua sistem pendukungnya."
             }
         },
       },
@@ -944,6 +946,7 @@ const MarineEngineeringPage = () => {
           <div className="flex space-x-8">
             <NavButton sectionId="overview">{t.nav.overview}</NavButton>
             <NavButton sectionId="topics">{t.nav.topics}</NavButton>
+            <NavLink to="/syllabus">{t.nav.syllabus}</NavLink>
             <NavLink to="/glossary">{t.nav.glossary}</NavLink>
             <NavLink to="/assessment">{t.nav.assessment}</NavLink>
           </div>

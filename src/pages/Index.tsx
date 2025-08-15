@@ -12,9 +12,12 @@ const Index = () => {
         <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
           Welcome! Click the button below to view the interactive learning module for Main Propulsion Engines, complete with dual-language support.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
             <Button asChild size="lg">
               <Link to="/marine-engineering">View Module</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/syllabus">View Syllabus</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to="/glossary">View Glossary</Link>
